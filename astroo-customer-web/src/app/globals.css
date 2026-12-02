@@ -1,10 +1,55 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
 
 :root {
   --background: #F5ECE0;
   --foreground: #3B2618;
+  --card: #FBF6EE;
+  --card-foreground: #3B2618;
   --card-bg: #FBF6EE;
   --card-border: #DECBB3;
+  --popover: #FBF6EE;
+  --popover-foreground: #3B2618;
+  --primary: #F7C93E;
+  --primary-foreground: #3B2618;
+  --secondary: #FEF08A;
+  --secondary-foreground: #4A2C18;
+  --muted: #EFE3D3;
+  --muted-foreground: #6F5340;
+  --accent: #EAE0D2;
+  --accent-foreground: #4A2C18;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #DECBB3;
+  --input: #DECBB3;
+  --ring: #F7C93E;
+  --radius: 0.75rem;
   --gold-primary: #F7C93E;
   --gold-on-primary: #3B2618;
   --gold-container: #FEF08A;
@@ -12,6 +57,11 @@
   --amber-accent: #9A5B25;
   --cream-soft: #EFE3D3;
   --cream-card: #FBF6EE;
+  --chart-1: #eab308;
+  --chart-2: #b45309;
+  --chart-3: #facc15;
+  --chart-4: #854d1e;
+  --chart-5: #d97706;
 }
 
 body {
@@ -22,6 +72,12 @@ body {
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel {
+  background: #FBF6EE;
+  border: 1px solid #DECBB3;
+  box-shadow: 0 1px 3px 0 rgba(59, 38, 24, 0.06);
 }
 
 /* Custom subtle scrollbar */

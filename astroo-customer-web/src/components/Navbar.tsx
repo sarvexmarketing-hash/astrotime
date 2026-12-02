@@ -46,8 +46,8 @@ export default function Navbar() {
     };
   }, [user]);
 
-  // Completely hide customer header on /admin routes
-  if (pathname?.startsWith("/admin")) {
+  // Completely hide customer header on /admin and /astrologer routes
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/astrologer")) {
     return null;
   }
 

@@ -1,9 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function LoadingSplash() {
+  const pathname = usePathname();
   const [phase, setPhase] = useState<'visible' | 'fading' | 'hidden'>('visible');
+
+  const isPortalRoute = pathname?.startsWith('/admin') || pathname?.startsWith('/astrologer');
 
   useEffect(() => {
     const fadeTimer = setTimeout(() => setPhase('fading'), 3300);
@@ -14,7 +18,7 @@ export default function LoadingSplash() {
     };
   }, []);
 
-  if (phase === 'hidden') return null;
+  if (isPortalRoute || phase === 'hidden') return null;
 
   return (
     <div

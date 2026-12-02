@@ -1,8 +1,5 @@
 import type { NextConfig } from "next";
 
-const adminUrl = process.env.ADMIN_URL || "http://localhost:3003/admin";
-const astrologerUrl = process.env.ASTROLOGER_URL || "http://localhost:3002/astrologer";
-
 const cspHeader = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://www.gstatic.com https://apis.google.com https://accounts.google.com https://*.firebaseapp.com https://*.googleapis.com;
@@ -19,26 +16,6 @@ const cspHeader = `
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  async rewrites() {
-    return [
-      {
-        source: "/admin",
-        destination: `${adminUrl}`,
-      },
-      {
-        source: "/admin/:path*",
-        destination: `${adminUrl}/:path*`,
-      },
-      {
-        source: "/astrologer",
-        destination: `${astrologerUrl}`,
-      },
-      {
-        source: "/astrologer/:path*",
-        destination: `${astrologerUrl}/:path*`,
-      },
-    ];
-  },
   async headers() {
     return [
       {
