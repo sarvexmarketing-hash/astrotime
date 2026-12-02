@@ -393,7 +393,7 @@ function AstrologersListContent() {
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-28">
       {/* ── Top Hero / Mode Banner ── */}
-      <section className="bg-[#FBF6EE] border-b border-[#DECBB3]/60 pt-6 pb-6 px-4 sm:px-6">
+      <section className="bg-gradient-to-b from-[#EAD9C3] via-[#EFE3D3] to-[#F5ECE0] border-b border-[#DECBB3] pt-6 pb-6 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto space-y-4">
           {/* Header Title */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

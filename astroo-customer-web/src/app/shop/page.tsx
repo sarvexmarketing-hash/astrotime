@@ -177,10 +177,10 @@ export default function ShopPage() {
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       {/* Hero Astromall Banner */}
-      <div className="bg-gradient-to-b from-[#FEF3C7]/80 to-[#FFFDF5] border-b border-[#DECBB3]/60 py-10 px-4 sm:px-6">
+      <div className="bg-gradient-to-b from-[#EAD9C3] via-[#EFE3D3] to-[#F5ECE0] border-b border-[#DECBB3] py-10 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100/90 text-amber-900 border border-amber-300 rounded-full text-xs font-semibold shadow-xs">
-            <Award className="w-3.5 h-3.5 text-amber-700" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#3B2618] text-[#FBF6EE] border border-[#5C3A21] rounded-full text-xs font-semibold shadow-xs">
+            <Award className="w-3.5 h-3.5 text-[#F7C93E]" />
             100% Certified Astrological Gemstones & Energised Stones
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#3B2618]">
@@ -201,9 +201,9 @@ export default function ShopPage() {
             </Link>
             <Link
               href="/kundli"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#FBF6EE] border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold rounded-xl shadow-xs hover:bg-amber-50 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#FEF08A] hover:bg-[#FDE047] border border-[#EAB308] text-[#3B2618] text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-all cursor-pointer"
             >
-              <Compass className="w-4 h-4 text-amber-600" />
+              <Compass className="w-4 h-4 text-[#9A5B25]" />
               Check Planetary Rashi in Kundli
             </Link>
           </div>
@@ -242,7 +242,7 @@ export default function ShopPage() {
                 className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] shadow-xs"
-                    : "bg-[#FBF6EE] border border-[#DECBB3] text-[#5A3E2B] hover:border-amber-300 hover:bg-amber-50/50"
+                    : "bg-[#FBF6EE] border border-[#DECBB3] text-[#5A3E2B] hover:border-[#EAB308] hover:bg-[#EFE3D3]"
                 }`}
               >
                 {cat === "Gemstones" && "💎 "}
@@ -306,7 +306,7 @@ export default function ShopPage() {
               return (
                 <div
                   key={product.id}
-                  className="bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] overflow-hidden shadow-xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between group"
+                  className="bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] overflow-hidden shadow-xs hover:shadow-md hover:border-[#EAB308] transition-all flex flex-col justify-between group"
                 >
                   {/* Top Image Box */}
                   <div className="relative aspect-4/3 w-full bg-[#EAD9C3] overflow-hidden">
@@ -338,8 +338,8 @@ export default function ShopPage() {
                   <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
                       {/* Astrologer Recommendation Pill */}
-                      <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md w-fit border border-[#DECBB3]">
-                        <Sparkles className="w-3 h-3 text-amber-600" />
+                      <div className="flex items-center gap-1 text-[11px] font-semibold text-[#5C3A21] bg-[#EFE3D3] px-2 py-0.5 rounded-md w-fit border border-[#DECBB3]">
+                        <Sparkles className="w-3 h-3 text-[#9A5B25]" />
                         Astrologer Prescribed Vedic Stone
                       </div>
 
@@ -401,16 +401,16 @@ export default function ShopPage() {
         )}
 
         {/* Astrologer Consultation Guarantee Card */}
-        <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-gradient-to-r from-[#4A2C18] via-[#3B2618] to-[#5C3A21] border border-[#854D1E] rounded-2xl p-6 sm:p-8 text-[#FBF6EE] shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FBF6EE]/20 backdrop-blur-md rounded-full text-xs font-semibold">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FBF6EE]/15 backdrop-blur-md rounded-full text-xs font-semibold text-[#FEF08A]">
+              <ShieldCheck className="w-4 h-4 text-[#F7C93E]" />
               100% Astrological Purity Guarantee
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold">
               Need a personalized Gemstone recommendation for your Kundli?
             </h2>
-            <p className="text-xs sm:text-sm text-amber-100 max-w-xl">
+            <p className="text-xs sm:text-sm text-[#EAD9C3] max-w-xl">
               Wearing the wrong gemstone can agitate malefic planetary doshas. Consult our verified Jyotish Acharyas to analyze your Lagna, Janma Rashi, and planetary Mahadasha before selecting your stone.
             </p>
           </div>
@@ -418,16 +418,16 @@ export default function ShopPage() {
           <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
             <Link
               href="/astrologers?channel=chat"
-              className="px-5 py-2.5 bg-[#FBF6EE] text-amber-900 rounded-xl text-xs sm:text-sm font-bold shadow-md hover:bg-amber-50 transition-all text-center flex items-center justify-center gap-2"
+              className="px-5 py-2.5 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-xl text-xs sm:text-sm font-bold shadow-md transition-all text-center flex items-center justify-center gap-2"
             >
-              <MessageCircle className="w-4 h-4 text-amber-600" />
+              <MessageCircle className="w-4 h-4 text-[#3B2618]" />
               Chat with Astrologer
             </Link>
             <Link
               href="/astrologers?channel=call"
-              className="px-5 py-2.5 bg-amber-900/40 border border-white/40 text-white rounded-xl text-xs sm:text-sm font-bold hover:bg-amber-900/60 transition-all text-center flex items-center justify-center gap-2"
+              className="px-5 py-2.5 bg-[#FEF08A] hover:bg-[#FDE047] border border-[#EAB308] text-[#3B2618] rounded-xl text-xs sm:text-sm font-bold transition-all text-center flex items-center justify-center gap-2"
             >
-              <PhoneCall className="w-4 h-4" />
+              <PhoneCall className="w-4 h-4 text-[#3B2618]" />
               Call Astrologer
             </Link>
           </div>
