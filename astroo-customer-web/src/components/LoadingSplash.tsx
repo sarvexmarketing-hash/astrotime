@@ -150,12 +150,16 @@ export default function LoadingSplash() {
             {/* Fine Golden & Teal Feather Barbs */}
             {Array.from({ length: 28 }).map((_, idx) => {
               const t = idx / 27;
-              const x = 68 + t * 490;
-              const y = 175 - Math.sin(t * Math.PI) * 95;
+              const x = Number((68 + t * 490).toFixed(2));
+              const y = Number((175 - Math.sin(t * Math.PI) * 95).toFixed(2));
+              const cx = (x + 18).toFixed(2);
+              const cy = (y - 34).toFixed(2);
+              const ex = (x + 42).toFixed(2);
+              const ey = (y - 26).toFixed(2);
               return (
                 <path
                   key={idx}
-                  d={`M ${x},${y} Q ${x + 18},${y - 34} ${x + 42},${y - 26}`}
+                  d={`M ${x.toFixed(2)},${y.toFixed(2)} Q ${cx},${cy} ${ex},${ey}`}
                   fill="none"
                   stroke={idx % 3 === 0 ? '#FDE047' : '#5EEAD4'}
                   strokeWidth={idx % 2 === 0 ? '1.6' : '1.1'}
