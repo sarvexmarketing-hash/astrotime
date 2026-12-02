@@ -5,6 +5,7 @@ import { SocketProvider } from '../context/SocketContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import GlobalIncomingCall from '../components/GlobalIncomingCall';
+import LoadingSplash from '../components/LoadingSplash';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://astrotime.in'),
@@ -59,6 +60,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/images/app_logo.png" />
       </head>
       <body className="bg-[#F5ECE0] text-[#3B2618] min-h-screen flex flex-col antialiased selection:bg-[#F7C93E] selection:text-[#3B2618]">
+        <LoadingSplash />
         <AuthProvider>
           <SocketProvider>
             <Navbar />

@@ -39,3 +39,102 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #C4A886;
 }
+
+/* ── AstroTime Krishna Loading Splash Animations ── */
+@keyframes krishnaFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.018);
+  }
+}
+
+@keyframes featherSway {
+  0%, 100% {
+    transform: rotate(-1.2deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.4deg) translateY(-4px);
+  }
+}
+
+@keyframes mandalaRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes revealLeftToRight {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(180%);
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    transform: translateY(10px) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-48px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes progressFill {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-krishna-float {
+  animation: krishnaFloat 4s ease-in-out infinite;
+}
+
+.animate-feather-sway {
+  transform-origin: 50% 60%;
+  animation: featherSway 4.2s ease-in-out infinite;
+}
+
+.animate-mandala-slow {
+  animation: mandalaRotate 32s linear infinite;
+}
+
+.animate-astrotime-ltr {
+  animation: revealLeftToRight 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 2.2s ease-in-out 0.35s infinite;
+}
+
+.animate-progress-fill {
+  animation: progressFill 3.1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
