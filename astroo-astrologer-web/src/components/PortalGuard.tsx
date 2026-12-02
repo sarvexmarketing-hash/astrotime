@@ -83,23 +83,23 @@ export default function PortalGuard({ children }: PortalGuardProps) {
 
   // If viewing public auth route (Login or Register), render without sidebar/header shell
   if (isAuthRoute) {
-    return <div className="min-h-screen bg-[#FFFDF7] text-[#18181B]">{children}</div>;
+    return <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618]">{children}</div>;
   }
 
   // If loading or unauthenticated, show loading splash while redirecting
   if (isLoading || !isAuthenticated || !isAstrologer) {
     return (
-      <div className="min-h-screen bg-[#FFFDF7] flex flex-col items-center justify-center p-6 text-center text-[#18181B]">
+      <div className="min-h-screen bg-[#F5ECE0] flex flex-col items-center justify-center p-6 text-center text-[#3B2618]">
         <div className="w-20 h-20 relative mb-4">
           <img
             src="/astrologer/images/app_logo.png"
-            alt="Astrowave"
+            alt="AstroTime"
             className="w-full h-full rounded-2xl shadow-md object-contain"
           />
         </div>
-        <h2 className="text-lg font-bold text-[#18181B] tracking-tight">ASTROWAVE</h2>
-        <p className="text-xs text-[#D97706] font-semibold mt-1">Practitioner Portal</p>
-        <div className="flex items-center gap-2 mt-6 text-xs text-zinc-500">
+        <h2 className="text-lg font-bold text-[#3B2618] tracking-tight">ASTROTIME</h2>
+        <p className="text-xs text-[#9A5B25] font-semibold mt-1">Practitioner Portal</p>
+        <div className="flex items-center gap-2 mt-6 text-xs text-[#7A5E4B]">
           <Loader2 className="w-4 h-4 animate-spin text-amber-500" />
           <span>Verifying astrologer credentials...</span>
         </div>
@@ -125,25 +125,25 @@ export default function PortalGuard({ children }: PortalGuardProps) {
     const isRejected = verificationStatus === 'rejected';
 
     return (
-      <div className="min-h-screen bg-[#FFFDF7] text-[#18181B] flex flex-col">
+      <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] flex flex-col">
         {/* Verification Top Nav */}
-        <header className="h-16 border-b border-[#FDE68A]/60 bg-white/80 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20">
+        <header className="h-16 border-b border-[#DECBB3]/60 bg-[#FBF6EE]/80 backdrop-blur-md px-6 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-3">
             <img
               src="/astrologer/images/app_logo.png"
-              alt="Astrowave"
+              alt="AstroTime"
               className="w-8 h-8 rounded-lg object-contain shadow-xs"
             />
             <div>
-              <span className="font-bold text-sm tracking-tight text-[#18181B]">ASTROWAVE</span>
-              <span className="block text-[10px] text-[#D97706] font-semibold uppercase tracking-wider">
+              <span className="font-bold text-sm tracking-tight text-[#3B2618]">ASTROTIME</span>
+              <span className="block text-[10px] text-[#9A5B25] font-semibold uppercase tracking-wider">
                 Practitioner Verification
               </span>
             </div>
           </div>
           <button
             onClick={() => logout()}
-            className="flex items-center gap-1.5 text-xs font-semibold text-zinc-600 hover:text-zinc-900 px-3 py-1.5 rounded-lg border border-zinc-200 hover:border-zinc-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#6F5340] hover:text-[#3B2618] px-3 py-1.5 rounded-lg border border-[#DECBB3] hover:border-[#D4BFA6] transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -152,15 +152,15 @@ export default function PortalGuard({ children }: PortalGuardProps) {
 
         {/* Verification Body */}
         <main className="flex-1 max-w-2xl w-full mx-auto p-6 md:p-8 flex flex-col justify-center">
-          <div className="bg-white rounded-3xl border border-[#FDE68A] shadow-sm p-6 sm:p-8 space-y-6">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] shadow-sm p-6 sm:p-8 space-y-6">
             {/* Status Header */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-amber-100">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-[#DECBB3]">
               <div className="flex items-center gap-4">
                 <div
                   className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xs ${
                     isRejected
                       ? 'bg-rose-50 border border-rose-200 text-rose-600'
-                      : 'bg-amber-50 border border-amber-200 text-amber-600'
+                      : 'bg-amber-50 border border-[#DECBB3] text-amber-600'
                   }`}
                 >
                   {isRejected ? (
@@ -170,10 +170,10 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                   )}
                 </div>
                 <div>
-                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#18181B] tracking-tight">
+                  <h1 className="text-xl sm:text-2xl font-extrabold text-[#3B2618] tracking-tight">
                     {isRejected ? 'Verification Needs Attention' : 'Verification Under Process'}
                   </h1>
-                  <p className="text-xs text-zinc-500 mt-0.5">
+                  <p className="text-xs text-[#7A5E4B] mt-0.5">
                     {isRejected
                       ? 'Your profile could not be verified by the admin team'
                       : 'Your application has been received and is currently under review by our Admin team'}
@@ -194,7 +194,7 @@ export default function PortalGuard({ children }: PortalGuardProps) {
             </div>
 
             {/* 3-Step Verification Timeline */}
-            <div className="bg-[#FFFDF7] rounded-2xl border border-amber-200 p-4 sm:p-5 space-y-4">
+            <div className="bg-[#F5ECE0] rounded-2xl border border-[#DECBB3] p-4 sm:p-5 space-y-4">
               <h2 className="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4 text-amber-600" />
                 Verification & Activation Milestones
@@ -202,17 +202,17 @@ export default function PortalGuard({ children }: PortalGuardProps) {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {/* Step 1 */}
-                <div className="p-3 rounded-xl bg-white border border-emerald-200 shadow-2xs space-y-1">
+                <div className="p-3 rounded-xl bg-[#FBF6EE] border border-emerald-200 shadow-2xs space-y-1">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider">Step 1</span>
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   </div>
-                  <p className="font-bold text-xs text-zinc-800">Application & Login Created</p>
+                  <p className="font-bold text-xs text-[#3B2618]">Application & Login Created</p>
                   <p className="text-[11px] text-emerald-700 font-medium">✓ Credentials Active</p>
                 </div>
 
                 {/* Step 2 */}
-                <div className={`p-3 rounded-xl bg-white border shadow-2xs space-y-1 ${
+                <div className={`p-3 rounded-xl bg-[#FBF6EE] border shadow-2xs space-y-1 ${
                   isRejected ? 'border-rose-300' : 'border-amber-300 ring-2 ring-amber-100'
                 }`}>
                   <div className="flex items-center justify-between">
@@ -225,7 +225,7 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                       <Clock className="w-4 h-4 text-amber-600 animate-spin" />
                     )}
                   </div>
-                  <p className="font-bold text-xs text-zinc-800">KYC & Document Review</p>
+                  <p className="font-bold text-xs text-[#3B2618]">KYC & Document Review</p>
                   <p className={`text-[11px] font-bold ${
                     isRejected ? 'text-rose-600' : 'text-amber-700'
                   }`}>
@@ -234,32 +234,32 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                 </div>
 
                 {/* Step 3 */}
-                <div className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1 opacity-75">
+                <div className="p-3 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] space-y-1 opacity-75">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Step 3</span>
+                    <span className="text-[10px] font-bold text-[#7A5E4B] uppercase tracking-wider">Step 3</span>
                     <span className="text-xs">🔒</span>
                   </div>
-                  <p className="font-bold text-xs text-zinc-600">Portal & Live Consults</p>
-                  <p className="text-[11px] text-zinc-500">Unlocks upon Admin Approval</p>
+                  <p className="font-bold text-xs text-[#6F5340]">Portal & Live Consults</p>
+                  <p className="text-[11px] text-[#7A5E4B]">Unlocks upon Admin Approval</p>
                 </div>
               </div>
             </div>
 
             {/* Status Message / Notification */}
             {statusMessage && (
-              <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium text-center">
+              <div className="p-3 rounded-xl bg-amber-50 border border-[#DECBB3] text-amber-800 text-xs font-medium text-center">
                 {statusMessage}
               </div>
             )}
 
             {/* Explanation */}
-            <div className="p-4 rounded-2xl bg-[#FFFDF7] border border-amber-200/80 text-xs text-zinc-700 leading-relaxed space-y-2">
-              <p className="font-semibold text-[#B45309] flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-[#F5ECE0] border border-[#DECBB3]/80 text-xs text-[#5A3E2B] leading-relaxed space-y-2">
+              <p className="font-semibold text-[#854D1E] flex items-center gap-1.5">
                 <Sparkles className="w-4 h-4" />
                 Vedic Practitioner Quality & Security Guarantee
               </p>
               <p>
-                To maintain authentic Vedic consultations and protect seekers across India, every astrologer, pandit, and tarot master must be verified by the Astrowave Administrative Team before live consultations, chats, and audio calls are activated.
+                To maintain authentic Vedic consultations and protect seekers across India, every astrologer, pandit, and tarot master must be verified by the AstroTime Administrative Team before live consultations, chats, and audio calls are activated.
               </p>
               <p>
                 Once an administrator reviews your application in the Admin Portal, your dashboard will automatically unlock.
@@ -268,14 +268,14 @@ export default function PortalGuard({ children }: PortalGuardProps) {
 
             {/* Application Summary Card */}
             <div className="space-y-3">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-[#7A5E4B]">
                 Application Summary
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 {/* Profile Photo Display Row */}
-                <div className="col-span-1 sm:col-span-2 p-3.5 rounded-2xl border border-amber-200 bg-amber-50/60 flex items-center justify-between gap-3">
+                <div className="col-span-1 sm:col-span-2 p-3.5 rounded-2xl border border-[#DECBB3] bg-amber-50/60 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-300 shadow-xs bg-white shrink-0">
+                    <div className="relative w-14 h-14 rounded-2xl overflow-hidden border-2 border-amber-300 shadow-xs bg-[#FBF6EE] shrink-0">
                       {user?.avatarUrl || user?.avatar_url ? (
                         <img
                           src={user.avatarUrl || user.avatar_url}
@@ -289,8 +289,8 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                       )}
                     </div>
                     <div>
-                      <span className="text-[10px] text-zinc-500 font-medium block">Customer Portal Profile Photo</span>
-                      <span className="font-bold text-xs text-zinc-800">
+                      <span className="text-[10px] text-[#7A5E4B] font-medium block">Customer Portal Profile Photo</span>
+                      <span className="font-bold text-xs text-[#3B2618]">
                         {user?.avatarUrl || user?.avatar_url ? 'Photo Attached & Verified' : 'No photo uploaded yet'}
                       </span>
                       <span className="text-[10px] text-amber-700 block mt-0.5 font-medium">
@@ -311,7 +311,7 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                       type="button"
                       disabled={isUploadingPhoto}
                       onClick={() => photoInputRef.current?.click()}
-                      className="px-3 py-1.5 rounded-xl bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-xl bg-[#FBF6EE] hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       {isUploadingPhoto ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -323,46 +323,46 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/60 flex items-center gap-2.5">
+                <div className="p-3.5 rounded-xl border border-[#DECBB3] bg-[#EFE3D3]/60 flex items-center gap-2.5">
                   <UserIcon className="w-4 h-4 text-amber-600 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] text-zinc-400 block font-medium">Practitioner Name</span>
-                    <span className="font-semibold text-zinc-800">
+                    <span className="text-[10px] text-[#9C806C] block font-medium">Practitioner Name</span>
+                    <span className="font-semibold text-[#3B2618]">
                       {user?.fullName || user?.full_name || 'Astrologer'}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/60 flex items-center gap-2.5">
+                <div className="p-3.5 rounded-xl border border-[#DECBB3] bg-[#EFE3D3]/60 flex items-center gap-2.5">
                   <Phone className="w-4 h-4 text-amber-600 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] text-zinc-400 block font-medium">Registered Phone</span>
-                    <span className="font-semibold text-zinc-800">{user?.phone || '—'}</span>
+                    <span className="text-[10px] text-[#9C806C] block font-medium">Registered Phone</span>
+                    <span className="font-semibold text-[#3B2618]">{user?.phone || '—'}</span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/60 flex items-center gap-2.5">
+                <div className="p-3.5 rounded-xl border border-[#DECBB3] bg-[#EFE3D3]/60 flex items-center gap-2.5">
                   <Mail className="w-4 h-4 text-amber-600 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] text-zinc-400 block font-medium">Registered Email</span>
-                    <span className="font-semibold text-zinc-800">{user?.email || '—'}</span>
+                    <span className="text-[10px] text-[#9C806C] block font-medium">Registered Email</span>
+                    <span className="font-semibold text-[#3B2618]">{user?.email || '—'}</span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/60 flex items-center gap-2.5">
+                <div className="p-3.5 rounded-xl border border-[#DECBB3] bg-[#EFE3D3]/60 flex items-center gap-2.5">
                   <FileText className="w-4 h-4 text-amber-600 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] text-zinc-400 block font-medium">Application ID</span>
-                    <span className="font-mono font-bold text-zinc-800">
+                    <span className="text-[10px] text-[#9C806C] block font-medium">Application ID</span>
+                    <span className="font-mono font-bold text-[#3B2618]">
                       {user?.astrologerApplication?.application_id || (user?.id ? `AW-${user.id.slice(0, 8).toUpperCase()}` : 'AW-ASTRO-PENDING')}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/60 flex items-center gap-2.5">
+                <div className="p-3.5 rounded-xl border border-[#DECBB3] bg-[#EFE3D3]/60 flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-amber-600 flex-shrink-0" />
                   <div>
-                    <span className="text-[10px] text-zinc-400 block font-medium">Verification Status</span>
+                    <span className="text-[10px] text-[#9C806C] block font-medium">Verification Status</span>
                     <span className="font-bold text-amber-700">
                       {isRejected ? 'Rejected' : 'Verification Under Process'}
                     </span>
@@ -377,7 +377,7 @@ export default function PortalGuard({ children }: PortalGuardProps) {
                 type="button"
                 onClick={handleCheckStatus}
                 disabled={isCheckingStatus}
-                className="w-full sm:flex-1 h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#1E1E1E] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full sm:flex-1 h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#3B2618] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {isCheckingStatus ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -390,17 +390,17 @@ export default function PortalGuard({ children }: PortalGuardProps) {
               <button
                 type="button"
                 onClick={() => logout()}
-                className="w-full sm:w-auto px-5 h-12 rounded-xl border border-zinc-200 text-zinc-700 hover:bg-zinc-100 font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto px-5 h-12 rounded-xl border border-[#DECBB3] text-[#5A3E2B] hover:bg-[#EAD9C3] font-semibold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Log Out</span>
               </button>
             </div>
 
-            <p className="text-[11px] text-zinc-400 text-center">
+            <p className="text-[11px] text-[#9C806C] text-center">
               Need assistance with your verification? Contact our support desk at{' '}
-              <a href="mailto:astrowave.official999@gmail.com" className="text-amber-700 font-semibold underline">
-                astrowave.official999@gmail.com
+              <a href="mailto:astrotime.official999@gmail.com" className="text-amber-700 font-semibold underline">
+                astrotime.official999@gmail.com
               </a>
             </p>
           </div>
@@ -411,7 +411,7 @@ export default function PortalGuard({ children }: PortalGuardProps) {
 
   // User is fully authenticated and verified as astrologer - render full portal shell
   return (
-    <div className="min-h-screen flex antialiased bg-[#FFFDF7] text-[#18181B]">
+    <div className="min-h-screen flex antialiased bg-[#F5ECE0] text-[#3B2618]">
       {/* Desktop Persistent Sidebar */}
       <div className="hidden lg:block">
         <AstrologerSidebar />
@@ -431,9 +431,9 @@ export default function PortalGuard({ children }: PortalGuardProps) {
       )}
 
       {/* Main Application Area */}
-      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto bg-[#FFFDF7]">
+      <div className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto bg-[#F5ECE0]">
         <AstrologerHeader onMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-[#FFFDF7] text-[#18181B]">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 bg-[#F5ECE0] text-[#3B2618]">
           {children}
         </main>
       </div>

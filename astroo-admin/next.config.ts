@@ -1,12 +1,5 @@
 import type { NextConfig } from "next";
 
-const configuredApi =
-  process.env.BACKEND_URL
-    ? (process.env.BACKEND_URL.endsWith('/api') ? process.env.BACKEND_URL : `${process.env.BACKEND_URL}/api`)
-    : process.env.API_BASE_URL ||
-      process.env.NEXT_PUBLIC_API_URL ||
-      "https://astrowavebackend-production.up.railway.app/api";
-
 const nextConfig: NextConfig = {
   basePath: "/admin",
   async redirects() {
@@ -16,14 +9,6 @@ const nextConfig: NextConfig = {
         destination: "/admin",
         permanent: false,
         basePath: false,
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: "/api/:path*",
-        destination: `${configuredApi}/:path*`,
       },
     ];
   },

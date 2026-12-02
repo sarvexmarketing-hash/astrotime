@@ -329,17 +329,17 @@ export default function AstrologerDashboard() {
   const perMinuteRate = profile?.per_minute_rate || 25;
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] text-[#18181B] pb-24">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       {/* Top Header matching astrologer_screen.png */}
-      <header className="sticky top-0 z-30 bg-[#FFFDF7]/95 backdrop-blur-md px-4 sm:px-6 py-4 flex items-center justify-between border-b border-[#FDE68A]/60">
-        <h1 className="text-xl sm:text-2xl font-black text-[#18181B] tracking-tight">
+      <header className="sticky top-0 z-30 bg-[#F5ECE0]/95 backdrop-blur-md px-4 sm:px-6 py-4 flex items-center justify-between border-b border-[#DECBB3]/60">
+        <h1 className="text-xl sm:text-2xl font-black text-[#3B2618] tracking-tight">
           Astrologer Portal
         </h1>
         <div className="flex items-center gap-2.5">
           {/* Floating Balance Pill matching History screen */}
           <Link
             href="/consultations"
-            className="bg-white px-3.5 py-1.5 rounded-full shadow-xs border border-orange-200/80 flex items-center gap-1 hover:border-orange-400 transition-colors"
+            className="bg-[#FBF6EE] px-3.5 py-1.5 rounded-full shadow-xs border border-orange-200/80 flex items-center gap-1 hover:border-orange-400 transition-colors"
           >
             <span className="text-xs font-bold text-[#1F1F1F]">₹</span>
             <span className="text-xs font-extrabold text-[#1F1F1F] tracking-tight">
@@ -349,7 +349,7 @@ export default function AstrologerDashboard() {
 
           <Link
             href="/notifications"
-            className="p-2 rounded-full hover:bg-[#FFFBEB] text-[#52525B] hover:text-[#18181B] transition-colors relative"
+            className="p-2 rounded-full hover:bg-[#EFE3D3] text-[#5A3E2B] hover:text-[#3B2618] transition-colors relative"
           >
             <Bell className="w-6 h-6" />
             {pendingRequests.length > 0 && (
@@ -358,9 +358,9 @@ export default function AstrologerDashboard() {
           </Link>
           <Link
             href="/profile"
-            className="p-1 rounded-full text-[#52525B] hover:text-[#18181B] transition-colors"
+            className="p-1 rounded-full text-[#5A3E2B] hover:text-[#3B2618] transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-[#FEF08A] border border-[#FDE68A] flex items-center justify-center font-bold text-xs text-[#78350F]">
+            <div className="w-8 h-8 rounded-full bg-[#FEF08A] border border-[#DECBB3] flex items-center justify-center font-bold text-xs text-[#4A2C18]">
               {user?.fullName ? user.fullName[0].toUpperCase() : "J"}
             </div>
           </Link>
@@ -371,16 +371,16 @@ export default function AstrologerDashboard() {
         {/* ========================================================================= */}
         {/* 1. WELCOME & ONLINE STATUS CARD (Matching astrologer_screen.png)          */}
         {/* ========================================================================= */}
-        <div className="bg-white rounded-3xl border border-[#FDE68A] p-5 shadow-xs">
+        <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-5 shadow-xs">
           <div className="flex items-center gap-3.5">
             {/* Yellow Om Icon Box */}
-            <div className="w-14 h-14 rounded-2xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-3xl font-bold text-[#A21CAF] flex-shrink-0 shadow-xs">
+            <div className="w-14 h-14 rounded-2xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-3xl font-bold text-[#A21CAF] flex-shrink-0 shadow-xs">
               <span className="select-none">ॐ</span>
             </div>
 
             <div className="flex-1 min-w-0">
-              <span className="text-xs text-[#71717A] block leading-tight font-medium">Welcome,</span>
-              <h2 className="text-lg font-black text-[#18181B] truncate leading-tight mt-0.5">
+              <span className="text-xs text-[#7A5E4B] block leading-tight font-medium">Welcome,</span>
+              <h2 className="text-lg font-black text-[#3B2618] truncate leading-tight mt-0.5">
                 {user?.fullName || profile?.display_name || "Astrologer"}
               </h2>
               <div className="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-md bg-[#DCFCE7] text-[#15803D] text-[11px] font-bold">
@@ -390,7 +390,7 @@ export default function AstrologerDashboard() {
             </div>
           </div>
 
-          <div className="border-t border-[#FDE68A]/60 my-4" />
+          <div className="border-t border-[#DECBB3]/60 my-4" />
 
           {/* Online Toggle Row */}
           <div className="flex items-center justify-between">
@@ -409,7 +409,7 @@ export default function AstrologerDashboard() {
               />
               <span
                 className={`text-sm font-bold transition-colors ${
-                  isOnline ? "text-[#18181B]" : "text-[#71717A]"
+                  isOnline ? "text-[#3B2618]" : "text-[#7A5E4B]"
                 }`}
               >
                 {isOnline ? "You are Online (Discoverable)" : "You are Offline (Not Discoverable)"}
@@ -424,16 +424,16 @@ export default function AstrologerDashboard() {
                 isOnline ? "bg-[#10B981] justify-end" : "bg-slate-300 justify-start"
               }`}
             >
-              <div className="w-5 h-5 rounded-full bg-white shadow-md transform transition-transform" />
+              <div className="w-5 h-5 rounded-full bg-[#FBF6EE] shadow-md transform transition-transform" />
             </button>
           </div>
 
-          <div className="border-t border-[#FDE68A]/60 my-4" />
+          <div className="border-t border-[#DECBB3]/60 my-4" />
 
           {/* Consultation Channels Selection */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#18181B]">Consultation Channels</span>
+              <span className="text-xs font-bold text-[#3B2618]">Consultation Channels</span>
               {!chatEnabled && callEnabled ? (
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-900 border border-blue-300">
                   📞 Call Only Mode
@@ -456,8 +456,8 @@ export default function AstrologerDashboard() {
                 onClick={handleToggleChat}
                 className={`p-3 rounded-2xl border flex items-center justify-between transition-all cursor-pointer ${
                   chatEnabled
-                    ? "bg-[#FEF08A]/60 border-[#F7C93E] text-[#78350F]"
-                    : "bg-zinc-50 border-zinc-200 text-zinc-400 opacity-60"
+                    ? "bg-[#FEF08A]/60 border-[#F7C93E] text-[#4A2C18]"
+                    : "bg-[#EFE3D3] border-[#DECBB3] text-[#9C806C] opacity-60"
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -468,7 +468,7 @@ export default function AstrologerDashboard() {
                   </div>
                 </div>
                 <div className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-colors ${chatEnabled ? "bg-[#10B981] justify-end" : "bg-zinc-300 justify-start"}`}>
-                  <div className="w-4 h-4 rounded-full bg-white shadow-xs" />
+                  <div className="w-4 h-4 rounded-full bg-[#FBF6EE] shadow-xs" />
                 </div>
               </button>
 
@@ -478,8 +478,8 @@ export default function AstrologerDashboard() {
                 onClick={handleToggleCall}
                 className={`p-3 rounded-2xl border flex items-center justify-between transition-all cursor-pointer ${
                   callEnabled
-                    ? "bg-[#FEF08A]/60 border-[#F7C93E] text-[#78350F]"
-                    : "bg-zinc-50 border-zinc-200 text-zinc-400 opacity-60"
+                    ? "bg-[#FEF08A]/60 border-[#F7C93E] text-[#4A2C18]"
+                    : "bg-[#EFE3D3] border-[#DECBB3] text-[#9C806C] opacity-60"
                 }`}
               >
                 <div className="flex items-center gap-2">
@@ -490,7 +490,7 @@ export default function AstrologerDashboard() {
                   </div>
                 </div>
                 <div className={`w-9 h-5 rounded-full p-0.5 flex items-center transition-colors ${callEnabled ? "bg-[#10B981] justify-end" : "bg-zinc-300 justify-start"}`}>
-                  <div className="w-4 h-4 rounded-full bg-white shadow-xs" />
+                  <div className="w-4 h-4 rounded-full bg-[#FBF6EE] shadow-xs" />
                 </div>
               </button>
             </div>
@@ -500,18 +500,18 @@ export default function AstrologerDashboard() {
         {/* ========================================================================= */}
         {/* 2. WAITING CUSTOMERS & CONSULTATION QUEUE (Selectable by Astrologer)       */}
         {/* ========================================================================= */}
-        <div className="bg-white rounded-3xl border border-[#FDE68A] p-5 shadow-xs space-y-3.5">
+        <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-5 shadow-xs space-y-3.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="text-xl select-none">👥</span>
               <div>
-                <h3 className="text-sm font-black text-[#18181B] tracking-tight flex items-center gap-2">
+                <h3 className="text-sm font-black text-[#3B2618] tracking-tight flex items-center gap-2">
                   <span>Waiting Customers</span>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#FEF08A] text-[#78350F] border border-[#F7C93E]">
+                  <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#FEF08A] text-[#4A2C18] border border-[#F7C93E]">
                     {pendingRequests.length}
                   </span>
                 </h3>
-                <p className="text-[11px] text-[#71717A]">
+                <p className="text-[11px] text-[#7A5E4B]">
                   {isOnline
                     ? "Select a seeker below to accept and start their consultation"
                     : "Toggle to Discoverable above to accept waiting seekers"}
@@ -526,9 +526,9 @@ export default function AstrologerDashboard() {
           </div>
 
           {pendingRequests.length === 0 ? (
-            <div className="py-5 px-4 rounded-2xl bg-[#FFFDF7] border border-dashed border-[#FDE68A] text-center space-y-1">
-              <p className="text-xs font-bold text-[#18181B]">No customers waiting right now</p>
-              <p className="text-[11px] text-[#71717A]">
+            <div className="py-5 px-4 rounded-2xl bg-[#F5ECE0] border border-dashed border-[#DECBB3] text-center space-y-1">
+              <p className="text-xs font-bold text-[#3B2618]">No customers waiting right now</p>
+              <p className="text-[11px] text-[#7A5E4B]">
                 {isOnline
                   ? "You are online and discoverable! When seekers request a chat or call, they will appear here for you to select."
                   : "Switch your status to Discoverable above so seekers can find you."}
@@ -539,23 +539,23 @@ export default function AstrologerDashboard() {
               {pendingRequests.map((req) => (
                 <div
                   key={req.id}
-                  className="p-3.5 rounded-2xl bg-[#FEF9C3]/40 border border-[#FDE68A] hover:bg-[#FEF9C3] hover:border-[#F7C93E] transition-all flex items-center justify-between gap-3 group"
+                  className="p-3.5 rounded-2xl bg-[#FEF08A]/40 border border-[#DECBB3] hover:bg-[#FEF08A] hover:border-[#F7C93E] transition-all flex items-center justify-between gap-3 group"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-xl bg-[#FEF08A] border border-[#F7C93E] text-[#78350F] flex items-center justify-center font-bold text-base shrink-0 shadow-2xs">
+                    <div className="w-11 h-11 rounded-xl bg-[#FEF08A] border border-[#F7C93E] text-[#4A2C18] flex items-center justify-center font-bold text-base shrink-0 shadow-2xs">
                       {req.customer_name ? req.customer_name[0].toUpperCase() : 'C'}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-xs sm:text-sm font-bold text-[#18181B] truncate">
+                        <h4 className="text-xs sm:text-sm font-bold text-[#3B2618] truncate">
                           {req.customer_name || 'Seeker'}
                         </h4>
                         <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-300">
                           {req.type === 'call' ? '📞 Call' : req.type === 'video' ? '📹 Video' : '💬 Chat'}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#71717A] mt-0.5">
-                        Rate: <strong className="text-[#18181B]">₹{req.rate_per_minute}/min</strong> • <span className="text-emerald-700 font-bold">Waiting in queue</span>
+                      <p className="text-[11px] text-[#7A5E4B] mt-0.5">
+                        Rate: <strong className="text-[#3B2618]">₹{req.rate_per_minute}/min</strong> • <span className="text-emerald-700 font-bold">Waiting in queue</span>
                       </p>
                     </div>
                   </div>
@@ -607,7 +607,7 @@ export default function AstrologerDashboard() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer shadow-xs ${
                 historyTab === "recent"
                   ? "bg-[#FA5A2A] text-white shadow-orange-300/40"
-                  : "bg-white text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50"
+                  : "bg-[#FBF6EE] text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50"
               }`}
             >
               <Phone className={`w-3.5 h-3.5 ${historyTab === "recent" ? "text-white" : "text-[#FA5A2A]"}`} />
@@ -620,10 +620,10 @@ export default function AstrologerDashboard() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer shadow-xs ${
                 historyTab === "missed"
                   ? "bg-[#FA5A2A] text-white shadow-orange-300/40"
-                  : "bg-white text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50"
+                  : "bg-[#FBF6EE] text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50"
               }`}
             >
-              <PhoneOff className={`w-3.5 h-3.5 ${historyTab === "missed" ? "text-white" : "text-[#71717A]"}`} />
+              <PhoneOff className={`w-3.5 h-3.5 ${historyTab === "missed" ? "text-white" : "text-[#7A5E4B]"}`} />
               <span>Missed Calls</span>
             </button>
           </div>
@@ -633,7 +633,7 @@ export default function AstrologerDashboard() {
             {(historyTab === "recent" ? recentCallsList : missedCallsList).slice(0, 5).map((item) => (
               <div
                 key={item.id}
-                className="py-3 flex items-center justify-between gap-3 group transition-colors hover:bg-white/40 px-1 rounded-2xl"
+                className="py-3 flex items-center justify-between gap-3 group transition-colors hover:bg-[#FBF6EE]/40 px-1 rounded-2xl"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="relative w-11 h-11 rounded-full overflow-hidden shrink-0 bg-orange-100 border border-orange-200/60 shadow-xs">
@@ -650,7 +650,7 @@ export default function AstrologerDashboard() {
                     <h4 className="text-sm font-semibold text-[#1F1F1F] truncate leading-tight">
                       {item.name}
                     </h4>
-                    <div className="flex items-center gap-1.5 text-xs text-[#71717A] mt-1 font-normal">
+                    <div className="flex items-center gap-1.5 text-xs text-[#7A5E4B] mt-1 font-normal">
                       <span>{item.time}</span>
                       <span>•</span>
                       <span className="inline-flex items-center gap-1">
@@ -668,7 +668,7 @@ export default function AstrologerDashboard() {
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <span className={`text-sm font-semibold ${item.isMissed ? "text-zinc-400" : "text-[#1F1F1F]"}`}>
+                  <span className={`text-sm font-semibold ${item.isMissed ? "text-[#9C806C]" : "text-[#1F1F1F]"}`}>
                     {item.earningsText}
                   </span>
                 </div>
@@ -680,8 +680,8 @@ export default function AstrologerDashboard() {
         {/* ========================================================================= */}
         {/* 3. SERVICES & OPERATIONS HUB (Matching astrologer_screen.png)             */}
         {/* ========================================================================= */}
-        <div className="bg-white rounded-3xl border border-[#FDE68A] p-5 shadow-xs space-y-3.5">
-          <h3 className="text-sm font-black text-[#18181B] tracking-tight">
+        <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-5 shadow-xs space-y-3.5">
+          <h3 className="text-sm font-black text-[#3B2618] tracking-tight">
             Services & Operations Hub
           </h3>
 
@@ -689,41 +689,41 @@ export default function AstrologerDashboard() {
             {/* Tile 1: Poojas */}
             <Link
               href="/consultations"
-              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#FDE68A]/80 transition-all text-center min-h-[92px]"
+              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF08A] hover:bg-[#FEF08A] border border-[#DECBB3]/80 transition-all text-center min-h-[92px]"
             >
               <span className="text-xl mb-1 text-[#A21CAF] font-bold select-none">ॐ</span>
-              <span className="text-xs font-bold text-[#18181B] leading-tight">Poojas</span>
-              <span className="text-[10px] text-[#71717A] mt-0.5">Bookings</span>
+              <span className="text-xs font-bold text-[#3B2618] leading-tight">Poojas</span>
+              <span className="text-[10px] text-[#7A5E4B] mt-0.5">Bookings</span>
             </Link>
 
             {/* Tile 2: Muhurat */}
             <Link
               href="/requests"
-              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#FDE68A]/80 transition-all text-center min-h-[92px]"
+              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF08A] hover:bg-[#FEF08A] border border-[#DECBB3]/80 transition-all text-center min-h-[92px]"
             >
-              <span className="text-xl mb-1 text-[#D97706] select-none">✨</span>
-              <span className="text-xs font-bold text-[#18181B] leading-tight">Muhurat</span>
-              <span className="text-[10px] text-[#71717A] mt-0.5">Requests</span>
+              <span className="text-xl mb-1 text-[#9A5B25] select-none">✨</span>
+              <span className="text-xs font-bold text-[#3B2618] leading-tight">Muhurat</span>
+              <span className="text-[10px] text-[#7A5E4B] mt-0.5">Requests</span>
             </Link>
 
             {/* Tile 3: Payouts */}
             <Link
               href="/payouts"
-              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#FDE68A]/80 transition-all text-center min-h-[92px]"
+              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF08A] hover:bg-[#FEF08A] border border-[#DECBB3]/80 transition-all text-center min-h-[92px]"
             >
               <span className="text-xl mb-1 select-none">💰</span>
-              <span className="text-xs font-bold text-[#18181B] leading-tight">Payouts</span>
-              <span className="text-[10px] text-[#71717A] mt-0.5">Ledger</span>
+              <span className="text-xs font-bold text-[#3B2618] leading-tight">Payouts</span>
+              <span className="text-[10px] text-[#7A5E4B] mt-0.5">Ledger</span>
             </Link>
 
             {/* Tile 4: Support */}
             <Link
               href="/availability"
-              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF9C3] hover:bg-[#FEF08A] border border-[#FDE68A]/80 transition-all text-center min-h-[92px]"
+              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#FEF08A] hover:bg-[#FEF08A] border border-[#DECBB3]/80 transition-all text-center min-h-[92px]"
             >
               <span className="text-xl mb-1 select-none">🛡️</span>
-              <span className="text-xs font-bold text-[#18181B] leading-tight">Support</span>
-              <span className="text-[10px] text-[#71717A] mt-0.5">Help Desk</span>
+              <span className="text-xs font-bold text-[#3B2618] leading-tight">Support</span>
+              <span className="text-[10px] text-[#7A5E4B] mt-0.5">Help Desk</span>
             </Link>
           </div>
         </div>
@@ -735,13 +735,13 @@ export default function AstrologerDashboard() {
           {/* Card 1: Today's Earnings */}
           <Link
             href="/earnings"
-            className="bg-white rounded-3xl border border-[#FDE68A] p-4 shadow-xs hover:border-[#F7C93E] transition-all"
+            className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-4 shadow-xs hover:border-[#F7C93E] transition-all"
           >
             <span className="text-2xl mb-1 block select-none">💰</span>
-            <div className="text-2xl font-black text-[#18181B] tracking-tight">
+            <div className="text-2xl font-black text-[#3B2618] tracking-tight">
               ₹{todayEarnings}
             </div>
-            <div className="text-xs text-[#71717A] font-medium mt-0.5">
+            <div className="text-xs text-[#7A5E4B] font-medium mt-0.5">
               Today's Earnings
             </div>
           </Link>
@@ -749,25 +749,25 @@ export default function AstrologerDashboard() {
           {/* Card 2: Consultations */}
           <Link
             href="/consultations"
-            className="bg-white rounded-3xl border border-[#FDE68A] p-4 shadow-xs hover:border-[#F7C93E] transition-all"
+            className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-4 shadow-xs hover:border-[#F7C93E] transition-all"
           >
             <span className="text-2xl mb-1 block select-none">💬</span>
-            <div className="text-2xl font-black text-[#18181B] tracking-tight">
+            <div className="text-2xl font-black text-[#3B2618] tracking-tight">
               {totalConsultations}
             </div>
-            <div className="text-xs text-[#71717A] font-medium mt-0.5">
+            <div className="text-xs text-[#7A5E4B] font-medium mt-0.5">
               Consultations
             </div>
           </Link>
 
           {/* Card 3: Current Rating */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-4 shadow-xs">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-4 shadow-xs">
             <span className="text-2xl mb-1 block select-none">🌟</span>
-            <div className="text-2xl font-black text-[#18181B] tracking-tight flex items-center gap-1.5">
+            <div className="text-2xl font-black text-[#3B2618] tracking-tight flex items-center gap-1.5">
               <span>{rating}</span>
               <span className="text-amber-500 text-xl">★</span>
             </div>
-            <div className="text-xs text-[#71717A] font-medium mt-0.5">
+            <div className="text-xs text-[#7A5E4B] font-medium mt-0.5">
               Current Rating
             </div>
           </div>
@@ -775,13 +775,13 @@ export default function AstrologerDashboard() {
           {/* Card 4: Experience */}
           <Link
             href="/profile"
-            className="bg-white rounded-3xl border border-[#FDE68A] p-4 shadow-xs hover:border-[#F7C93E] transition-all"
+            className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-4 shadow-xs hover:border-[#F7C93E] transition-all"
           >
             <span className="text-2xl mb-1 block select-none">⏱️</span>
-            <div className="text-2xl font-black text-[#18181B] tracking-tight">
+            <div className="text-2xl font-black text-[#3B2618] tracking-tight">
               {experienceYears} yrs
             </div>
-            <div className="text-xs text-[#71717A] font-medium mt-0.5">
+            <div className="text-xs text-[#7A5E4B] font-medium mt-0.5">
               Experience
             </div>
           </Link>
@@ -790,15 +790,15 @@ export default function AstrologerDashboard() {
         {/* ========================================================================= */}
         {/* 4. CONSULTATION CHANNELS (Matching astrologer_screen.png)                 */}
         {/* ========================================================================= */}
-        <div className="bg-white rounded-3xl border border-[#FDE68A] p-5 shadow-xs space-y-4">
-          <h3 className="text-sm font-black text-[#18181B] tracking-tight">
+        <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-5 shadow-xs space-y-4">
+          <h3 className="text-sm font-black text-[#3B2618] tracking-tight">
             Consultation Channels
           </h3>
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="text-lg select-none">💬</span>
-              <span className="text-sm font-bold text-[#18181B]">
+              <span className="text-sm font-bold text-[#3B2618]">
                 Chat Consultations (₹{perMinuteRate}/min)
               </span>
             </div>
@@ -810,7 +810,7 @@ export default function AstrologerDashboard() {
                 chatEnabled ? "bg-[#EA580C] justify-end" : "bg-slate-300 justify-start"
               }`}
             >
-              <div className="w-5 h-5 rounded-full bg-white shadow-md transform transition-transform" />
+              <div className="w-5 h-5 rounded-full bg-[#FBF6EE] shadow-md transform transition-transform" />
             </button>
           </div>
         </div>
@@ -819,7 +819,7 @@ export default function AstrologerDashboard() {
       {/* ========================================================================= */}
       {/* 5. BOTTOM NAVIGATION BAR (Matching screenshot exactly)                    */}
       {/* ========================================================================= */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-orange-100 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] px-6 py-2.5 flex items-center justify-around max-w-md sm:max-w-xl md:max-w-2xl mx-auto">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-t border-orange-100 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] px-6 py-2.5 flex items-center justify-around max-w-md sm:max-w-xl md:max-w-2xl mx-auto">
         <Link
           href="/dashboard"
           className="flex flex-col items-center py-1 px-3 text-[#FA5A2A] font-bold"
@@ -830,7 +830,7 @@ export default function AstrologerDashboard() {
 
         <Link
           href="/consultations"
-          className="flex flex-col items-center py-1 px-3 text-[#71717A] hover:text-[#1F1F1F] transition-colors"
+          className="flex flex-col items-center py-1 px-3 text-[#7A5E4B] hover:text-[#1F1F1F] transition-colors"
         >
           <RotateCcw className="w-5 h-5" />
           <span className="text-[11px] font-medium mt-1">History</span>
@@ -838,7 +838,7 @@ export default function AstrologerDashboard() {
 
         <Link
           href="/requests"
-          className="flex flex-col items-center py-1 px-3 text-[#71717A] hover:text-[#1F1F1F] transition-colors relative"
+          className="flex flex-col items-center py-1 px-3 text-[#7A5E4B] hover:text-[#1F1F1F] transition-colors relative"
         >
           <div className="relative">
             <MessageSquare className="w-5 h-5" />
@@ -853,7 +853,7 @@ export default function AstrologerDashboard() {
 
         <Link
           href="/profile"
-          className="flex flex-col items-center py-1 px-3 text-[#71717A] hover:text-[#1F1F1F] transition-colors"
+          className="flex flex-col items-center py-1 px-3 text-[#7A5E4B] hover:text-[#1F1F1F] transition-colors"
         >
           <User className="w-5 h-5" />
           <span className="text-[11px] font-medium mt-1">Profile</span>

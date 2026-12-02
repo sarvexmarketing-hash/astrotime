@@ -92,31 +92,31 @@ export default function PoojaPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] pb-24">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       <div className="max-w-md sm:max-w-xl md:max-w-2xl mx-auto px-4 py-3 space-y-4">
         {/* Top App Bar (PoojaMarketplaceScreen.kt lines 53-86) */}
-        <div className="flex items-center justify-between py-2 border-b border-[#FDE68A]/60">
+        <div className="flex items-center justify-between py-2 border-b border-[#DECBB3]/60">
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
-              className="p-2 -ml-2 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors"
+              className="p-2 -ml-2 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
             >
               <ArrowLeft className="w-6 h-6" />
             </button>
-            <h1 className="text-xl font-bold text-[#18181B]">Book a Pooja</h1>
+            <h1 className="text-xl font-bold text-[#3B2618]">Book a Pooja</h1>
           </div>
 
           <div className="flex items-center gap-1">
             <button
               onClick={() => setIsSearchActive(!isSearchActive)}
-              className="p-2 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors"
+              className="p-2 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
             >
               {isSearchActive ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
             </button>
 
             <button
               onClick={() => router.push("/bookings")}
-              className="p-2 rounded-full hover:bg-[#FFFBEB] text-[#D97706] transition-colors"
+              className="p-2 rounded-full hover:bg-[#EFE3D3] text-[#9A5B25] transition-colors"
               title="My Bookings"
             >
               <Calendar className="w-5 h-5" />
@@ -132,7 +132,7 @@ export default function PoojaPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search rituals, deities, sankalp..."
-              className="w-full px-4 py-2.5 bg-white border border-[#FDE68A] rounded-xl text-xs sm:text-sm text-[#18181B] focus:outline-none focus:border-[#D97706]"
+              className="w-full px-4 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl text-xs sm:text-sm text-[#3B2618] focus:outline-none focus:border-[#9A5B25]"
             />
           </div>
         )}
@@ -148,8 +148,8 @@ export default function PoojaPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all whitespace-nowrap ${
                   isSelected
-                    ? "bg-[#FEF08A] border-[#F7C93E] text-[#78350F]"
-                    : "bg-white border-[#FDE68A] text-[#71717A] hover:bg-[#FFFBEB]"
+                    ? "bg-[#FEF08A] border-[#F7C93E] text-[#4A2C18]"
+                    : "bg-[#FBF6EE] border-[#DECBB3] text-[#7A5E4B] hover:bg-[#EFE3D3]"
                 }`}
               >
                 {cat}
@@ -161,35 +161,35 @@ export default function PoojaPage() {
         {/* Pooja Cards List */}
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center">
-            <Loader2 className="w-8 h-8 animate-spin text-[#D97706]" />
-            <span className="text-xs text-[#71717A] mt-2">Loading Vedic rituals...</span>
+            <Loader2 className="w-8 h-8 animate-spin text-[#9A5B25]" />
+            <span className="text-xs text-[#7A5E4B] mt-2">Loading Vedic rituals...</span>
           </div>
         ) : filteredPoojas.length === 0 ? (
           <div className="py-20 text-center space-y-2">
-            <Sparkles className="w-12 h-12 text-[#D97706]/40 mx-auto" />
-            <h3 className="text-sm font-bold text-[#18181B]">No rituals found</h3>
-            <p className="text-xs text-[#71717A]">Try adjusting your search query or filter category.</p>
+            <Sparkles className="w-12 h-12 text-[#9A5B25]/40 mx-auto" />
+            <h3 className="text-sm font-bold text-[#3B2618]">No rituals found</h3>
+            <p className="text-xs text-[#7A5E4B]">Try adjusting your search query or filter category.</p>
           </div>
         ) : (
           <div className="space-y-3.5">
             {filteredPoojas.map((pooja) => (
               <div
                 key={pooja.id}
-                className="bg-white rounded-2xl border border-[#FDE68A] p-4 shadow-2xs hover:shadow-xs transition-all space-y-3"
+                className="bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] p-4 shadow-2xs hover:shadow-xs transition-all space-y-3"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#FEF08A] border border-[#F7C93E] flex items-center justify-center text-2xl text-[#78350F] flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#FEF08A] border border-[#F7C93E] flex items-center justify-center text-2xl text-[#4A2C18] flex-shrink-0">
                     ॐ
                   </div>
 
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-sm sm:text-base font-bold text-[#18181B] truncate">{pooja.name}</h3>
-                    <p className="text-xs text-[#71717A] line-clamp-2 mt-0.5 leading-relaxed">
+                    <h3 className="text-sm sm:text-base font-bold text-[#3B2618] truncate">{pooja.name}</h3>
+                    <p className="text-xs text-[#7A5E4B] line-clamp-2 mt-0.5 leading-relaxed">
                       {pooja.description}
                     </p>
-                    <div className="flex items-center gap-3 text-[11px] text-[#A1A1AA] mt-1.5">
+                    <div className="flex items-center gap-3 text-[11px] text-[#9C806C] mt-1.5">
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#D97706]" />
+                        <Clock className="w-3.5 h-3.5 text-[#9A5B25]" />
                         {pooja.duration_minutes || 60} mins
                       </span>
                       <span>•</span>
@@ -198,15 +198,15 @@ export default function PoojaPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#FDE68A]/60">
+                <div className="flex items-center justify-between pt-2 border-t border-[#DECBB3]/60">
                   <div>
-                    <span className="text-[10px] text-[#71717A] block">Dakshina</span>
-                    <span className="text-base font-bold text-[#18181B]">₹{Number(pooja.price || 1100).toFixed(0)}</span>
+                    <span className="text-[10px] text-[#7A5E4B] block">Dakshina</span>
+                    <span className="text-base font-bold text-[#3B2618]">₹{Number(pooja.price || 1100).toFixed(0)}</span>
                   </div>
 
                   <button
                     onClick={() => setBookingModalPooja(pooja)}
-                    className="px-5 py-2 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#18181B] font-bold text-xs shadow-2xs hover:shadow-xs transition-all"
+                    className="px-5 py-2 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] font-bold text-xs shadow-2xs hover:shadow-xs transition-all"
                   >
                     Book Pooja
                   </button>
@@ -219,9 +219,9 @@ export default function PoojaPage() {
         {/* Booking Dialog Modal */}
         {bookingModalPooja && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-2xs">
-            <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-[#FDE68A] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#FDE68A]/60 pb-2">
-                <h3 className="text-base font-bold text-[#18181B] truncate">
+            <div className="bg-[#FBF6EE] rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-[#DECBB3] space-y-4">
+              <div className="flex items-center justify-between border-b border-[#DECBB3]/60 pb-2">
+                <h3 className="text-base font-bold text-[#3B2618] truncate">
                   Book {bookingModalPooja.name}
                 </h3>
                 <button
@@ -240,35 +240,35 @@ export default function PoojaPage() {
               ) : (
                 <form onSubmit={handleBookSubmit} className="space-y-3 text-xs">
                   <div>
-                    <label className="block font-semibold text-[#18181B] mb-1">Gotra</label>
+                    <label className="block font-semibold text-[#3B2618] mb-1">Gotra</label>
                     <input
                       type="text"
                       value={gotra}
                       onChange={(e) => setGotra(e.target.value)}
                       placeholder="e.g., Kashyapa, Bharadwaj"
-                      className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#FDE68A] rounded-xl focus:outline-none focus:border-[#D97706]"
+                      className="w-full px-3 py-2 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-[#18181B] mb-1">Sankalp / Intention</label>
+                    <label className="block font-semibold text-[#3B2618] mb-1">Sankalp / Intention</label>
                     <textarea
                       rows={2}
                       value={sankalp}
                       onChange={(e) => setSankalp(e.target.value)}
                       placeholder="Prayers for family health, peace, career progress..."
-                      className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#FDE68A] rounded-xl focus:outline-none focus:border-[#D97706] resize-none"
+                      className="w-full px-3 py-2 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25] resize-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-[#18181B] mb-1">Preferred Date</label>
+                    <label className="block font-semibold text-[#3B2618] mb-1">Preferred Date</label>
                     <input
                       type="date"
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
                       required
-                      className="w-full px-3 py-2 bg-[#FFFFFF] border border-[#FDE68A] rounded-xl focus:outline-none focus:border-[#D97706]"
+                      className="w-full px-3 py-2 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
                     />
                   </div>
 
@@ -276,7 +276,7 @@ export default function PoojaPage() {
                     <button
                       type="submit"
                       disabled={isBooking}
-                      className="w-full py-2.5 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#18181B] font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-2"
+                      className="w-full py-2.5 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] font-bold text-xs shadow-xs transition-all flex items-center justify-center gap-2"
                     >
                       {isBooking ? (
                         <>

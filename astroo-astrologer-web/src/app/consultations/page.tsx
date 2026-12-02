@@ -246,7 +246,7 @@ export default function AstrologerConsultationsPage() {
           </h1>
 
           {/* Floating Balance Pill */}
-          <div className="bg-white px-4 py-2 rounded-full shadow-xs border border-orange-100 flex items-center gap-1">
+          <div className="bg-[#FBF6EE] px-4 py-2 rounded-full shadow-xs border border-orange-100 flex items-center gap-1">
             <span className="text-sm font-bold text-[#1F1F1F]">₹</span>
             <span className="text-sm font-extrabold text-[#1F1F1F] tracking-tight">
               {balanceDisplay}
@@ -264,7 +264,7 @@ export default function AstrologerConsultationsPage() {
             className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs ${
               activeTab === 'recent'
                 ? 'bg-[#FA5A2A] text-white shadow-orange-300/40'
-                : 'bg-white text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50'
+                : 'bg-[#FBF6EE] text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50'
             }`}
           >
             <Phone className={`w-4 h-4 ${activeTab === 'recent' ? 'text-white' : 'text-[#FA5A2A]'}`} />
@@ -277,10 +277,10 @@ export default function AstrologerConsultationsPage() {
             className={`flex items-center gap-2.5 px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs ${
               activeTab === 'missed'
                 ? 'bg-[#FA5A2A] text-white shadow-orange-300/40'
-                : 'bg-white text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50'
+                : 'bg-[#FBF6EE] text-[#1F1F1F] border border-orange-100 hover:bg-orange-50/50'
             }`}
           >
-            <PhoneOff className={`w-4 h-4 ${activeTab === 'missed' ? 'text-white' : 'text-[#71717A]'}`} />
+            <PhoneOff className={`w-4 h-4 ${activeTab === 'missed' ? 'text-white' : 'text-[#7A5E4B]'}`} />
             <span>Missed Calls</span>
           </button>
         </div>
@@ -292,7 +292,7 @@ export default function AstrologerConsultationsPage() {
           {displayedList.map((item) => (
             <div
               key={item.id}
-              className="py-4 flex items-center justify-between gap-3 group transition-colors hover:bg-white/40 px-2 rounded-2xl"
+              className="py-4 flex items-center justify-between gap-3 group transition-colors hover:bg-[#FBF6EE]/40 px-2 rounded-2xl"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 {/* Circular Avatar */}
@@ -312,7 +312,7 @@ export default function AstrologerConsultationsPage() {
                   <h3 className="text-[15px] font-semibold text-[#1F1F1F] truncate leading-tight">
                     {item.name}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-xs text-[#71717A] mt-1 font-normal">
+                  <div className="flex items-center gap-1.5 text-xs text-[#7A5E4B] mt-1 font-normal">
                     <span>{item.time}</span>
                     <span>•</span>
                     <span className="inline-flex items-center gap-1">
@@ -331,7 +331,7 @@ export default function AstrologerConsultationsPage() {
 
               {/* Earnings Amount */}
               <div className="shrink-0 text-right">
-                <span className={`text-[15px] font-semibold ${item.isMissed ? 'text-zinc-400' : 'text-[#1F1F1F]'}`}>
+                <span className={`text-[15px] font-semibold ${item.isMissed ? 'text-[#9C806C]' : 'text-[#1F1F1F]'}`}>
                   {item.earningsText}
                 </span>
               </div>
@@ -343,10 +343,10 @@ export default function AstrologerConsultationsPage() {
       {/* ========================================================================= */}
       {/* 4-TAB FIXED BOTTOM NAVIGATION BAR (Matching screenshot exactly)            */}
       {/* ========================================================================= */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-orange-100 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] px-6 py-2.5 flex items-center justify-around max-w-2xl mx-auto">
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-t border-orange-100 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] px-6 py-2.5 flex items-center justify-around max-w-2xl mx-auto">
         <Link
           href="/dashboard"
-          className="flex flex-col items-center py-1 px-3 text-[#71717A] hover:text-[#1F1F1F] transition-colors"
+          className="flex flex-col items-center py-1 px-3 text-[#7A5E4B] hover:text-[#1F1F1F] transition-colors"
         >
           <Home className="w-5 h-5" />
           <span className="text-[11px] font-medium mt-1">Home</span>
@@ -362,7 +362,7 @@ export default function AstrologerConsultationsPage() {
 
         <Link
           href="/requests"
-          className="flex flex-col items-center py-1 px-3 text-[#71717A] hover:text-[#1F1F1F] transition-colors"
+          className="flex flex-col items-center py-1 px-3 text-[#7A5E4B] hover:text-[#1F1F1F] transition-colors"
         >
           <MessageSquare className="w-5 h-5" />
           <span className="text-[11px] font-medium mt-1">Chats</span>
@@ -370,7 +370,7 @@ export default function AstrologerConsultationsPage() {
 
         <Link
           href="/profile"
-          className="flex flex-col items-center py-1 px-3 text-[#71717A] hover:text-[#1F1F1F] transition-colors"
+          className="flex flex-col items-center py-1 px-3 text-[#7A5E4B] hover:text-[#1F1F1F] transition-colors"
         >
           <User className="w-5 h-5" />
           <span className="text-[11px] font-medium mt-1">Profile</span>

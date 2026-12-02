@@ -124,11 +124,11 @@ export default function ProfilePage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-[#D97706] flex items-center gap-2">
+        <h1 className="text-2xl font-bold text-[#9A5B25] flex items-center gap-2">
           <User className="w-7 h-7 text-amber-500" />
           Astrologer Profile & Credentials
         </h1>
-        <p className="text-zinc-600 text-sm mt-1">
+        <p className="text-[#6F5340] text-sm mt-1">
           Manage your public photo, biography, and verified credentials shown to seekers on the Customer Portal.
         </p>
       </div>
@@ -161,12 +161,12 @@ export default function ProfilePage() {
         <div className="flex items-center gap-3">
           <ShieldCheck className={`w-8 h-8 ${isVerified ? "text-emerald-600" : "text-amber-600"}`} />
           <div>
-            <h3 className="font-bold text-sm text-zinc-900">
+            <h3 className="font-bold text-sm text-[#3B2618]">
               {isVerified ? "Verified Astrologer Credential" : "Verification Pending / Under Review"}
             </h3>
-            <p className="text-xs text-zinc-600 mt-0.5">
+            <p className="text-xs text-[#6F5340] mt-0.5">
               {isVerified
-                ? "Your identity, certifications, and experience have been verified by Astrowave Admin."
+                ? "Your identity, certifications, and experience have been verified by AstroTime Admin."
                 : "Your profile is under standard KYC and astrological verification. You can still customize your profile and photo."}
             </p>
           </div>
@@ -184,9 +184,9 @@ export default function ProfilePage() {
         {/* ========================================================================= */}
         {/* 1. PROFILE PHOTO MANAGEMENT CARD (Change photo whenever you want)         */}
         {/* ========================================================================= */}
-        <div className="p-6 rounded-3xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
+        <div className="p-6 rounded-3xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#B45309] flex items-center gap-2">
+            <h2 className="text-base font-bold text-[#854D1E] flex items-center gap-2">
               <Camera className="w-5 h-5 text-amber-500" />
               <span>Practitioner Profile Photo</span>
             </h2>
@@ -224,10 +224,10 @@ export default function ProfilePage() {
             {/* Photo Action Controls */}
             <div className="flex-1 space-y-3 text-center sm:text-left">
               <div>
-                <h3 className="font-bold text-sm text-zinc-900">
+                <h3 className="font-bold text-sm text-[#3B2618]">
                   {user?.fullName || profile?.display_name || "Astrologer"}
                 </h3>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs text-[#7A5E4B] mt-0.5">
                   This photo is shown on your astrologer card, search listings, live chat headers, and call screens on the Seeker Portal.
                 </p>
               </div>
@@ -243,9 +243,9 @@ export default function ProfilePage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#78350F] border border-amber-300 font-bold text-xs transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
+                  className="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#4A2C18] border border-amber-300 font-bold text-xs transition-colors flex items-center gap-2 cursor-pointer shadow-xs"
                 >
-                  <Upload className="w-4 h-4 text-[#B45309]" />
+                  <Upload className="w-4 h-4 text-[#854D1E]" />
                   <span>Upload New Photo</span>
                 </button>
               </div>
@@ -256,42 +256,42 @@ export default function ProfilePage() {
         {/* ========================================================================= */}
         {/* 2. REGISTERED ACCOUNT INFORMATION                                         */}
         {/* ========================================================================= */}
-        <div className="p-6 rounded-3xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-[#B45309] flex items-center gap-2">
+        <div className="p-6 rounded-3xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
+          <h2 className="text-base font-bold text-[#854D1E] flex items-center gap-2">
             <User className="w-5 h-5 text-amber-500" />
             <span>Registered Account Information</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Full Name</label>
-              <div className="flex items-center gap-3 px-4 py-3 bg-[#FFFDF7] border border-amber-200/80 rounded-xl text-zinc-900 font-medium text-sm">
+              <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">Full Name</label>
+              <div className="flex items-center gap-3 px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3]/80 rounded-xl text-[#3B2618] font-medium text-sm">
                 <User className="w-4 h-4 text-amber-600" />
                 <span>{user?.fullName || "Astrologer"}</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Email Address</label>
-              <div className="flex items-center gap-3 px-4 py-3 bg-[#FFFDF7] border border-amber-200/80 rounded-xl text-zinc-900 font-medium text-sm">
+              <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">Email Address</label>
+              <div className="flex items-center gap-3 px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3]/80 rounded-xl text-[#3B2618] font-medium text-sm">
                 <Mail className="w-4 h-4 text-amber-600" />
                 <span>{user?.email || "—"}</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Phone Number</label>
-              <div className="flex items-center gap-3 px-4 py-3 bg-[#FFFDF7] border border-amber-200/80 rounded-xl text-zinc-900 font-medium text-sm">
+              <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">Phone Number</label>
+              <div className="flex items-center gap-3 px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3]/80 rounded-xl text-[#3B2618] font-medium text-sm">
                 <Phone className="w-4 h-4 text-amber-600" />
                 <span>{user?.phone || "—"}</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">Platform Rating</label>
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#FFFDF7] border border-amber-200/80 rounded-xl text-amber-700 font-bold text-sm">
+              <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">Platform Rating</label>
+              <div className="flex items-center gap-2 px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3]/80 rounded-xl text-amber-700 font-bold text-sm">
                 <span>⭐ {profile?.rating ? Number(profile.rating).toFixed(1) : "5.0"}</span>
-                <span className="text-zinc-500 text-xs font-normal">({profile?.total_reviews || 0} reviews)</span>
+                <span className="text-[#7A5E4B] text-xs font-normal">({profile?.total_reviews || 0} reviews)</span>
               </div>
             </div>
           </div>
@@ -300,15 +300,15 @@ export default function ProfilePage() {
         {/* ========================================================================= */}
         {/* 3. PROFESSIONAL DETAILS & BIOGRAPHY                                       */}
         {/* ========================================================================= */}
-        <div className="p-6 rounded-3xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
-          <h2 className="text-base font-bold text-[#B45309] flex items-center gap-2">
+        <div className="p-6 rounded-3xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
+          <h2 className="text-base font-bold text-[#854D1E] flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-amber-500" />
             <span>Professional Details & Biography</span>
           </h2>
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+              <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
                 Years of Astrological Practice
               </label>
               <input
@@ -318,12 +318,12 @@ export default function ProfilePage() {
                 value={experienceYears}
                 onChange={(e) => setExperienceYears(Number(e.target.value))}
                 required
-                className="w-full max-w-xs px-4 py-3 bg-[#FFFDF7] border border-amber-300 rounded-xl text-zinc-900 font-semibold text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+                className="w-full max-w-xs px-4 py-3 bg-[#F5ECE0] border border-amber-300 rounded-xl text-[#3B2618] font-semibold text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
+              <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
                 Astrological Bio & Philosophy
               </label>
               <textarea
@@ -331,9 +331,9 @@ export default function ProfilePage() {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="Introduce your lineage, Gurus, areas of specialization, and your empathetic approach to reading client charts..."
-                className="w-full px-4 py-3 bg-[#FFFDF7] border border-amber-300 rounded-xl text-zinc-900 text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors resize-none leading-relaxed"
+                className="w-full px-4 py-3 bg-[#F5ECE0] border border-amber-300 rounded-xl text-[#3B2618] text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors resize-none leading-relaxed"
               />
-              <p className="text-[11px] text-zinc-500 mt-1">This bio will be shown prominently to seekers on your profile page.</p>
+              <p className="text-[11px] text-[#7A5E4B] mt-1">This bio will be shown prominently to seekers on your profile page.</p>
             </div>
           </div>
         </div>

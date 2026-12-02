@@ -7,11 +7,11 @@ import Footer from '../components/Footer';
 import GlobalIncomingCall from '../components/GlobalIncomingCall';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://astrowave.in'),
-  title: 'Astrowave — Live Vedic Astrology, Kundli, Tarot & Pooja Consultations',
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://astrotime.in'),
+  title: 'AstroTime — Live Vedic Astrology, Kundli, Tarot & Pooja Consultations',
   description: 'Connect live with certified Vedic Astrologers, Tarot Readers, and Pandits. 24x7 instant chat, voice call, video consultation, free Janam Kundli, and Shubh Muhurat.',
   keywords: 'astrology, vedic astrology, kundli, tarot, horoscope, rashifal, astrologers, online pooja, muhurat',
-  authors: [{ name: 'Astrowave' }],
+  authors: [{ name: 'AstroTime' }],
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -21,16 +21,16 @@ export const metadata: Metadata = {
     apple: '/images/app_logo.png',
   },
   openGraph: {
-    title: 'Astrowave — Live Vedic Astrology Consultations',
+    title: 'AstroTime — Live Vedic Astrology Consultations',
     description: 'Instant chat, audio & video consultation with top verified Vedic masters.',
-    url: 'https://astrowave.in',
-    siteName: 'Astrowave',
+    url: 'https://astrotime.in',
+    siteName: 'AstroTime',
     images: [
       {
         url: '/images/app_logo.png',
         width: 512,
         height: 512,
-        alt: 'Astrowave Logo',
+        alt: 'AstroTime Logo',
       },
     ],
     locale: 'en_IN',
@@ -58,7 +58,7 @@ export default function RootLayout({
         <link rel="icon" href="/images/app_logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/images/app_logo.png" />
       </head>
-      <body className="bg-white text-[#18181B] min-h-screen flex flex-col antialiased selection:bg-[#F7C93E] selection:text-[#18181B]">
+      <body className="bg-[#F5ECE0] text-[#3B2618] min-h-screen flex flex-col antialiased selection:bg-[#F7C93E] selection:text-[#3B2618]">
         <AuthProvider>
           <SocketProvider>
             <Navbar />

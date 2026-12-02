@@ -75,42 +75,42 @@
 }
 
 :root {
-  /* Premium Light Theme */
-  --background: #ffffff;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --popover: #ffffff;
-  --popover-foreground: #1c1917;
+  /* Creamish Brown Theme with Yellow Buttons */
+  --background: #F5ECE0;
+  --foreground: #3B2618;
+  --card: #FBF6EE;
+  --card-foreground: #3B2618;
+  --popover: #FBF6EE;
+  --popover-foreground: #3B2618;
 
-  /* Primary: Vibrant Yellow/Gold */
-  --primary: #eab308;
-  --primary-foreground: #ffffff;
+  /* Primary: Vibrant Yellow Buttons */
+  --primary: #F7C93E;
+  --primary-foreground: #3B2618;
 
-  /* Secondary: Soft Gold */
-  --secondary: #fef08a;
-  --secondary-foreground: #854d0e;
+  /* Secondary: Soft Yellow */
+  --secondary: #FEF08A;
+  --secondary-foreground: #4A2C18;
 
-  --muted: #f5f5f4;
-  --muted-foreground: #78716c;
+  --muted: #EFE3D3;
+  --muted-foreground: #6F5340;
 
-  /* Accent: Light Yellow */
-  --accent: #fef9c3;
-  --accent-foreground: #a16207;
+  /* Accent: Warm Cream-Tan */
+  --accent: #EAE0D2;
+  --accent-foreground: #4A2C18;
 
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: #e7e5e4;
-  --input: #e7e5e4;
-  --ring: #eab308;
+  --border: #DECBB3;
+  --input: #DECBB3;
+  --ring: #F7C93E;
   --radius: 0.75rem;
 
-  --chart-1: #eab308; /* Yellow */
-  --chart-2: #f59e0b; /* Amber */
-  --chart-3: #fcd34d; /* Light Gold */
-  --chart-4: #34d399; /* Emerald */
-  --chart-5: #f472b6; /* Pink */
+  --chart-1: #eab308;
+  --chart-2: #b45309;
+  --chart-3: #facc15;
+  --chart-4: #854d1e;
+  --chart-5: #d97706;
 }
 
 .dark {

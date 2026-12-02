@@ -196,7 +196,7 @@ export default function AstrologerVerificationPage() {
         isMuhuratEligible,
         isChatEnabled,
         isCallEnabled,
-        notes: "Approved and verified by AstroWave Administrator."
+        notes: "Approved and verified by AstroTime Administrator."
       })
       toast.success(`${selectedApp.display_name} has been verified and activated for seeker consultations!`)
       setIsApproveModalOpen(false)
@@ -351,7 +351,7 @@ export default function AstrologerVerificationPage() {
         <div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-7 h-7 text-amber-500" />
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-900">Astrologer Verification</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-[#3B2618]">Astrologer Verification</h2>
           </div>
           <p className="text-sm text-muted-foreground mt-1">
             Review candidate applications, examine credentials, and approve astrologers for seeker discovery.
@@ -398,10 +398,10 @@ export default function AstrologerVerificationPage() {
       </div>
 
       {/* Verification Applications Table */}
-      <div className="border rounded-xl bg-white shadow-2xs overflow-hidden">
+      <div className="border rounded-xl bg-[#FBF6EE] shadow-2xs overflow-hidden">
         <Table>
           <TableHeader>
-            <TableRow className="bg-zinc-50/70">
+            <TableRow className="bg-[#EFE3D3]/70">
               <TableHead>Applicant</TableHead>
               <TableHead>Application ID</TableHead>
               <TableHead>Expertise & Skills</TableHead>
@@ -427,25 +427,25 @@ export default function AstrologerVerificationPage() {
                 <TableCell colSpan={8} className="text-center py-12 text-muted-foreground">
                   <div className="flex flex-col items-center justify-center gap-2 max-w-md mx-auto">
                     <ShieldAlert className="h-10 w-10 text-amber-500/70" />
-                    <p className="font-semibold text-zinc-800 text-base">No Applications Found</p>
-                    <p className="text-xs text-zinc-500 leading-relaxed">
-                      There are currently no candidate applications in this filter. Registrations submitted through the public <span className="font-semibold text-zinc-700">Become an Astrologer</span> portal will automatically appear here for verification and rate approval.
+                    <p className="font-semibold text-[#3B2618] text-base">No Applications Found</p>
+                    <p className="text-xs text-[#7A5E4B] leading-relaxed">
+                      There are currently no candidate applications in this filter. Registrations submitted through the public <span className="font-semibold text-[#5A3E2B]">Become an Astrologer</span> portal will automatically appear here for verification and rate approval.
                     </p>
                     <div className="flex flex-wrap items-center justify-center gap-3 mt-3">
                       <Link
                         href="/astrologers"
-                        className="inline-flex items-center px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-zinc-900 text-xs font-semibold rounded-xl shadow-xs transition-colors"
+                        className="inline-flex items-center px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-[#3B2618] text-xs font-semibold rounded-xl shadow-xs transition-colors"
                       >
                         <Users className="w-4 h-4 mr-1.5" />
                         View Active Astrologers
                       </Link>
                       <a
-                        href="https://astrowave.it.com/become-astrologer"
+                        href="https://astrotime.it.com/become-astrologer"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center px-3 py-1.5 border border-zinc-200 hover:bg-zinc-100 text-zinc-700 text-xs font-medium rounded-xl transition-colors"
+                        className="inline-flex items-center px-3 py-1.5 border border-[#DECBB3] hover:bg-[#EAD9C3] text-[#5A3E2B] text-xs font-medium rounded-xl transition-colors"
                       >
-                        <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-zinc-400" />
+                        <ExternalLink className="w-3.5 h-3.5 mr-1.5 text-[#9C806C]" />
                         Open Application Form
                       </a>
                     </div>
@@ -454,7 +454,7 @@ export default function AstrologerVerificationPage() {
               </TableRow>
             ) : (
               applications.map((app) => (
-                <TableRow key={app.id} className="hover:bg-zinc-50/50">
+                <TableRow key={app.id} className="hover:bg-[#EFE3D3]/50">
                   {/* Applicant Details */}
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -464,27 +464,27 @@ export default function AstrologerVerificationPage() {
                         className="relative group/avatar rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
                         title="Click to add or edit astrologer profile photo"
                       >
-                        <Avatar className="h-11 w-11 rounded-xl border border-amber-200 shadow-2xs group-hover/avatar:border-amber-500 transition-colors">
+                        <Avatar className="h-11 w-11 rounded-xl border border-[#DECBB3] shadow-2xs group-hover/avatar:border-amber-500 transition-colors">
                           <AvatarImage src={app.profile_photo || ''} className="object-cover" />
                           <AvatarFallback className="bg-amber-100 text-amber-900 font-bold">
                             {app.display_name?.charAt(0) || app.full_name?.charAt(0) || "A"}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="absolute -bottom-1 -right-1 bg-amber-500 text-white rounded-full p-0.5 shadow-xs opacity-85 group-hover/avatar:opacity-100 transition-opacity">
+                        <span className="absolute -bottom-1 -right-1 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-full p-0.5 shadow-xs opacity-85 group-hover/avatar:opacity-100 transition-opacity">
                           <Camera className="h-2.5 w-2.5" />
                         </span>
                       </button>
                       <div>
-                        <div className="font-bold text-sm text-zinc-900">{app.display_name}</div>
+                        <div className="font-bold text-sm text-[#3B2618]">{app.display_name}</div>
                         <div className="text-xs text-muted-foreground">{app.full_name}</div>
-                        <div className="text-[11px] text-zinc-500 mt-0.5">{app.phone} · {app.email}</div>
+                        <div className="text-[11px] text-[#7A5E4B] mt-0.5">{app.phone} · {app.email}</div>
                       </div>
                     </div>
                   </TableCell>
 
                   {/* Application ID */}
                   <TableCell>
-                    <span className="font-mono text-xs font-semibold px-2 py-1 bg-zinc-100 text-zinc-800 rounded-md">
+                    <span className="font-mono text-xs font-semibold px-2 py-1 bg-[#EAD9C3] text-[#3B2618] rounded-md">
                       {app.application_id}
                     </span>
                   </TableCell>
@@ -493,12 +493,12 @@ export default function AstrologerVerificationPage() {
                   <TableCell>
                     <div className="flex flex-wrap gap-1 max-w-[200px]">
                       {app.skills?.slice(0, 2).map((skill, idx) => (
-                        <span key={idx} className="text-[10px] font-medium bg-amber-50 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-full">
+                        <span key={idx} className="text-[10px] font-medium bg-amber-50 text-amber-900 border border-[#DECBB3] px-2 py-0.5 rounded-full">
                           {skill}
                         </span>
                       ))}
                       {(app.skills?.length || 0) > 2 && (
-                        <span className="text-[10px] text-zinc-500 font-bold">
+                        <span className="text-[10px] text-[#7A5E4B] font-bold">
                           +{app.skills.length - 2} more
                         </span>
                       )}
@@ -507,27 +507,27 @@ export default function AstrologerVerificationPage() {
 
                   {/* Languages */}
                   <TableCell>
-                    <div className="text-xs font-medium text-zinc-700">
+                    <div className="text-xs font-medium text-[#5A3E2B]">
                       {app.languages?.join(', ') || '—'}
                     </div>
                   </TableCell>
 
                   {/* Experience */}
                   <TableCell>
-                    <div className="text-xs font-bold text-zinc-800">
+                    <div className="text-xs font-bold text-[#3B2618]">
                       {app.years_of_experience} yrs
                     </div>
                     {app.location && (
-                      <div className="text-[11px] text-zinc-500">{app.location}</div>
+                      <div className="text-[11px] text-[#7A5E4B]">{app.location}</div>
                     )}
                   </TableCell>
 
                   {/* Submitted Date */}
                   <TableCell>
-                    <div className="text-xs text-zinc-600">
+                    <div className="text-xs text-[#6F5340]">
                       {new Date(app.submitted_at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
                     </div>
-                    <div className="text-[10px] text-zinc-400">
+                    <div className="text-[10px] text-[#9C806C]">
                       {new Date(app.submitted_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </div>
                   </TableCell>
@@ -561,7 +561,7 @@ export default function AstrologerVerificationPage() {
                   {/* Actions */}
                   <TableCell className="text-right">
                     <DropdownMenu>
-                      <DropdownMenuTrigger className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-zinc-100 h-8 w-8 p-0 cursor-pointer">
+                      <DropdownMenuTrigger className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-[#EAD9C3] h-8 w-8 p-0 cursor-pointer">
                         <MoreHorizontal className="h-4 w-4" />
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end" className="w-48">
@@ -633,9 +633,9 @@ export default function AstrologerVerificationPage() {
 
             <div className="space-y-6 pt-2">
               {/* Section 1: Personal Information */}
-              <div className="p-4 rounded-xl border bg-zinc-50 space-y-3">
+              <div className="p-4 rounded-xl border bg-[#EFE3D3] space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-zinc-900 uppercase tracking-wider text-xs">1. Personal Information</h3>
+                  <h3 className="font-bold text-sm text-[#3B2618] uppercase tracking-wider text-xs">1. Personal Information</h3>
                   <Button
                     type="button"
                     size="sm"
@@ -655,7 +655,7 @@ export default function AstrologerVerificationPage() {
                         {selectedApp.display_name?.charAt(0) || "A"}
                       </AvatarFallback>
                     </Avatar>
-                    <label className="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded border bg-white hover:bg-amber-50 text-amber-900 border-amber-300 shadow-2xs">
+                    <label className="cursor-pointer inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded border bg-[#FBF6EE] hover:bg-amber-50 text-amber-900 border-amber-300 shadow-2xs">
                       <Camera className="w-3 h-3" />
                       <span>{selectedApp.profile_photo ? 'Edit Photo' : 'Add Photo'}</span>
                       <input
@@ -668,28 +668,28 @@ export default function AstrologerVerificationPage() {
                   </div>
                   <div className="grid grid-cols-2 gap-x-6 gap-y-2 flex-1 text-xs">
                     <div>
-                      <span className="text-zinc-500 block">Display Name in App:</span>
-                      <span className="font-bold text-sm text-zinc-900">{selectedApp.display_name}</span>
+                      <span className="text-[#7A5E4B] block">Display Name in App:</span>
+                      <span className="font-bold text-sm text-[#3B2618]">{selectedApp.display_name}</span>
                     </div>
                     <div>
-                      <span className="text-zinc-500 block">Full Legal Name:</span>
-                      <span className="font-semibold text-zinc-900">{selectedApp.full_name}</span>
+                      <span className="text-[#7A5E4B] block">Full Legal Name:</span>
+                      <span className="font-semibold text-[#3B2618]">{selectedApp.full_name}</span>
                     </div>
                     <div>
-                      <span className="text-zinc-500 block">Phone:</span>
-                      <span className="font-semibold text-zinc-900">{selectedApp.phone}</span>
+                      <span className="text-[#7A5E4B] block">Phone:</span>
+                      <span className="font-semibold text-[#3B2618]">{selectedApp.phone}</span>
                     </div>
                     <div>
-                      <span className="text-zinc-500 block">Email:</span>
-                      <span className="font-semibold text-zinc-900">{selectedApp.email}</span>
+                      <span className="text-[#7A5E4B] block">Email:</span>
+                      <span className="font-semibold text-[#3B2618]">{selectedApp.email}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Section 2: Expertise & Skills */}
-              <div className="p-4 rounded-xl border bg-zinc-50 space-y-2">
-                <h3 className="font-bold text-sm text-zinc-900 uppercase tracking-wider text-xs">2. Areas of Expertise</h3>
+              <div className="p-4 rounded-xl border bg-[#EFE3D3] space-y-2">
+                <h3 className="font-bold text-sm text-[#3B2618] uppercase tracking-wider text-xs">2. Areas of Expertise</h3>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {selectedApp.skills?.map((skill, idx) => (
                     <span key={idx} className="px-3 py-1 bg-amber-100 text-amber-900 border border-amber-300 font-semibold rounded-full text-xs">
@@ -697,7 +697,7 @@ export default function AstrologerVerificationPage() {
                     </span>
                   ))}
                   {selectedApp.other_skill && (
-                    <span className="px-3 py-1 bg-zinc-200 text-zinc-800 rounded-full text-xs">
+                    <span className="px-3 py-1 bg-zinc-200 text-[#3B2618] rounded-full text-xs">
                       Other: {selectedApp.other_skill}
                     </span>
                   )}
@@ -705,8 +705,8 @@ export default function AstrologerVerificationPage() {
               </div>
 
               {/* Section 3: Languages */}
-              <div className="p-4 rounded-xl border bg-zinc-50 space-y-2">
-                <h3 className="font-bold text-sm text-zinc-900 uppercase tracking-wider text-xs">3. Languages</h3>
+              <div className="p-4 rounded-xl border bg-[#EFE3D3] space-y-2">
+                <h3 className="font-bold text-sm text-[#3B2618] uppercase tracking-wider text-xs">3. Languages</h3>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {selectedApp.languages?.map((lang, idx) => (
                     <span key={idx} className="px-3 py-1 bg-blue-50 text-blue-900 border border-blue-200 font-semibold rounded-full text-xs">
@@ -714,7 +714,7 @@ export default function AstrologerVerificationPage() {
                     </span>
                   ))}
                   {selectedApp.other_language && (
-                    <span className="px-3 py-1 bg-zinc-200 text-zinc-800 rounded-full text-xs">
+                    <span className="px-3 py-1 bg-zinc-200 text-[#3B2618] rounded-full text-xs">
                       Other: {selectedApp.other_language}
                     </span>
                   )}
@@ -722,23 +722,23 @@ export default function AstrologerVerificationPage() {
               </div>
 
               {/* Section 4: Professional Verification */}
-              <div className="p-4 rounded-xl border bg-zinc-50 space-y-3">
-                <h3 className="font-bold text-sm text-zinc-900 uppercase tracking-wider text-xs">4. Professional Verification</h3>
+              <div className="p-4 rounded-xl border bg-[#EFE3D3] space-y-3">
+                <h3 className="font-bold text-sm text-[#3B2618] uppercase tracking-wider text-xs">4. Professional Verification</h3>
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   <div>
-                    <span className="text-zinc-500 block">Years of Experience:</span>
-                    <span className="font-bold text-zinc-900 text-sm">{selectedApp.years_of_experience} years</span>
+                    <span className="text-[#7A5E4B] block">Years of Experience:</span>
+                    <span className="font-bold text-[#3B2618] text-sm">{selectedApp.years_of_experience} years</span>
                   </div>
                   <div>
-                    <span className="text-zinc-500 block">Location:</span>
-                    <span className="font-semibold text-zinc-900">{selectedApp.location || "Not specified"}</span>
+                    <span className="text-[#7A5E4B] block">Location:</span>
+                    <span className="font-semibold text-[#3B2618]">{selectedApp.location || "Not specified"}</span>
                   </div>
                 </div>
 
                 {selectedApp.bio && (
                   <div className="pt-2">
-                    <span className="text-zinc-500 block text-xs">Professional Bio:</span>
-                    <p className="text-xs text-zinc-800 bg-white p-3 rounded-lg border mt-1 leading-relaxed whitespace-pre-wrap">
+                    <span className="text-[#7A5E4B] block text-xs">Professional Bio:</span>
+                    <p className="text-xs text-[#3B2618] bg-[#FBF6EE] p-3 rounded-lg border mt-1 leading-relaxed whitespace-pre-wrap">
                       {selectedApp.bio}
                     </p>
                   </div>
@@ -746,8 +746,8 @@ export default function AstrologerVerificationPage() {
 
                 {selectedApp.consultation_experience && (
                   <div className="pt-1">
-                    <span className="text-zinc-500 block text-xs">Consultation Experience & Background:</span>
-                    <p className="text-xs text-zinc-800 bg-white p-3 rounded-lg border mt-1 leading-relaxed">
+                    <span className="text-[#7A5E4B] block text-xs">Consultation Experience & Background:</span>
+                    <p className="text-xs text-[#3B2618] bg-[#FBF6EE] p-3 rounded-lg border mt-1 leading-relaxed">
                       {selectedApp.consultation_experience}
                     </p>
                   </div>
@@ -755,7 +755,7 @@ export default function AstrologerVerificationPage() {
 
                 {selectedApp.intro_video && (
                   <div className="pt-1">
-                    <span className="text-zinc-500 block text-xs">Introduction Video:</span>
+                    <span className="text-[#7A5E4B] block text-xs">Introduction Video:</span>
                     <a
                       href={selectedApp.intro_video}
                       target="_blank"
@@ -771,7 +771,7 @@ export default function AstrologerVerificationPage() {
                 {/* Certificates / Awards */}
                 {selectedApp.certificates && selectedApp.certificates.length > 0 && (
                   <div className="pt-2">
-                    <span className="text-zinc-700 block text-xs font-bold mb-1.5 flex items-center gap-1.5">
+                    <span className="text-[#5A3E2B] block text-xs font-bold mb-1.5 flex items-center gap-1.5">
                       <Award className="w-4 h-4 text-amber-600" />
                       Certificates &amp; Awards ({selectedApp.certificates.length}):
                     </span>
@@ -786,7 +786,7 @@ export default function AstrologerVerificationPage() {
                         return (
                           <div
                             key={idx}
-                            className="flex items-center justify-between p-2.5 bg-white border rounded-lg text-xs hover:border-amber-400 shadow-sm transition-all"
+                            className="flex items-center justify-between p-2.5 bg-[#FBF6EE] border rounded-lg text-xs hover:border-amber-400 shadow-sm transition-all"
                           >
                             <div className="flex items-center gap-2 min-w-0 pr-2">
                               <Award className="w-4 h-4 text-amber-600 shrink-0" />
@@ -797,7 +797,7 @@ export default function AstrologerVerificationPage() {
                                 type="button"
                                 size="sm"
                                 variant="outline"
-                                className="h-7 px-2 text-xs font-semibold text-amber-800 border-amber-200 hover:bg-amber-50 gap-1"
+                                className="h-7 px-2 text-xs font-semibold text-amber-800 border-[#DECBB3] hover:bg-amber-50 gap-1"
                                 onClick={() => setPreviewDoc({ name: certName, url: certUrl, type: 'certificate' })}
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -807,7 +807,7 @@ export default function AstrologerVerificationPage() {
                                 href={certUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-1.5 text-zinc-400 hover:text-zinc-800 rounded hover:bg-zinc-100"
+                                className="p-1.5 text-[#9C806C] hover:text-[#3B2618] rounded hover:bg-[#EAD9C3]"
                                 title="Open Fullscreen in New Tab"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -823,7 +823,7 @@ export default function AstrologerVerificationPage() {
                 {/* Identity & Government Documents */}
                 {selectedApp.documents && selectedApp.documents.length > 0 && (
                   <div className="pt-2">
-                    <span className="text-zinc-700 block text-xs font-bold mb-1.5 flex items-center gap-1.5">
+                    <span className="text-[#5A3E2B] block text-xs font-bold mb-1.5 flex items-center gap-1.5">
                       <FileText className="w-4 h-4 text-blue-600" />
                       Identity &amp; Government Proofs (Aadhaar / PAN / ID) ({selectedApp.documents.length}):
                     </span>
@@ -838,7 +838,7 @@ export default function AstrologerVerificationPage() {
                         return (
                           <div
                             key={idx}
-                            className="flex items-center justify-between p-2.5 bg-white border rounded-lg text-xs hover:border-blue-400 shadow-sm transition-all"
+                            className="flex items-center justify-between p-2.5 bg-[#FBF6EE] border rounded-lg text-xs hover:border-blue-400 shadow-sm transition-all"
                           >
                             <div className="flex items-center gap-2 min-w-0 pr-2">
                               <FileText className="w-4 h-4 text-blue-600 shrink-0" />
@@ -859,7 +859,7 @@ export default function AstrologerVerificationPage() {
                                 href={docUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="p-1.5 text-zinc-400 hover:text-zinc-800 rounded hover:bg-zinc-100"
+                                className="p-1.5 text-[#9C806C] hover:text-[#3B2618] rounded hover:bg-[#EAD9C3]"
                                 title="Open Fullscreen in New Tab"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -874,37 +874,37 @@ export default function AstrologerVerificationPage() {
               </div>
 
               {/* Section 5: Identity & Bank Settlement Details */}
-              <div className="p-4 rounded-xl border bg-amber-50/50 border-amber-200 space-y-3">
+              <div className="p-4 rounded-xl border bg-amber-50/50 border-[#DECBB3] space-y-3">
                 <h3 className="font-bold text-xs text-amber-950 uppercase tracking-wider">5. Identity (Aadhaar / PAN) &amp; Bank Details</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="p-2.5 bg-white rounded-lg border border-amber-100">
-                    <span className="text-zinc-500 block">Aadhaar Number:</span>
-                    <span className="font-mono font-bold text-zinc-900">{selectedApp.aadhaar_number || "Not provided"}</span>
+                  <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3]">
+                    <span className="text-[#7A5E4B] block">Aadhaar Number:</span>
+                    <span className="font-mono font-bold text-[#3B2618]">{selectedApp.aadhaar_number || "Not provided"}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded-lg border border-amber-100">
-                    <span className="text-zinc-500 block">PAN Number:</span>
-                    <span className="font-mono font-bold uppercase text-zinc-900">{selectedApp.pan_number || "Not provided"}</span>
+                  <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3]">
+                    <span className="text-[#7A5E4B] block">PAN Number:</span>
+                    <span className="font-mono font-bold uppercase text-[#3B2618]">{selectedApp.pan_number || "Not provided"}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded-lg border border-amber-100">
-                    <span className="text-zinc-500 block">Bank Name:</span>
-                    <span className="font-semibold text-zinc-900">{selectedApp.bank_name || "Not provided"}</span>
+                  <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3]">
+                    <span className="text-[#7A5E4B] block">Bank Name:</span>
+                    <span className="font-semibold text-[#3B2618]">{selectedApp.bank_name || "Not provided"}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded-lg border border-amber-100">
-                    <span className="text-zinc-500 block">Account Holder Name:</span>
-                    <span className="font-semibold text-zinc-900">{selectedApp.account_holder_name || "Not provided"}</span>
+                  <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3]">
+                    <span className="text-[#7A5E4B] block">Account Holder Name:</span>
+                    <span className="font-semibold text-[#3B2618]">{selectedApp.account_holder_name || "Not provided"}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded-lg border border-amber-100">
-                    <span className="text-zinc-500 block">Account Number:</span>
-                    <span className="font-mono font-bold text-zinc-900">{selectedApp.account_number || "Not provided"}</span>
+                  <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3]">
+                    <span className="text-[#7A5E4B] block">Account Number:</span>
+                    <span className="font-mono font-bold text-[#3B2618]">{selectedApp.account_number || "Not provided"}</span>
                   </div>
-                  <div className="p-2.5 bg-white rounded-lg border border-amber-100">
-                    <span className="text-zinc-500 block">IFSC Code:</span>
-                    <span className="font-mono font-bold uppercase text-zinc-900">{selectedApp.ifsc_code || "Not provided"}</span>
+                  <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3]">
+                    <span className="text-[#7A5E4B] block">IFSC Code:</span>
+                    <span className="font-mono font-bold uppercase text-[#3B2618]">{selectedApp.ifsc_code || "Not provided"}</span>
                   </div>
                   {selectedApp.upi_id && (
-                    <div className="p-2.5 bg-white rounded-lg border border-amber-100 sm:col-span-2">
-                      <span className="text-zinc-500 block">UPI ID:</span>
-                      <span className="font-mono font-semibold text-zinc-900">{selectedApp.upi_id}</span>
+                    <div className="p-2.5 bg-[#FBF6EE] rounded-lg border border-[#DECBB3] sm:col-span-2">
+                      <span className="text-[#7A5E4B] block">UPI ID:</span>
+                      <span className="font-mono font-semibold text-[#3B2618]">{selectedApp.upi_id}</span>
                     </div>
                   )}
                 </div>
@@ -975,9 +975,9 @@ export default function AstrologerVerificationPage() {
 
           <div className="space-y-4 py-2">
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Chat Consultation Rate (₹/min)</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Chat Consultation Rate (₹/min)</label>
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-zinc-400 font-bold">₹</span>
+                <span className="absolute left-3 top-2.5 text-[#9C806C] font-bold">₹</span>
                 <Input
                   type="number"
                   value={chatRate}
@@ -988,9 +988,9 @@ export default function AstrologerVerificationPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Call Consultation Rate (₹/min)</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Call Consultation Rate (₹/min)</label>
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-zinc-400 font-bold">₹</span>
+                <span className="absolute left-3 top-2.5 text-[#9C806C] font-bold">₹</span>
                 <Input
                   type="number"
                   value={callRate}
@@ -1000,10 +1000,10 @@ export default function AstrologerVerificationPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-zinc-50 border rounded-xl">
+            <div className="flex items-center justify-between p-3 bg-[#EFE3D3] border rounded-xl">
               <div>
-                <span className="font-semibold text-xs text-zinc-900 block">Muhurtham Eligibility</span>
-                <span className="text-[11px] text-zinc-500">Allow this astrologer to receive Muhurtham bookings</span>
+                <span className="font-semibold text-xs text-[#3B2618] block">Muhurtham Eligibility</span>
+                <span className="text-[11px] text-[#7A5E4B]">Allow this astrologer to receive Muhurtham bookings</span>
               </div>
               <input
                 type="checkbox"
@@ -1013,10 +1013,10 @@ export default function AstrologerVerificationPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-zinc-50 border rounded-xl">
+            <div className="flex items-center justify-between p-3 bg-[#EFE3D3] border rounded-xl">
               <div>
-                <span className="font-semibold text-xs text-zinc-900 block">Enable Live Chat</span>
-                <span className="text-[11px] text-zinc-500">Allow seekers to request live chats</span>
+                <span className="font-semibold text-xs text-[#3B2618] block">Enable Live Chat</span>
+                <span className="text-[11px] text-[#7A5E4B]">Allow seekers to request live chats</span>
               </div>
               <input
                 type="checkbox"
@@ -1026,10 +1026,10 @@ export default function AstrologerVerificationPage() {
               />
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-zinc-50 border rounded-xl">
+            <div className="flex items-center justify-between p-3 bg-[#EFE3D3] border rounded-xl">
               <div>
-                <span className="font-semibold text-xs text-zinc-900 block">Enable Live Call</span>
-                <span className="text-[11px] text-zinc-500">Allow seekers to request live voice/video calls</span>
+                <span className="font-semibold text-xs text-[#3B2618] block">Enable Live Call</span>
+                <span className="text-[11px] text-[#7A5E4B]">Allow seekers to request live voice/video calls</span>
               </div>
               <input
                 type="checkbox"
@@ -1071,7 +1071,7 @@ export default function AstrologerVerificationPage() {
           </DialogHeader>
 
           <div className="space-y-3 py-2">
-            <label className="text-xs font-semibold text-zinc-700 block">Reason for rejection *</label>
+            <label className="text-xs font-semibold text-[#5A3E2B] block">Reason for rejection *</label>
             <textarea
               rows={4}
               value={rejectionReason}
@@ -1110,7 +1110,7 @@ export default function AstrologerVerificationPage() {
 
           <div className="space-y-4 py-2">
             {/* Profile Photo Editor */}
-            <div className="flex items-center gap-4 p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+            <div className="flex items-center gap-4 p-3 rounded-xl bg-amber-50/70 border border-[#DECBB3]">
               <Avatar className="h-16 w-16 rounded-2xl border-2 border-amber-400 shrink-0">
                 {!removeEditPhoto && (editPhotoBase64 || selectedApp?.profile_photo) ? (
                   <AvatarImage
@@ -1126,7 +1126,7 @@ export default function AstrologerVerificationPage() {
               <div className="flex-1 space-y-1.5">
                 <div className="text-xs font-bold text-amber-950">Astrologer Profile Photo</div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition-colors">
+                  <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] shadow-xs transition-colors">
                     <Upload className="w-3.5 h-3.5" />
                     <span>
                       {editPhotoBase64 || (!removeEditPhoto && selectedApp?.profile_photo)
@@ -1160,7 +1160,7 @@ export default function AstrologerVerificationPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Display Name in App</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Display Name in App</label>
               <Input
                 value={editDisplayName}
                 onChange={(e) => setEditDisplayName(e.target.value)}
@@ -1168,7 +1168,7 @@ export default function AstrologerVerificationPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Full Legal Name</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Full Legal Name</label>
               <Input
                 value={editFullName}
                 onChange={(e) => setEditFullName(e.target.value)}
@@ -1176,7 +1176,7 @@ export default function AstrologerVerificationPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Years of Experience</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Years of Experience</label>
               <Input
                 type="number"
                 value={editExp}
@@ -1185,7 +1185,7 @@ export default function AstrologerVerificationPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Location</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Location</label>
               <Input
                 value={editLocation}
                 onChange={(e) => setEditLocation(e.target.value)}
@@ -1193,7 +1193,7 @@ export default function AstrologerVerificationPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-zinc-700 block mb-1">Bio / About</label>
+              <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Bio / About</label>
               <textarea
                 rows={3}
                 value={editBio}
@@ -1204,7 +1204,7 @@ export default function AstrologerVerificationPage() {
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div>
-                <label className="text-xs font-semibold text-zinc-700 block mb-1">Aadhaar Number</label>
+                <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Aadhaar Number</label>
                 <Input
                   value={editAadhaar}
                   onChange={(e) => setEditAadhaar(e.target.value.replace(/\D/g, '').slice(0, 12))}
@@ -1213,7 +1213,7 @@ export default function AstrologerVerificationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-zinc-700 block mb-1">PAN Number</label>
+                <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">PAN Number</label>
                 <Input
                   value={editPan}
                   onChange={(e) => setEditPan(e.target.value.toUpperCase().slice(0, 10))}
@@ -1222,7 +1222,7 @@ export default function AstrologerVerificationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-zinc-700 block mb-1">Bank Name</label>
+                <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Bank Name</label>
                 <Input
                   value={editBankName}
                   onChange={(e) => setEditBankName(e.target.value)}
@@ -1231,7 +1231,7 @@ export default function AstrologerVerificationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-zinc-700 block mb-1">Account Holder</label>
+                <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Account Holder</label>
                 <Input
                   value={editAccountHolderName}
                   onChange={(e) => setEditAccountHolderName(e.target.value)}
@@ -1240,7 +1240,7 @@ export default function AstrologerVerificationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-zinc-700 block mb-1">Account Number</label>
+                <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">Account Number</label>
                 <Input
                   value={editAccountNumber}
                   onChange={(e) => setEditAccountNumber(e.target.value.replace(/\D/g, '').slice(0, 20))}
@@ -1249,7 +1249,7 @@ export default function AstrologerVerificationPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-zinc-700 block mb-1">IFSC Code</label>
+                <label className="text-xs font-semibold text-[#5A3E2B] block mb-1">IFSC Code</label>
                 <Input
                   value={editIfscCode}
                   onChange={(e) => setEditIfscCode(e.target.value.toUpperCase().slice(0, 11))}
@@ -1267,7 +1267,7 @@ export default function AstrologerVerificationPage() {
             <Button
               onClick={handleSaveEdit}
               disabled={isSavingEdit}
-              className="bg-amber-600 hover:bg-amber-700 text-white font-bold"
+              className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold"
             >
               {isSavingEdit ? "Saving..." : "Save Changes"}
             </Button>
@@ -1295,7 +1295,7 @@ export default function AstrologerVerificationPage() {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="flex-1 my-3 min-h-[350px] max-h-[550px] overflow-hidden rounded-xl border bg-zinc-50 flex items-center justify-center p-2 relative">
+            <div className="flex-1 my-3 min-h-[350px] max-h-[550px] overflow-hidden rounded-xl border bg-[#EFE3D3] flex items-center justify-center p-2 relative">
               {previewDoc.url.toLowerCase().endsWith('.pdf') ? (
                 <iframe
                   src={previewDoc.url}
@@ -1327,7 +1327,7 @@ export default function AstrologerVerificationPage() {
               </Button>
               <Button
                 size="sm"
-                className="bg-amber-500 hover:bg-amber-600 text-black font-semibold gap-1.5"
+                className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-semibold gap-1.5"
                 onClick={() => window.open(previewDoc.url, "_blank")}
               >
                 <ExternalLink className="h-4 w-4" />

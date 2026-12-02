@@ -26,20 +26,20 @@ export default function PrivacyPolicyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#1C1917] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Navigation / Header Actions */}
         <div className="flex items-center justify-between gap-4 mb-6 print:hidden">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#78350F] hover:text-[#B45309] bg-[#FEF3C7] hover:bg-[#FDE68A] px-3.5 py-2 rounded-full transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#4A2C18] hover:text-[#854D1E] bg-[#EAD9C3] hover:bg-[#FDE68A] px-3.5 py-2 rounded-full transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
           <button
             onClick={handlePrint}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#57534E] hover:text-[#1C1917] bg-white border border-[#E7E5E4] px-3.5 py-2 rounded-full shadow-xs hover:shadow transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#6F5340] hover:text-[#3B2618] bg-[#FBF6EE] border border-[#DECBB3] px-3.5 py-2 rounded-full shadow-xs hover:shadow transition-all cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             Print / Save PDF
@@ -47,49 +47,41 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Main Document Card */}
-        <div className="bg-white rounded-3xl border border-[#E7E5E4] shadow-sm p-6 sm:p-10 space-y-8 print:border-none print:shadow-none print:p-0">
+        <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] shadow-sm p-6 sm:p-10 space-y-8 print:border-none print:shadow-none print:p-0">
           {/* Top Compliance Badge */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#D97706]" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold bg-[#EAD9C3] text-[#5C3A21] border border-[#DECBB3]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#9A5B25]" />
               Google Play Developer Policy & Data Safety Compliant
             </span>
           </div>
 
           {/* Title & Metadata */}
-          <div className="border-b border-[#F5F5F4] pb-6 space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#78350F] tracking-tight">
-              AstroWave — Privacy Policy
+          <div className="border-b border-[#DECBB3] pb-6 space-y-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#4A2C18] tracking-tight">
+              AstroTime — Privacy Policy
             </h1>
-            <p className="text-xs sm:text-sm text-[#78716C] font-medium">
-              Effective Date: <span className="text-[#1C1917] font-semibold">November 21, 2026</span> | Last Updated: <span className="text-[#1C1917] font-semibold">November 21, 2026</span>
+            <p className="text-xs sm:text-sm text-[#7A5E4B] font-medium">
+              Effective Date: <span className="text-[#3B2618] font-semibold">November 21, 2026</span> | Last Updated: <span className="text-[#3B2618] font-semibold">November 21, 2026</span>
             </p>
           </div>
 
           {/* Welcome & Scope */}
-          <div className="space-y-4 text-sm text-[#44403C] leading-relaxed">
+          <div className="space-y-4 text-sm text-[#5A3E2B] leading-relaxed">
             <p>
-              Welcome to <strong>AstroWave</strong> (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), operated by{" "}
-              <strong>Astrowave Spiritual Technologies Pvt. Ltd.</strong> This Privacy Policy governs your use of our mobile applications and services, specifically:
+              Welcome to <strong>AstroTime</strong> (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;), operated by{" "}
+              <strong>AstroTime Spiritual Technologies Pvt. Ltd.</strong> This Privacy Policy governs your use of our mobile applications and services, specifically:
             </p>
 
-            <ul className="space-y-2 pl-4 list-disc text-xs sm:text-sm text-[#57534E]">
+            <ul className="space-y-2 pl-4 list-disc text-xs sm:text-sm text-[#6F5340]">
               <li>
-                <strong>AstroWave — Talk to Astrologers</strong> (Customer App, Application ID: <code className="text-[#B45309] bg-[#FEF3C7] px-1.5 py-0.5 rounded text-[11px] font-mono">Astro.wave_1</code>)
+                <strong>AstroTime — Talk to Astrologers</strong> (Customer App, Application ID: <code className="text-[#854D1E] bg-[#EAD9C3] px-1.5 py-0.5 rounded text-[11px] font-mono">Astro.time_1</code>)
               </li>
               <li>
-                <strong>AstroWave Astrologer Partner App</strong> (Practitioner App, Application ID: <code className="text-[#B45309] bg-[#FEF3C7] px-1.5 py-0.5 rounded text-[11px] font-mono">com.astro.astrologer</code>)
+                <strong>AstroTime Astrologer Partner App</strong> (Practitioner App, Application ID: <code className="text-[#854D1E] bg-[#EAD9C3] px-1.5 py-0.5 rounded text-[11px] font-mono">com.astro.astrologer</code>)
               </li>
               <li>
-                Web platform and backend services located at{" "}
-                <a
-                  href="https://astrowavebackend-production.up.railway.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#D97706] font-semibold hover:underline"
-                >
-                  astrowavebackend-production.up.railway.app
-                </a>
+                Web platform available locally in standalone frontend mode
               </li>
             </ul>
 
@@ -100,13 +92,13 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 1: Applications Covered by This Policy */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">1.</span> Applications Covered by This Policy
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">1.</span> Applications Covered by This Policy
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               This policy applies equally to users of our consumer application and our verified astrologer practitioners:
             </p>
-            <ul className="space-y-2 pl-4 list-disc text-sm text-[#57534E]">
+            <ul className="space-y-2 pl-4 list-disc text-sm text-[#6F5340]">
               <li>
                 <strong>Seekers / Customers:</strong> Individuals seeking astrological consultations, Kundli chart analysis, tarot readings, and spiritual guidance.
               </li>
@@ -118,15 +110,15 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 2: Information We Collect */}
           <section className="space-y-4 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">2.</span> Information We Collect
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">2.</span> Information We Collect
             </h2>
 
             <div className="space-y-3">
-              <h3 className="text-sm font-bold text-[#78350F] uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-[#4A2C18] uppercase tracking-wider">
                 A. Information You Provide Directly
               </h3>
-              <ul className="space-y-2.5 pl-4 list-disc text-sm text-[#57534E]">
+              <ul className="space-y-2.5 pl-4 list-disc text-sm text-[#6F5340]">
                 <li>
                   <strong>Account Registration & Authentication:</strong> Mobile phone number (used for secure SMS OTP authentication) and optional Google Sign-in profile information (name and verified email address).
                 </li>
@@ -146,10 +138,10 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3 pt-2">
-              <h3 className="text-sm font-bold text-[#78350F] uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-[#4A2C18] uppercase tracking-wider">
                 B. Information Collected Automatically
               </h3>
-              <ul className="space-y-2.5 pl-4 list-disc text-sm text-[#57534E]">
+              <ul className="space-y-2.5 pl-4 list-disc text-sm text-[#6F5340]">
                 <li>
                   <strong>Device & Network Identifiers:</strong> Operating system version, device manufacturer, device model, network state, IP address, and unique Firebase Cloud Messaging (FCM) tokens required to deliver high-priority consultation request and incoming call alerts.
                 </li>
@@ -157,7 +149,7 @@ export default function PrivacyPolicyPage() {
                   <strong>App Performance & Diagnostics:</strong> Crash logs, latency metrics, and engagement statistics collected via Firebase Analytics to ensure system reliability and stability.
                 </li>
                 <li>
-                  <strong>Transaction Records:</strong> Recharge amounts, billing timestamps, wallet balance adjustments, and gateway transaction IDs. <em>We never store credit card numbers, debit card numbers, or CVVs. All transactions are securely processed by PCI-DSS Level 1 compliant gateway partners (Razorpay) and Google Play In-App Billing.</em>
+                  <strong>Transaction Records:</strong> Recharge amounts, billing timestamps, and wallet balance adjustments stored locally in your browser session.
                 </li>
               </ul>
             </div>
@@ -165,10 +157,10 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 3: Sensitive Android Permissions & How They Are Used */}
           <section className="space-y-4 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">3.</span> Sensitive Android Permissions & How They Are Used
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">3.</span> Sensitive Android Permissions & How They Are Used
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               Our applications request only the minimum Android runtime permissions essential for providing live consultations and core features:
             </p>
 
@@ -205,13 +197,13 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 4: Purpose and Legal Basis for Data Processing */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">4.</span> Purpose and Legal Basis for Data Processing
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">4.</span> Purpose and Legal Basis for Data Processing
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               We process personal information exclusively for the following lawful business and operational purposes:
             </p>
-            <ul className="space-y-2 pl-4 list-disc text-sm text-[#57534E]">
+            <ul className="space-y-2 pl-4 list-disc text-sm text-[#6F5340]">
               <li>To calculate individualized Vedic Kundli charts, Dasha timelines, Panchang data, and horoscope interpretations.</li>
               <li>To connect seekers and astrologers via encrypted real-time chat, voice, and video consultations.</li>
               <li>To manage user digital wallet balances and maintain transparent, authoritative per-minute consultation billing.</li>
@@ -223,24 +215,18 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 5: Third-Party Services & Data Sharing */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">5.</span> Third-Party Services & Data Sharing
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">5.</span> Third-Party Services & Data Sharing
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               We never sell, rent, or trade your personal data. We disclose information only to vetted third-party service providers essential for platform operations:
             </p>
-            <ul className="space-y-2 pl-4 list-disc text-sm text-[#57534E]">
+            <ul className="space-y-2 pl-4 list-disc text-sm text-[#6F5340]">
               <li>
-                <strong>Cloud & Database Hosting:</strong> Railway (backend application servers and managed PostgreSQL databases hosted in secure data centers).
+                <strong>Local Browser Storage:</strong> Session preferences, saved Kundli inputs, and demo wallet credits stored in browser localStorage.
               </li>
               <li>
-                <strong>Authentication & Messaging:</strong> Google Identity Services (Google Sign-In) and Google Firebase (Authentication, FCM push notifications, Crashlytics diagnostics).
-              </li>
-              <li>
-                <strong>Payment Processing:</strong> Razorpay and Google Play In-App Billing for processing wallet recharges under strict PCI-DSS Level 1 compliance.
-              </li>
-              <li>
-                <strong>Real-Time Communications:</strong> WebRTC peer connections and STUN/TURN relays for real-time encrypted voice and video streaming.
+                <strong>Real-Time Communications:</strong> Local browser WebRTC media previews for voice and video consultations.
               </li>
               <li>
                 <strong>Legal Compliance:</strong> We may disclose records if strictly required by applicable law, court order, or governmental authority.
@@ -250,13 +236,13 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 6: Data Retention & Account Deletion */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">6.</span> Data Retention & Account Deletion (Google Play Data Safety)
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">6.</span> Data Retention & Account Deletion (Google Play Data Safety)
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               In full compliance with Google Play Store Data Safety requirements:
             </p>
-            <ul className="space-y-2 pl-4 list-disc text-sm text-[#57534E]">
+            <ul className="space-y-2 pl-4 list-disc text-sm text-[#6F5340]">
               <li>
                 <strong>Retention Period:</strong> We retain user profile data and consultation history only as long as your account remains active or as needed to provide services and comply with financial auditing regulations.
               </li>
@@ -265,8 +251,8 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 <strong>How to Request Deletion:</strong> You can initiate account deletion directly within the mobile application settings (<em>Settings &gt; Account &gt; Delete Account</em>) or by emailing our Data Protection Officer at{" "}
-                <a href="mailto:astrowave.official999@gmail.com" className="text-[#D97706] font-semibold hover:underline">
-                  astrowave.official999@gmail.com
+                <a href="mailto:astrotime.official999@gmail.com" className="text-[#9A5B25] font-semibold hover:underline">
+                  astrotime.official999@gmail.com
                 </a>. Deletion requests are processed within 30 days.
               </li>
             </ul>
@@ -274,13 +260,13 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 7: Data Security Measures */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">7.</span> Data Security Measures
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">7.</span> Data Security Measures
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               We employ rigorous industry-standard safeguards to protect your personal data:
             </p>
-            <ul className="space-y-2 pl-4 list-disc text-sm text-[#57534E]">
+            <ul className="space-y-2 pl-4 list-disc text-sm text-[#6F5340]">
               <li><strong>Encryption in Transit:</strong> All data transmitted between client applications and backend servers is secured via Transport Layer Security (TLS 1.3 / HTTPS).</li>
               <li><strong>Encryption at Rest:</strong> Sensitive database records, identity documents, and credentials are encrypted using AES-256 bit encryption.</li>
               <li><strong>Role-Based Access Control (RBAC):</strong> Strict internal access controls limit data visibility strictly to authorized personnel and verified practitioners.</li>
@@ -289,56 +275,51 @@ export default function PrivacyPolicyPage() {
 
           {/* Section 8: Children's Privacy */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">8.</span> Children&apos;s Privacy
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">8.</span> Children&apos;s Privacy
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               Our services are not directed to individuals under the age of 18 (&quot;Children&quot;). We do not knowingly collect personally identifiable information from children under 18. If a parent or guardian discovers that their child has provided us with personal information, please contact us immediately, and we will promptly delete the data.
             </p>
           </section>
 
           {/* Section 9: Changes to This Privacy Policy */}
           <section className="space-y-3 pt-2">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">9.</span> Changes to This Privacy Policy
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">9.</span> Changes to This Privacy Policy
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               We may update our Privacy Policy periodically to reflect technological advancements, operational changes, or regulatory requirements. We will notify you of any material changes by posting the updated policy on this page with a revised &quot;Last Updated&quot; date and via an in-app notice.
             </p>
           </section>
 
           {/* Section 10: Contact Us & Grievance Officer */}
-          <section className="space-y-4 pt-2 border-t border-[#F5F5F4]">
-            <h2 className="text-lg font-bold text-[#1C1917] flex items-center gap-2">
-              <span className="text-[#D97706]">10.</span> Contact Us & Grievance Officer
+          <section className="space-y-4 pt-2 border-t border-[#DECBB3]">
+            <h2 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
+              <span className="text-[#9A5B25]">10.</span> Contact Us & Grievance Officer
             </h2>
-            <p className="text-sm text-[#44403C] leading-relaxed">
+            <p className="text-sm text-[#5A3E2B] leading-relaxed">
               For any questions, concerns, or grievances regarding this Privacy Policy or your personal data rights, please contact our designated Grievance Officer:
             </p>
 
-            <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-[#78350F] space-y-2">
-              <p className="font-bold text-sm sm:text-base text-[#92400E]">
-                Astrowave Spiritual Technologies Pvt. Ltd.
+            <div className="bg-[#EFE3D3] border border-[#DECBB3] rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-[#4A2C18] space-y-2">
+              <p className="font-bold text-sm sm:text-base text-[#5C3A21]">
+                AstroTime Spiritual Technologies Pvt. Ltd.
               </p>
               <p>
                 <strong>Attention:</strong> Grievance Officer / Data Protection Officer
               </p>
               <p>
                 <strong>Email:</strong>{" "}
-                <a href="mailto:astrowave.official999@gmail.com" className="font-semibold underline">
-                  astrowave.official999@gmail.com
+                <a href="mailto:astrotime.official999@gmail.com" className="font-semibold underline">
+                  astrotime.official999@gmail.com
                 </a>
               </p>
               <p>
                 <strong>Official Portal:</strong>{" "}
-                <a
-                  href="https://astrowavebackend-production.up.railway.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold underline"
-                >
-                  https://astrowavebackend-production.up.railway.app
-                </a>
+                <Link href="/" className="font-semibold underline">
+                  AstroTime Web Portal
+                </Link>
               </p>
             </div>
           </section>
@@ -346,7 +327,7 @@ export default function PrivacyPolicyPage() {
 
         {/* Footer info note */}
         <p className="text-center text-xs text-[#A8A29E] mt-6 print:hidden">
-          © {new Date().getFullYear()} Astrowave Spiritual Technologies Pvt. Ltd. All rights reserved.
+          © {new Date().getFullYear()} AstroTime Spiritual Technologies Pvt. Ltd. All rights reserved.
         </p>
       </div>
     </div>

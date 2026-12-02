@@ -3,44 +3,18 @@
 import { useState, useEffect } from "react"
 import { Sidebar } from "./Sidebar"
 import { TopNavigation } from "./TopNavigation"
-import { setToken, getToken } from "@/lib/api-client"
-
-/**
- * On mount, if localStorage has no token (e.g. existing session with only
- * an httpOnly cookie), fetch /api/auth/token to bootstrap the client-side
- * token from the server-side cookie. This fixes existing sessions without
- * requiring re-login.
- */
-async function bootstrapToken(): Promise<boolean> {
-  if (typeof window === 'undefined') return false
-  if (getToken()) return true // Already have it
-  try {
-    const res = await fetch('/api/auth/token')
-    if (res.ok) {
-      const data = await res.json()
-      if (data.token) {
-        setToken(data.token)
-        return true
-      }
-    }
-  } catch {
-    // Silently ignore — user will be redirected to login by middleware
-  }
-  return false
-}
+import { getToken } from "@/lib/api-client"
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
   const [tokenReady, setTokenReady] = useState(false)
 
   useEffect(() => {
-    bootstrapToken().then(() => {
-      setTokenReady(true)
-      const token = getToken()
-      if (!token && typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
-        window.location.href = '/admin/login'
-      }
-    })
+    const token = getToken()
+    setTokenReady(true)
+    if (!token && typeof window !== 'undefined' && !window.location.pathname.includes('/login')) {
+      window.location.href = '/admin/login'
+    }
   }, [])
 
   return (
@@ -65,7 +39,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Main Content Area — children only mount after token is bootstrapped */}
+      {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         <TopNavigation onMenuClick={() => setIsSidebarOpen(true)} />
         <main className="flex-1 p-4 md:p-6 overflow-x-hidden overflow-y-auto">

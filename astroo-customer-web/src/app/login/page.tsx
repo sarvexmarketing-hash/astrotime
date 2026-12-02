@@ -65,8 +65,8 @@ function LoginContent() {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
 
-  // Email / Password states (pre-filled for seamless testing)
-  const [email, setEmail] = useState('astrologer@astro.com');
+  // Email / Password states (pre-filled for seamless standalone demo login)
+  const [email, setEmail] = useState('seeker@astrotime.app');
   const [password, setPassword] = useState('Astro@123');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -370,24 +370,24 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4 py-10 bg-white">
+    <div className="min-h-[85vh] flex items-center justify-center px-4 py-10 bg-[#F5ECE0]">
       {/* Invisible reCAPTCHA container for Firebase Phone Auth */}
       <div id="recaptcha-container"></div>
 
-      <div className="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 space-y-5 border border-[#FDE68A] shadow-xl relative animate-in fade-in duration-200">
+      <div className="w-full max-w-md bg-[#FBF6EE] rounded-3xl p-6 sm:p-8 space-y-5 border border-[#DECBB3] shadow-xl relative animate-in fade-in duration-200">
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl overflow-hidden shadow-xs border border-amber-300 bg-[#FFE814]">
             <img
               src="/images/app_logo.png"
-              alt="Astrowave Logo"
+              alt="AstroTime Logo"
               className="w-full h-full object-cover scale-110"
             />
           </div>
-          <h2 className="text-2xl font-black text-[#18181B] tracking-tight">
-            Welcome to Astrowave
+          <h2 className="text-2xl font-black text-[#3B2618] tracking-tight">
+            Welcome to AstroTime
           </h2>
-          <p className="text-xs text-[#71717A]">
+          <p className="text-xs text-[#7A5E4B]">
             Log in to consult live with verified Vedic astrologers
           </p>
         </div>
@@ -413,10 +413,10 @@ function LoginContent() {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isGoogleLoading || isLoading}
-            className="w-full py-3.5 px-4 rounded-2xl border-2 border-zinc-200 hover:border-[#F7C93E] bg-white hover:bg-[#FFFBEB] text-[#18181B] font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 px-4 rounded-2xl border-2 border-[#DECBB3] hover:border-[#F7C93E] bg-[#FBF6EE] hover:bg-[#EFE3D3] text-[#3B2618] font-bold text-xs sm:text-sm shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
           >
             {isGoogleLoading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#D97706]" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#9A5B25]" />
             ) : (
               <GoogleIcon className="h-5 w-5" />
             )}
@@ -426,15 +426,15 @@ function LoginContent() {
 
         {/* Divider */}
         <div className="relative flex py-1 items-center">
-          <div className="flex-grow border-t border-[#FDE68A]/60"></div>
-          <span className="flex-shrink mx-3 text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+          <div className="flex-grow border-t border-[#DECBB3]/60"></div>
+          <span className="flex-shrink mx-3 text-[11px] font-bold text-[#9C806C] uppercase tracking-wider">
             Or continue with
           </span>
-          <div className="flex-grow border-t border-[#FDE68A]/60"></div>
+          <div className="flex-grow border-t border-[#DECBB3]/60"></div>
         </div>
 
         {/* Auth Mode Toggle (Phone OTP vs Email) */}
-        <div className="flex rounded-xl bg-[#FEF3C7]/60 p-1 border border-[#FDE68A]">
+        <div className="flex rounded-xl bg-[#EAD9C3]/60 p-1 border border-[#DECBB3]">
           <button
             type="button"
             onClick={() => {
@@ -442,11 +442,11 @@ function LoginContent() {
               setError(null);
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${authMode === 'phone'
-              ? 'bg-white text-[#78350F] shadow-xs'
-              : 'text-[#71717A] hover:text-[#18181B]'
+              ? 'bg-[#FBF6EE] text-[#4A2C18] shadow-xs'
+              : 'text-[#7A5E4B] hover:text-[#3B2618]'
               }`}
           >
-            <Phone className="h-3.5 w-3.5 text-[#D97706]" />
+            <Phone className="h-3.5 w-3.5 text-[#9A5B25]" />
             <span>Phone OTP (Firebase)</span>
           </button>
           <button
@@ -456,11 +456,11 @@ function LoginContent() {
               setError(null);
             }}
             className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${authMode === 'email'
-              ? 'bg-white text-[#78350F] shadow-xs'
-              : 'text-[#71717A] hover:text-[#18181B]'
+              ? 'bg-[#FBF6EE] text-[#4A2C18] shadow-xs'
+              : 'text-[#7A5E4B] hover:text-[#3B2618]'
               }`}
           >
-            <Mail className="h-3.5 w-3.5 text-[#D97706]" />
+            <Mail className="h-3.5 w-3.5 text-[#9A5B25]" />
             <span>Email & Password</span>
           </button>
         </div>
@@ -471,11 +471,11 @@ function LoginContent() {
             {!isOtpSent ? (
               <form onSubmit={handleSendOtp} className="space-y-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-[#18181B] mb-1.5">
+                  <label className="block text-xs font-bold text-[#3B2618] mb-1.5">
                     Mobile Phone Number
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#71717A]">
+                    <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#7A5E4B]">
                       +91
                     </span>
                     <input
@@ -484,7 +484,7 @@ function LoginContent() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       maxLength={10}
-                      className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A] transition-all"
+                      className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A] transition-all"
                       required
                     />
                   </div>
@@ -493,7 +493,7 @@ function LoginContent() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full py-3.5 rounded-full bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E] font-bold text-xs sm:text-sm shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-full bg-[#FEF08A] hover:bg-[#FACC15] text-[#4A2C18] border border-[#F7C93E] font-bold text-xs sm:text-sm shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {isLoading ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -509,7 +509,7 @@ function LoginContent() {
               <form onSubmit={handleVerifyOtp} className="space-y-3.5">
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="block text-xs font-bold text-[#18181B]">
+                    <label className="block text-xs font-bold text-[#3B2618]">
                       Enter 6-Digit OTP
                     </label>
                     <button
@@ -518,7 +518,7 @@ function LoginContent() {
                         setIsOtpSent(false);
                         setOtpCode('');
                       }}
-                      className="text-[11px] font-bold text-[#D97706] hover:underline cursor-pointer"
+                      className="text-[11px] font-bold text-[#9A5B25] hover:underline cursor-pointer"
                     >
                       Change Number
                     </button>
@@ -529,11 +529,11 @@ function LoginContent() {
                     value={otpCode}
                     onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
                     maxLength={6}
-                    className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-center tracking-widest text-lg font-bold focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                    className="w-full px-4 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-center tracking-widest text-lg font-bold focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
                     required
                     autoFocus
                   />
-                  <p className="text-[10px] text-[#71717A] text-center mt-1">
+                  <p className="text-[10px] text-[#7A5E4B] text-center mt-1">
                     Sent to +91 {phone} via Firebase Authentication
                   </p>
                 </div>
@@ -558,7 +558,7 @@ function LoginContent() {
         {authMode === 'email' && (
           <form onSubmit={handleEmailPasswordSubmit} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-bold text-[#18181B] mb-1.5">
+              <label className="block text-xs font-bold text-[#3B2618] mb-1.5">
                 Email Address
               </label>
               <input
@@ -566,13 +566,13 @@ function LoginContent() {
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#18181B] mb-1.5">
+              <label className="block text-xs font-bold text-[#3B2618] mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -581,13 +581,13 @@ function LoginContent() {
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-4 pr-10 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                  className="w-full pl-4 pr-10 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-2.5 text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                  className="absolute right-3.5 top-2.5 text-[#7A5E4B] hover:text-[#3B2618] cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -597,10 +597,10 @@ function LoginContent() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 rounded-full bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E] font-bold text-xs sm:text-sm shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 rounded-full bg-[#FEF08A] hover:bg-[#FACC15] text-[#4A2C18] border border-[#F7C93E] font-bold text-xs sm:text-sm shadow-xs hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
-                <Loader2 className="h-4 w-4 animate-spin text-[#78350F]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#4A2C18]" />
               ) : (
                 <span>Log In with Password</span>
               )}
@@ -609,17 +609,17 @@ function LoginContent() {
         )}
 
         {/* Security Trust Badge */}
-        <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#71717A]">
+        <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#7A5E4B]">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
           <span>Secured by Firebase & Google Identity</span>
         </div>
 
         {/* Footer Link */}
-        <div className="pt-3 border-t border-[#FDE68A]/60 text-center text-xs text-[#71717A]">
+        <div className="pt-3 border-t border-[#DECBB3]/60 text-center text-xs text-[#7A5E4B]">
           <span>Don&apos;t have an account? </span>
           <Link
             href={`/register?redirect=${encodeURIComponent(redirectUrl)}`}
-            className="text-[#D97706] font-bold hover:underline"
+            className="text-[#9A5B25] font-bold hover:underline"
           >
             Create Account
           </Link>

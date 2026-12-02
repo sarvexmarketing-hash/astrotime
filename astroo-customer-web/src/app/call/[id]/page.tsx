@@ -253,7 +253,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
       <div className="relative z-10 flex flex-col items-center text-center space-y-4 my-auto">
         {!isVideo && (
           <div className="relative">
-            <div className="w-36 h-36 rounded-full bg-[#FEF3C7] border-4 border-[#FDE68A] overflow-hidden flex items-center justify-center text-5xl font-bold text-[#B45309] shadow-2xl animate-pulse">
+            <div className="w-36 h-36 rounded-full bg-[#EAD9C3] border-4 border-[#DECBB3] overflow-hidden flex items-center justify-center text-5xl font-bold text-[#854D1E] shadow-2xl animate-pulse">
               {astrologer?.avatar_url ? (
                 <img
                   src={astrologer.avatar_url}
@@ -269,7 +269,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
                 />
               ) : null}
               <span
-                className={`w-full h-full items-center justify-center font-bold text-5xl text-[#B45309] astro-call-fallback ${
+                className={`w-full h-full items-center justify-center font-bold text-5xl text-[#854D1E] astro-call-fallback ${
                   astrologer?.avatar_url ? 'hidden' : 'flex'
                 }`}
               >
@@ -306,7 +306,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
           type="button"
           onClick={toggleMute}
           className={`w-14 h-14 rounded-full flex items-center justify-center text-xl transition-all shadow-lg ${
-            isMuted ? "bg-white text-slate-900" : "bg-white/10 hover:bg-white/20 text-white"
+            isMuted ? "bg-[#FBF6EE] text-slate-900" : "bg-[#FBF6EE]/10 hover:bg-[#FBF6EE]/20 text-white"
           }`}
         >
           {isMuted ? <MicOff className="w-6 h-6" /> : <Mic className="w-6 h-6" />}
@@ -318,7 +318,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
             type="button"
             onClick={toggleVideo}
             className={`w-14 h-14 rounded-full flex items-center justify-center text-xl transition-all shadow-lg ${
-              !isVideoEnabled ? "bg-white text-slate-900" : "bg-white/10 hover:bg-white/20 text-white"
+              !isVideoEnabled ? "bg-[#FBF6EE] text-slate-900" : "bg-[#FBF6EE]/10 hover:bg-[#FBF6EE]/20 text-white"
             }`}
           >
             {!isVideoEnabled ? <VideoOff className="w-6 h-6" /> : <Video className="w-6 h-6" />}
@@ -339,7 +339,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
           type="button"
           onClick={() => setIsSpeakerOn(!isSpeakerOn)}
           className={`w-14 h-14 rounded-full flex items-center justify-center text-xl transition-all shadow-lg ${
-            !isSpeakerOn ? "bg-white text-slate-900" : "bg-white/10 hover:bg-white/20 text-white"
+            !isSpeakerOn ? "bg-[#FBF6EE] text-slate-900" : "bg-[#FBF6EE]/10 hover:bg-[#FBF6EE]/20 text-white"
           }`}
         >
           {isSpeakerOn ? <Volume2 className="w-6 h-6" /> : <VolumeX className="w-6 h-6" />}

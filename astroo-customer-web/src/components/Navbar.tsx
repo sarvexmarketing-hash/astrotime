@@ -34,6 +34,16 @@ export default function Navbar() {
         })
         .catch(() => {});
     }
+    const handleWalletUpdate = (e: Event) => {
+      const custom = e as CustomEvent<{ balance: number }>;
+      if (typeof custom.detail?.balance === "number") {
+        setWalletBalance(custom.detail.balance);
+      }
+    };
+    window.addEventListener("astro_wallet_updated", handleWalletUpdate);
+    return () => {
+      window.removeEventListener("astro_wallet_updated", handleWalletUpdate);
+    };
   }, [user]);
 
   // Completely hide customer header on /admin routes
@@ -58,74 +68,74 @@ export default function Navbar() {
   ];
 
   const desktopNavLinks = [
-    { label: "Chat with Astrologer", href: "/astrologers?channel=chat" },
-    { label: "Call Astrologer", href: "/astrologers?channel=call" },
+    { label: "Chat", href: "/astrologers?channel=chat" },
+    { label: "Call", href: "/astrologers?channel=call" },
     { label: "Palm Reading", href: "/palm-reading" },
-    { label: "Astro Shop", href: "/shop" },
-    { label: "Daily Horoscope", href: "/#horoscope" },
-    { label: "Free Kundli", href: "/kundli" },
-    { label: "Book Muhurtham", href: "/muhurat" },
-    { label: "Book Pooja", href: "/pooja" },
+    { label: "Shop", href: "/shop" },
+    { label: "Horoscope", href: "/#horoscope" },
+    { label: "Kundli", href: "/kundli" },
+    { label: "Muhurat", href: "/muhurat" },
+    { label: "Pooja", href: "/pooja" },
   ];
 
   return (
     <>
-      {/* Responsive Header: Phone & Laptop compatible */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#FDE68A]/60 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Left: Menu / Back + Logo + Title & Telugu Subtitle */}
-          <div className="flex items-center gap-2 sm:gap-3">
+      {/* Responsive Header: Creamish Brown AstroTime Navigation */}
+      <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b-2 border-[#DECBB3] shadow-xs">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          {/* Left: Menu / Back + Logo + Brand */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {isHome ? (
               <button
                 onClick={() => setDrawerOpen(true)}
-                className="lg:hidden p-1.5 -ml-1.5 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors cursor-pointer"
+                className="lg:hidden p-1.5 -ml-1.5 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors cursor-pointer"
                 aria-label="Open Menu"
                 title="Menu Drawer"
               >
-                <Menu className="w-6 h-6 text-[#18181B]" />
+                <Menu className="w-6 h-6 text-[#3B2618]" />
               </button>
             ) : (
               <button
                 onClick={() => router.back()}
-                className="p-1.5 -ml-1.5 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors cursor-pointer"
+                className="p-1.5 -ml-1.5 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors cursor-pointer"
                 aria-label="Go Back"
                 title="Go Back"
               >
-                <ArrowLeft className="w-6 h-6 text-[#18181B]" />
+                <ArrowLeft className="w-6 h-6 text-[#3B2618]" />
               </button>
             )}
 
             <Link href="/" className="flex items-center gap-2.5 select-none group">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-2xs border border-amber-300 flex-shrink-0 bg-[#FFE814] flex items-center justify-center">
+              <div className="w-10 h-10 rounded-full overflow-hidden shadow-xs border-2 border-[#EAB308] flex-shrink-0 bg-[#FFE814] flex items-center justify-center">
                 <img
                   src="/images/app_logo.png"
-                  alt="Astrowave Logo"
-                  className="w-full h-full object-cover scale-110"
+                  alt="AstroTime Logo"
+                  className="w-full h-full object-cover scale-105"
                 />
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="text-base sm:text-lg font-bold text-[#18181B] tracking-tight">
-                  Astrowave
+                <span className="text-lg font-extrabold text-[#3B2618] tracking-tight">
+                  Astro<span className="text-[#9A5B25]">Time</span>
                 </span>
-                <span className="text-[11px] font-medium text-[#18181B]/70 -mt-0.5">
-                  ఆస్ట్రోవేవ్
+                <span className="text-[10px] font-bold uppercase tracking-widest text-[#7A5E4B] -mt-0.5">
+                  Vedic Wisdom
                 </span>
               </div>
             </Link>
           </div>
 
-          {/* Center (Desktop / Laptop): Quick Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          {/* Center (Desktop / Laptop): Pill Navigation Bar */}
+          <nav className="hidden lg:flex items-center gap-1 bg-[#EFE3D3] border border-[#DECBB3] rounded-full px-1.5 py-1">
             {desktopNavLinks.map((link) => {
               const active = pathname === link.href;
               return (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
                     active
-                      ? "bg-[#FEF08A] text-[#78350F] border border-[#F7C93E]"
-                      : "text-[#3F3F46] hover:text-[#18181B] hover:bg-[#FFFBEB]"
+                      ? "bg-[#F7C93E] text-[#3B2618] shadow-2xs"
+                      : "text-[#5A3E2B] hover:text-[#3B2618] hover:bg-[#FBF6EE]/70"
                   }`}
                 >
                   {link.label}
@@ -139,7 +149,7 @@ export default function Navbar() {
             {/* Language Button: A/आ */}
             <button
               type="button"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center text-[12px] font-bold text-[#18181B] hover:bg-[#FEF3C7] transition-colors cursor-pointer shadow-2xs"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[12px] font-bold text-[#3B2618] hover:bg-[#EAD9C3] transition-colors cursor-pointer shadow-2xs"
               title="Change Language"
             >
               A/आ
@@ -148,10 +158,10 @@ export default function Navbar() {
             {/* Wallet Pill Button: ₹balance */}
             <button
               onClick={() => setWalletOpen(true)}
-              className="h-9 sm:h-10 px-3 sm:px-4 rounded-full bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] flex items-center justify-center gap-1 text-xs font-bold text-[#18181B] transition-colors cursor-pointer shadow-2xs"
+              className="h-9 sm:h-10 px-3 sm:px-4 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] flex items-center justify-center gap-1 text-xs font-bold text-[#3B2618] transition-colors cursor-pointer shadow-2xs"
             >
               <span>₹{walletBalance.toFixed(0)}</span>
-              <span className="text-[11px] text-[#D97706] font-extrabold hover:underline ml-0.5 hidden sm:inline">
+              <span className="text-[11px] text-[#4A2C18] font-extrabold hover:underline ml-0.5 hidden sm:inline">
                 + Add
               </span>
             </button>
@@ -159,20 +169,20 @@ export default function Navbar() {
             {/* Notification Bell Button */}
             <Link
               href="/notifications"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FFFBEB] border border-[#FDE68A] hover:bg-[#FEF3C7] flex items-center justify-center text-[#18181B] transition-colors shadow-2xs relative"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EFE3D3] border border-[#DECBB3] hover:bg-[#EAD9C3] flex items-center justify-center text-[#3B2618] transition-colors shadow-2xs relative"
               title="Notifications"
             >
-              <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-[#18181B]" />
+              <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-[#3B2618]" />
             </Link>
 
             {/* Profile / Login Button */}
             {user ? (
               <Link
                 href="/profile"
-                className="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] hover:bg-[#FEF3C7] flex items-center gap-1.5 text-[#18181B] text-xs font-bold transition-colors shadow-2xs"
+                className="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-[#EFE3D3] border border-[#DECBB3] hover:bg-[#EAD9C3] flex items-center gap-1.5 text-[#3B2618] text-xs font-bold transition-colors shadow-2xs"
                 title="Profile"
               >
-                <User className="w-4 h-4 text-[#18181B]" />
+                <User className="w-4 h-4 text-[#3B2618]" />
                 <span className="hidden sm:inline max-w-[100px] truncate">
                   {user.fullName || (user as any).full_name || (user.email ? deriveNameFromEmail(user.email) : "Profile")}
                 </span>
@@ -180,10 +190,10 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#FDE68A] flex items-center gap-1.5 text-[#18181B] text-xs font-bold transition-colors shadow-2xs"
+                className="h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#DECBB3] flex items-center gap-1.5 text-[#3B2618] text-xs font-bold transition-colors shadow-2xs"
                 title="Sign In"
               >
-                <User className="w-4 h-4 text-[#18181B]" />
+                <User className="w-4 h-4 text-[#3B2618]" />
                 <span className="hidden sm:inline">Sign In</span>
               </Link>
             )}
@@ -191,10 +201,10 @@ export default function Navbar() {
             {/* Desktop More Menu (Drawer trigger on desktop) */}
             <button
               onClick={() => setDrawerOpen(true)}
-              className="hidden lg:flex p-2 rounded-full hover:bg-[#FFFBEB] text-[#71717A] hover:text-[#18181B] transition-colors cursor-pointer"
+              className="hidden lg:flex p-2 rounded-full hover:bg-[#EFE3D3] text-[#7A5E4B] hover:text-[#3B2618] transition-colors cursor-pointer"
               title="All Categories & Menu"
             >
-              <Menu className="w-5 h-5 text-[#18181B]" />
+              <Menu className="w-5 h-5 text-[#3B2618]" />
             </button>
           </div>
         </div>
@@ -210,53 +220,57 @@ export default function Navbar() {
           />
 
           {/* Drawer Sheet (300px width) */}
-          <div className="relative w-[300px] max-w-[85vw] bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-250">
+          <div className="relative w-[300px] max-w-[85vw] bg-[#FBF6EE] h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-250">
             {/* Drawer Header */}
-            <div className="p-4 flex items-center justify-between border-b border-[#FDE68A]/60">
+            <div className="p-4 flex items-center justify-between border-b border-[#DECBB3]/60">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#FDE047] flex items-center justify-center text-sm shadow-2xs">
-                  ☸️
+                <div className="w-8 h-8 rounded-full overflow-hidden border border-amber-300 bg-[#FFE814] flex items-center justify-center shadow-2xs">
+                  <img
+                    src="/images/app_logo.png"
+                    alt="AstroTime Logo"
+                    className="w-full h-full object-cover scale-110"
+                  />
                 </div>
                 <div className="flex flex-col leading-tight">
-                  <span className="text-base font-bold text-[#18181B]">Astrowave</span>
-                  <span className="text-[11px] font-medium text-[#18181B]/70 -mt-0.5">
-                    ఆస్ట్రోవేవ్
+                  <span className="text-base font-bold text-[#3B2618]">AstroTime</span>
+                  <span className="text-[11px] font-medium text-[#3B2618]/70 -mt-0.5">
+                    ఆస్ట్రోటైమ్
                   </span>
                 </div>
               </div>
 
               <button
                 onClick={() => setDrawerOpen(false)}
-                className="p-1.5 rounded-full hover:bg-zinc-100 text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                className="p-1.5 rounded-full hover:bg-[#EAD9C3] text-[#7A5E4B] hover:text-[#3B2618] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Profile Card or Sign In Button (HomeScreen.kt line 1633-1708) */}
-            <div className="p-4 border-b border-[#FDE68A]/40">
+            <div className="p-4 border-b border-[#DECBB3]/40">
               {user ? (
                 <div
                   onClick={() => {
                     setDrawerOpen(false);
                     router.push("/profile");
                   }}
-                  className="w-full p-3 rounded-2xl bg-[#FEF3C7] border border-[#FDE047] flex items-center justify-between cursor-pointer hover:bg-[#FEF08A] transition-colors"
+                  className="w-full p-3 rounded-2xl bg-[#EAD9C3] border border-[#FDE047] flex items-center justify-between cursor-pointer hover:bg-[#FEF08A] transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
                     <div className="w-10 h-10 rounded-full bg-[#D97706] text-white flex items-center justify-center font-bold text-sm">
                       {((user.fullName || (user as any).full_name || (user.email ? deriveNameFromEmail(user.email) : "U")).slice(0, 2)).toUpperCase()}
                     </div>
                     <div className="flex flex-col text-left">
-                      <span className="text-xs font-bold text-[#1E1E1E]">
+                      <span className="text-xs font-bold text-[#3B2618]">
                         {user.fullName || (user as any).full_name || (user.email ? deriveNameFromEmail(user.email) : "User")}
                       </span>
-                      <span className="text-[10px] text-[#92400E]">
+                      <span className="text-[10px] text-[#5C3A21]">
                         {user.phone || user.email || "+91 8886782434"}
                       </span>
                     </div>
                   </div>
-                  <span className="px-2 py-0.5 rounded-lg bg-[#FDE047] text-[10px] font-bold text-[#1E1E1E]">
+                  <span className="px-2 py-0.5 rounded-lg bg-[#FDE047] text-[10px] font-bold text-[#3B2618]">
                     Edit
                   </span>
                 </div>
@@ -264,7 +278,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setDrawerOpen(false)}
-                  className="block w-full py-2.5 px-4 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-center text-xs font-bold text-[#1E1E1E] shadow-2xs transition-colors"
+                  className="block w-full py-2.5 px-4 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-center text-xs font-bold text-[#3B2618] shadow-2xs transition-colors"
                 >
                   Sign In / Profile
                 </Link>
@@ -278,15 +292,15 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-between px-6 py-3.5 hover:bg-[#FFFBEB] transition-colors group cursor-pointer"
+                  className="flex items-center justify-between px-6 py-3.5 hover:bg-[#EFE3D3] transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-3.5">
                     <span className="text-lg select-none">{item.icon}</span>
-                    <span className="text-sm font-semibold text-[#18181B] group-hover:text-[#D97706] transition-colors">
+                    <span className="text-sm font-semibold text-[#3B2618] group-hover:text-[#9A5B25] transition-colors">
                       {item.label}
                     </span>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#D97706] transition-colors" />
+                  <ChevronRight className="w-4 h-4 text-[#9C806C] group-hover:text-[#9A5B25] transition-colors" />
                 </Link>
               ))}
 
@@ -309,8 +323,8 @@ export default function Navbar() {
             </div>
 
             {/* Drawer Footer */}
-            <div className="p-4 border-t border-[#FDE68A]/60 text-center">
-              <p className="text-[11px] text-[#71717A]">
+            <div className="p-4 border-t border-[#DECBB3]/60 text-center">
+              <p className="text-[11px] text-[#7A5E4B]">
                 100% Verified Vedic Guidance & Consultations
               </p>
             </div>

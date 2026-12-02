@@ -31,22 +31,22 @@ export default function IncomingCallModal({ incomingCall }: IncomingCallModalPro
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in">
-      <div className="relative w-full max-w-sm rounded-3xl border border-[#FDE68A] bg-white p-6 shadow-2xl text-center space-y-6">
-        <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#FEF08A] text-[#78350F] border-2 border-[#F7C93E] shadow-xl">
+      <div className="relative w-full max-w-sm rounded-3xl border border-[#DECBB3] bg-[#FBF6EE] p-6 shadow-2xl text-center space-y-6">
+        <div className="relative mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-[#FEF08A] text-[#4A2C18] border-2 border-[#F7C93E] shadow-xl">
           {incomingCall.type === 'video' ? (
-            <Video className="h-10 w-10 animate-bounce text-[#78350F]" />
+            <Video className="h-10 w-10 animate-bounce text-[#4A2C18]" />
           ) : (
-            <Phone className="h-10 w-10 animate-bounce text-[#78350F]" />
+            <Phone className="h-10 w-10 animate-bounce text-[#4A2C18]" />
           )}
           <span className="absolute inset-0 rounded-full border-4 border-[#F7C93E]/60 animate-ping" />
         </div>
 
         <div>
-          <span className="inline-block px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FDE68A] text-[11px] font-bold text-[#78350F] uppercase tracking-widest mb-2">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#EFE3D3] border border-[#DECBB3] text-[11px] font-bold text-[#4A2C18] uppercase tracking-widest mb-2">
             Incoming {incomingCall.type === 'video' ? 'Video' : 'Voice'} Call
           </span>
-          <h3 className="text-xl font-bold text-[#18181B]">{incomingCall.callerName}</h3>
-          <p className="text-xs text-[#71717A] mt-1">Astrologer is calling for consultation</p>
+          <h3 className="text-xl font-bold text-[#3B2618]">{incomingCall.callerName}</h3>
+          <p className="text-xs text-[#7A5E4B] mt-1">Astrologer is calling for consultation</p>
         </div>
 
         <div className="flex items-center justify-center gap-6 pt-2">

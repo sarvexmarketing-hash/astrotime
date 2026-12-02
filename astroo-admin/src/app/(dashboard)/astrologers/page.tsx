@@ -766,7 +766,7 @@ export default function AstrologersPage() {
           <TabsTrigger value="pending" className="relative">
             Pending KYC
             {pendingCount > 0 && (
-              <span className="ml-2 px-1.5 py-0.2 bg-amber-500 text-white rounded-full text-xs font-bold animate-pulse">
+              <span className="ml-2 px-1.5 py-0.2 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-full text-xs font-bold animate-pulse">
                 {pendingCount}
               </span>
             )}
@@ -842,7 +842,7 @@ export default function AstrologersPage() {
                             {astrologer.display_name.substring(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
-                        <span className="absolute -bottom-0.5 -right-0.5 bg-amber-500 text-white rounded-full p-0.5 shadow-xs opacity-85 group-hover/avatar:opacity-100 transition-opacity">
+                        <span className="absolute -bottom-0.5 -right-0.5 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-full p-0.5 shadow-xs opacity-85 group-hover/avatar:opacity-100 transition-opacity">
                           <Camera className="h-2.5 w-2.5" />
                         </span>
                       </button>
@@ -861,7 +861,7 @@ export default function AstrologersPage() {
                       </div>
                       <div className="flex gap-1 flex-wrap max-w-xs">
                         {(astrologer.specializations || []).slice(0, 3).map(spec => (
-                          <Badge key={spec} variant="secondary" className="text-[10px] bg-amber-50 text-amber-800 border-amber-200">
+                          <Badge key={spec} variant="secondary" className="text-[10px] bg-amber-50 text-amber-800 border-[#DECBB3]">
                             {spec}
                           </Badge>
                         ))}
@@ -894,7 +894,7 @@ export default function AstrologersPage() {
                           ✨ Muhurtham
                         </span>
                       ) : (
-                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-zinc-100 text-zinc-500">
+                        <span className="inline-block px-1.5 py-0.5 rounded text-[10px] bg-[#EAD9C3] text-[#7A5E4B]">
                           No Muhurtham
                         </span>
                       )}
@@ -954,7 +954,7 @@ export default function AstrologersPage() {
                       {astrologer.verification_status === 'pending' ? (
                         <Button
                           size="sm"
-                          className="bg-amber-500 hover:bg-amber-600 text-black font-bold h-8 text-xs gap-1 shadow-xs px-3 cursor-pointer"
+                          className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold h-8 text-xs gap-1 shadow-xs px-3 cursor-pointer"
                           onClick={() => handleOpenReviewModal(astrologer)}
                           title="Review documents and verify astrologer"
                         >
@@ -1119,7 +1119,7 @@ export default function AstrologersPage() {
 
                   {/* Admin Photo Upload & Replace */}
                   <div className="flex items-center gap-2">
-                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border bg-white hover:bg-zinc-50 text-zinc-700 shadow-2xs transition-colors">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border bg-[#FBF6EE] hover:bg-[#EFE3D3] text-[#5A3E2B] shadow-2xs transition-colors">
                       <Camera className="w-3.5 h-3.5 text-amber-600" />
                       <span>{adminPhotoBase64 ? 'Change Photo' : 'Upload Real Photo'}</span>
                       <input
@@ -1133,7 +1133,7 @@ export default function AstrologersPage() {
                       <Button
                         size="sm"
                         variant="default"
-                        className="bg-amber-600 hover:bg-amber-700 text-white text-xs h-8 px-2.5 gap-1"
+                        className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] text-xs h-8 px-2.5 gap-1"
                         disabled={isUploadingPhoto}
                         onClick={() => handleSaveAdminPhoto(selectedAstrologer.id)}
                       >
@@ -1182,19 +1182,19 @@ export default function AstrologersPage() {
                   </Button>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                  <div className="bg-white p-2.5 rounded-lg border border-emerald-100 shadow-sm">
+                  <div className="bg-[#FBF6EE] p-2.5 rounded-lg border border-emerald-100 shadow-sm">
                     <span className="text-muted-foreground block text-[11px]">Total Net Earned</span>
                     <span className="font-bold text-base text-emerald-700">
                       ₹{selectedAstrologer.total_earnings.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-emerald-100 shadow-sm">
+                  <div className="bg-[#FBF6EE] p-2.5 rounded-lg border border-emerald-100 shadow-sm">
                     <span className="text-muted-foreground block text-[11px]">Available Balance</span>
                     <span className="font-bold text-base text-amber-700">
                       ₹{selectedAstrologer.available_balance.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </span>
                   </div>
-                  <div className="bg-white p-2.5 rounded-lg border border-emerald-100 shadow-sm">
+                  <div className="bg-[#FBF6EE] p-2.5 rounded-lg border border-emerald-100 shadow-sm">
                     <span className="text-muted-foreground block text-[11px]">Paid / Withdrawn</span>
                     <span className="font-bold text-base text-slate-700">
                       ₹{selectedAstrologer.withdrawn_amount.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
@@ -1204,7 +1204,7 @@ export default function AstrologersPage() {
               </div>
 
               {/* Identity & Bank Settlement Information */}
-              <div className="p-3 bg-amber-50/60 border border-amber-200 rounded-lg text-xs space-y-2">
+              <div className="p-3 bg-amber-50/60 border border-[#DECBB3] rounded-lg text-xs space-y-2">
                 <h4 className="font-bold text-amber-900 flex items-center gap-1.5">
                   <Building className="h-3.5 w-3.5" />
                   KYC Identity (Aadhaar / PAN) &amp; Bank Settlement Details
@@ -1261,51 +1261,51 @@ export default function AstrologersPage() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="space-y-1.5 bg-white p-3 rounded-lg border border-amber-200 shadow-2xs">
-                    <label className="text-xs font-bold text-zinc-800 flex items-center gap-1.5">
+                  <div className="space-y-1.5 bg-[#FBF6EE] p-3 rounded-lg border border-[#DECBB3] shadow-2xs">
+                    <label className="text-xs font-bold text-[#3B2618] flex items-center gap-1.5">
                       <MessageSquare className="h-3.5 w-3.5 text-amber-600" />
                       Chat Price Point (₹ / min)
                     </label>
                     <div className="relative flex items-center">
-                      <span className="absolute left-3 text-sm font-semibold text-zinc-400">₹</span>
+                      <span className="absolute left-3 text-sm font-semibold text-[#9C806C]">₹</span>
                       <Input
                         type="number"
                         min="1"
                         step="1"
                         value={adminChatRate}
                         onChange={(e) => setAdminChatRate(Number(e.target.value))}
-                        className="pl-7 bg-white text-sm font-bold text-zinc-900 border-zinc-200 focus:border-amber-500"
+                        className="pl-7 bg-[#FBF6EE] text-sm font-bold text-[#3B2618] border-[#DECBB3] focus:border-amber-500"
                         placeholder="20"
                       />
                     </div>
-                    <p className="text-[11px] text-zinc-500">Rate deducted from seeker per minute of live chat.</p>
+                    <p className="text-[11px] text-[#7A5E4B]">Rate deducted from seeker per minute of live chat.</p>
                   </div>
 
-                  <div className="space-y-1.5 bg-white p-3 rounded-lg border border-amber-200 shadow-2xs">
-                    <label className="text-xs font-bold text-zinc-800 flex items-center gap-1.5">
+                  <div className="space-y-1.5 bg-[#FBF6EE] p-3 rounded-lg border border-[#DECBB3] shadow-2xs">
+                    <label className="text-xs font-bold text-[#3B2618] flex items-center gap-1.5">
                       <Phone className="h-3.5 w-3.5 text-amber-600" />
                       Call Price Point (₹ / min)
                     </label>
                     <div className="relative flex items-center">
-                      <span className="absolute left-3 text-sm font-semibold text-zinc-400">₹</span>
+                      <span className="absolute left-3 text-sm font-semibold text-[#9C806C]">₹</span>
                       <Input
                         type="number"
                         min="1"
                         step="1"
                         value={adminCallRate}
                         onChange={(e) => setAdminCallRate(Number(e.target.value))}
-                        className="pl-7 bg-white text-sm font-bold text-zinc-900 border-zinc-200 focus:border-amber-500"
+                        className="pl-7 bg-[#FBF6EE] text-sm font-bold text-[#3B2618] border-[#DECBB3] focus:border-amber-500"
                         placeholder="25"
                       />
                     </div>
-                    <p className="text-[11px] text-zinc-500">Rate deducted from seeker per minute of audio/video call.</p>
+                    <p className="text-[11px] text-[#7A5E4B]">Rate deducted from seeker per minute of audio/video call.</p>
                   </div>
                 </div>
 
                 {/* Active Consultation Channels Selection */}
-                <div className="p-3 bg-white rounded-lg border border-amber-200 space-y-2">
+                <div className="p-3 bg-[#FBF6EE] rounded-lg border border-[#DECBB3] space-y-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-zinc-800">
+                    <label className="text-xs font-bold text-[#3B2618]">
                       Active Consultation Channels
                     </label>
                     {!adminChatEnabled && adminCallEnabled ? (
@@ -1317,7 +1317,7 @@ export default function AstrologersPage() {
                     )}
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <label className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminChatEnabled ? 'bg-amber-50/80 border-amber-300' : 'bg-zinc-50 border-zinc-200 opacity-60'}`}>
+                    <label className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminChatEnabled ? 'bg-amber-50/80 border-amber-300' : 'bg-[#EFE3D3] border-[#DECBB3] opacity-60'}`}>
                       <input
                         type="checkbox"
                         checked={adminChatEnabled}
@@ -1325,12 +1325,12 @@ export default function AstrologersPage() {
                         className="h-4 w-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer"
                       />
                       <div>
-                        <span className="font-bold block text-zinc-900">Chat Enabled</span>
-                        <span className="text-[10px] text-zinc-500">Allow live chat</span>
+                        <span className="font-bold block text-[#3B2618]">Chat Enabled</span>
+                        <span className="text-[10px] text-[#7A5E4B]">Allow live chat</span>
                       </div>
                     </label>
 
-                    <label className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminCallEnabled ? 'bg-amber-50/80 border-amber-300' : 'bg-zinc-50 border-zinc-200 opacity-60'}`}>
+                    <label className={`p-2.5 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminCallEnabled ? 'bg-amber-50/80 border-amber-300' : 'bg-[#EFE3D3] border-[#DECBB3] opacity-60'}`}>
                       <input
                         type="checkbox"
                         checked={adminCallEnabled}
@@ -1338,15 +1338,15 @@ export default function AstrologersPage() {
                         className="h-4 w-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer"
                       />
                       <div>
-                        <span className="font-bold block text-zinc-900">Call Enabled</span>
-                        <span className="text-[10px] text-zinc-500">Allow voice & video</span>
+                        <span className="font-bold block text-[#3B2618]">Call Enabled</span>
+                        <span className="text-[10px] text-[#7A5E4B]">Allow voice & video</span>
                       </div>
                     </label>
                   </div>
                 </div>
 
                 {/* Muhurtham Authorization Toggle */}
-                <div className={`p-3 rounded-lg border transition-all ${adminMuhuratEligible ? 'bg-amber-100/70 border-amber-400' : 'bg-white border-zinc-200'}`}>
+                <div className={`p-3 rounded-lg border transition-all ${adminMuhuratEligible ? 'bg-amber-100/70 border-amber-400' : 'bg-[#FBF6EE] border-[#DECBB3]'}`}>
                   <label className="flex items-start gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -1356,16 +1356,16 @@ export default function AstrologersPage() {
                     />
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-xs text-zinc-900">
+                        <span className="font-bold text-xs text-[#3B2618]">
                           Eligible for Auspicious Muhurtham Consultations
                         </span>
                         {adminMuhuratEligible ? (
                           <Badge className="bg-emerald-600 text-white text-[10px] px-1.5 py-0 h-4">Muhurtham Verified</Badge>
                         ) : (
-                          <Badge variant="outline" className="text-zinc-500 text-[10px] px-1.5 py-0 h-4">Excluded from Muhurtham</Badge>
+                          <Badge variant="outline" className="text-[#7A5E4B] text-[10px] px-1.5 py-0 h-4">Excluded from Muhurtham</Badge>
                         )}
                       </div>
-                      <p className="text-[11px] text-zinc-600 leading-normal">
+                      <p className="text-[11px] text-[#6F5340] leading-normal">
                         When enabled, this astrologer will appear under <strong>Book Muhurtham</strong> for Vivah, Griha Pravesh, and Namkaran calculations. Astrologers without this privilege are filtered out from Muhurtham discovery.
                       </p>
                     </div>
@@ -1396,7 +1396,7 @@ export default function AstrologersPage() {
                           className={
                             doc.status === 'verified'
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                              : 'bg-amber-50 text-amber-700 border-amber-200'
+                              : 'bg-amber-50 text-amber-700 border-[#DECBB3]'
                           }
                         >
                           {doc.status.toUpperCase()}
@@ -1425,7 +1425,7 @@ export default function AstrologersPage() {
                     placeholder="e.g. Unclear certificate image, mismatched name..."
                     value={rejectionReason}
                     onChange={(e) => setRejectionReason(e.target.value)}
-                    className="bg-white"
+                    className="bg-[#FBF6EE]"
                   />
                 </div>
               )}
@@ -1455,7 +1455,7 @@ export default function AstrologersPage() {
                       </Button>
                       {selectedAstrologer.verification_status === 'verified' ? (
                         <Button
-                          className="bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                          className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold"
                           onClick={() => updateVerificationStatus(selectedAstrologer.id, 'verified')}
                         >
                           <CheckCircle2 className="h-4 w-4 mr-1.5" />
@@ -1505,7 +1505,7 @@ export default function AstrologersPage() {
               <img
                 src={previewDoc.fileUrl}
                 alt={previewDoc.type}
-                className="max-h-72 w-full object-contain rounded border bg-white"
+                className="max-h-72 w-full object-contain rounded border bg-[#FBF6EE]"
               />
               <div className="text-xs text-muted-foreground text-center">
                 Official document proof stored in database & submitted for review.
@@ -1517,7 +1517,7 @@ export default function AstrologersPage() {
                 Close Preview
               </Button>
               <Button
-                className="bg-amber-500 hover:bg-amber-600 text-black font-semibold gap-1.5"
+                className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-semibold gap-1.5"
                 onClick={() => window.open(previewDoc.fileUrl, "_blank")}
               >
                 <ExternalLink className="h-4 w-4" />
@@ -1660,7 +1660,7 @@ export default function AstrologersPage() {
             </DialogHeader>
 
             <div className="space-y-4 py-2">
-              <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-amber-50/60 border border-amber-200">
+              <div className="flex items-center justify-between gap-3 p-3 rounded-lg bg-amber-50/60 border border-[#DECBB3]">
                 <div className="flex items-center gap-3">
                   <Avatar className="h-10 w-10 border border-amber-300">
                     {quickRateAstrologer.profile_image_url ? (
@@ -1681,7 +1681,7 @@ export default function AstrologersPage() {
                   type="button"
                   size="sm"
                   variant="outline"
-                  className="text-xs h-7 px-2 border-amber-300 bg-white hover:bg-amber-50 text-amber-900 gap-1"
+                  className="text-xs h-7 px-2 border-amber-300 bg-[#FBF6EE] hover:bg-amber-50 text-amber-900 gap-1"
                   onClick={() => {
                     setIsQuickRateModalOpen(false)
                     handleOpenEditProfileModal(quickRateAstrologer)
@@ -1694,19 +1694,19 @@ export default function AstrologersPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-zinc-800 flex items-center gap-1.5">
+                  <label className="text-xs font-bold text-[#3B2618] flex items-center gap-1.5">
                     <MessageSquare className="h-3.5 w-3.5 text-amber-600" />
                     Chat Rate (₹ / min)
                   </label>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3 text-sm font-semibold text-zinc-400">₹</span>
+                    <span className="absolute left-3 text-sm font-semibold text-[#9C806C]">₹</span>
                     <Input
                       type="number"
                       min="1"
                       step="1"
                       value={adminChatRate}
                       onChange={(e) => setAdminChatRate(Number(e.target.value))}
-                      className="pl-7 text-sm font-bold bg-white"
+                      className="pl-7 text-sm font-bold bg-[#FBF6EE]"
                       placeholder="20"
                     />
                   </div>
@@ -1714,19 +1714,19 @@ export default function AstrologersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-zinc-800 flex items-center gap-1.5">
+                  <label className="text-xs font-bold text-[#3B2618] flex items-center gap-1.5">
                     <Phone className="h-3.5 w-3.5 text-amber-600" />
                     Call Rate (₹ / min)
                   </label>
                   <div className="relative flex items-center">
-                    <span className="absolute left-3 text-sm font-semibold text-zinc-400">₹</span>
+                    <span className="absolute left-3 text-sm font-semibold text-[#9C806C]">₹</span>
                     <Input
                       type="number"
                       min="1"
                       step="1"
                       value={adminCallRate}
                       onChange={(e) => setAdminCallRate(Number(e.target.value))}
-                      className="pl-7 text-sm font-bold bg-white"
+                      className="pl-7 text-sm font-bold bg-[#FBF6EE]"
                       placeholder="25"
                     />
                   </div>
@@ -1735,9 +1735,9 @@ export default function AstrologersPage() {
               </div>
 
               {/* Channels Allowed Selection */}
-              <div className="p-3 bg-white rounded-lg border border-amber-200 space-y-2">
+              <div className="p-3 bg-[#FBF6EE] rounded-lg border border-[#DECBB3] space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-zinc-800">
+                  <label className="text-xs font-bold text-[#3B2618]">
                     Active Consultation Channels
                   </label>
                   {!adminChatEnabled && adminCallEnabled ? (
@@ -1749,7 +1749,7 @@ export default function AstrologersPage() {
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs">
-                  <label className={`p-2 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminChatEnabled ? 'bg-amber-50 border-amber-300' : 'bg-zinc-50 border-zinc-200 opacity-60'}`}>
+                  <label className={`p-2 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminChatEnabled ? 'bg-amber-50 border-amber-300' : 'bg-[#EFE3D3] border-[#DECBB3] opacity-60'}`}>
                     <input
                       type="checkbox"
                       checked={adminChatEnabled}
@@ -1757,12 +1757,12 @@ export default function AstrologersPage() {
                       className="h-4 w-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer"
                     />
                     <div>
-                      <span className="font-bold block text-zinc-900">Chat Enabled</span>
-                      <span className="text-[10px] text-zinc-500">Allow text chats</span>
+                      <span className="font-bold block text-[#3B2618]">Chat Enabled</span>
+                      <span className="text-[10px] text-[#7A5E4B]">Allow text chats</span>
                     </div>
                   </label>
 
-                  <label className={`p-2 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminCallEnabled ? 'bg-amber-50 border-amber-300' : 'bg-zinc-50 border-zinc-200 opacity-60'}`}>
+                  <label className={`p-2 rounded-lg border flex items-center gap-2 cursor-pointer transition-all ${adminCallEnabled ? 'bg-amber-50 border-amber-300' : 'bg-[#EFE3D3] border-[#DECBB3] opacity-60'}`}>
                     <input
                       type="checkbox"
                       checked={adminCallEnabled}
@@ -1770,8 +1770,8 @@ export default function AstrologersPage() {
                       className="h-4 w-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer"
                     />
                     <div>
-                      <span className="font-bold block text-zinc-900">Call Enabled</span>
-                      <span className="text-[10px] text-zinc-500">Allow voice/video</span>
+                      <span className="font-bold block text-[#3B2618]">Call Enabled</span>
+                      <span className="text-[10px] text-[#7A5E4B]">Allow voice/video</span>
                     </div>
                   </label>
                 </div>
@@ -1788,16 +1788,16 @@ export default function AstrologersPage() {
                   />
                   <div className="space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-xs text-zinc-900">
+                      <span className="font-bold text-xs text-[#3B2618]">
                         Eligible for Auspicious Muhurtham
                       </span>
                       {adminMuhuratEligible ? (
                         <Badge className="bg-emerald-600 text-white text-[10px] px-1.5 py-0 h-4">Enabled</Badge>
                       ) : (
-                        <Badge variant="outline" className="text-zinc-500 text-[10px] px-1.5 py-0 h-4">Disabled</Badge>
+                        <Badge variant="outline" className="text-[#7A5E4B] text-[10px] px-1.5 py-0 h-4">Disabled</Badge>
                       )}
                     </div>
-                    <p className="text-[11px] text-zinc-600 leading-normal">
+                    <p className="text-[11px] text-[#6F5340] leading-normal">
                       Appears in <strong>Book Muhurtham</strong> for Vivah, Griha Pravesh, and Namkaran calculations.
                     </p>
                   </div>
@@ -1814,7 +1814,7 @@ export default function AstrologersPage() {
                 Cancel
               </Button>
               <Button
-                className="bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold"
                 onClick={handleSaveQuickRates}
                 disabled={isSavingRates}
               >
@@ -1852,7 +1852,7 @@ export default function AstrologersPage() {
 
             <div className="space-y-4 py-2">
               {/* Photo Upload Section */}
-              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-amber-50/70 border border-[#DECBB3]">
                 <Avatar className="h-20 w-20 border-2 border-amber-400 shadow-sm shrink-0">
                   {!removeEditPhoto && (editPhotoBase64 || editProfileAstrologer.profile_image_url) ? (
                     <AvatarImage
@@ -1874,7 +1874,7 @@ export default function AstrologersPage() {
                     Displayed across the Customer Portal, Live Consultation cards, and Admin dashboard.
                   </p>
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition-colors">
+                    <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] shadow-xs transition-colors">
                       <Upload className="w-3.5 h-3.5" />
                       <span>
                         {editPhotoBase64 || (!removeEditPhoto && editProfileAstrologer.profile_image_url)
@@ -1911,35 +1911,35 @@ export default function AstrologersPage() {
               {/* Editable Profile Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2 space-y-1.5">
-                  <label className="text-xs font-bold text-zinc-800 block">Display Name</label>
+                  <label className="text-xs font-bold text-[#3B2618] block">Display Name</label>
                   <Input
                     value={editDisplayName}
                     onChange={(e) => setEditDisplayName(e.target.value)}
                     placeholder="Astrologer display name"
-                    className="bg-white"
+                    className="bg-[#FBF6EE]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-zinc-800 block">Experience (Yrs)</label>
+                  <label className="text-xs font-bold text-[#3B2618] block">Experience (Yrs)</label>
                   <Input
                     type="number"
                     min="0"
                     max="99"
                     value={editExperienceYears}
                     onChange={(e) => setEditExperienceYears(Number(e.target.value))}
-                    className="bg-white"
+                    className="bg-[#FBF6EE]"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-zinc-800 block">Bio / About Astrologer</label>
+                <label className="text-xs font-bold text-[#3B2618] block">Bio / About Astrologer</label>
                 <textarea
                   rows={3}
                   value={editBio}
                   onChange={(e) => setEditBio(e.target.value)}
                   placeholder="Enter astrologer specialization, background, and consultation focus..."
-                  className="w-full text-xs p-3 border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="w-full text-xs p-3 border rounded-lg bg-[#FBF6EE] focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
             </div>
@@ -1953,7 +1953,7 @@ export default function AstrologersPage() {
                 Cancel
               </Button>
               <Button
-                className="bg-amber-600 hover:bg-amber-700 text-white font-bold"
+                className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold"
                 onClick={handleSaveEditProfile}
                 disabled={isSavingProfile}
               >

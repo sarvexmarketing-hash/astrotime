@@ -41,7 +41,7 @@ const PALM_LINES: PalmLine[] = [
     name: "Life Line",
     sanskrit: "Jeevan Rekha (జీవన రేఖ)",
     color: "from-amber-500 to-orange-500",
-    bgColor: "bg-amber-50 border-amber-200",
+    bgColor: "bg-amber-50 border-[#DECBB3]",
     textColor: "text-amber-900",
     icon: "🌱",
     description: "Encircles the thumb ball and reveals overall vitality, physical stamina, health resilience, and pivotal life milestones.",
@@ -161,16 +161,16 @@ export default function PalmReadingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] pb-24">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       {/* ── Breadcrumb & Top Bar ── */}
-      <div className="bg-[#FFFDF7] border-b border-[#FDE68A]/60 py-3">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-zinc-500">
+      <div className="bg-[#F5ECE0] border-b border-[#DECBB3]/60 py-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-[#7A5E4B]">
           <div className="flex items-center gap-1.5">
             <Link href="/" className="hover:text-amber-800 transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
-            <span className="text-zinc-500">Services</span>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-400" />
-            <span className="font-bold text-[#92400E]">Palm Reading (హస్తరేఖ శాస్త్రం)</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#9C806C]" />
+            <span className="text-[#7A5E4B]">Services</span>
+            <ChevronRight className="w-3.5 h-3.5 text-[#9C806C]" />
+            <span className="font-bold text-[#5C3A21]">Palm Reading (హస్తరేఖ శాస్త్రం)</span>
           </div>
           <span className="hidden sm:inline-flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
@@ -188,11 +188,11 @@ export default function PalmReadingPage() {
             <Sparkles className="w-3.5 h-3.5 text-amber-600" />
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#3B2618] tracking-tight">
             Online Palm Reading & Hand Analysis
           </h1>
 
-          <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#6F5340] leading-relaxed">
             Your hands carry the sacred energetic blueprint of your past karma and future destiny. Explore major Vedic palm lines or connect directly with certified Hastrekha experts for personalized guidance.
           </p>
         </div>
@@ -200,25 +200,25 @@ export default function PalmReadingPage() {
         {/* ── INTERACTIVE PALM SCANNER & LINE ANALYZER ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column (5 cols): Palm Visual / Upload Scanner */}
-          <div className="lg:col-span-5 bg-[#FFFDF7] border border-[#FDE68A] rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#FDE68A]">
+          <div className="lg:col-span-5 bg-[#F5ECE0] border border-[#DECBB3] rounded-3xl p-5 sm:p-6 shadow-sm space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DECBB3]">
               <div className="flex items-center gap-2">
                 <span className="text-2xl">🖐️</span>
                 <div>
-                  <h3 className="text-sm font-bold text-zinc-900">Vedic Palm Visualizer</h3>
-                  <p className="text-[11px] text-zinc-500">Interactive mount & line guide</p>
+                  <h3 className="text-sm font-bold text-[#3B2618]">Vedic Palm Visualizer</h3>
+                  <p className="text-[11px] text-[#7A5E4B]">Interactive mount & line guide</p>
                 </div>
               </div>
 
               {/* Hand Selector */}
-              <div className="flex bg-white rounded-full p-1 border border-amber-200 text-xs font-bold shadow-2xs">
+              <div className="flex bg-[#FBF6EE] rounded-full p-1 border border-[#DECBB3] text-xs font-bold shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setSelectedHand("right")}
                   className={`px-3 py-1 rounded-full transition-all ${
                     selectedHand === "right"
-                      ? "bg-amber-500 text-white shadow-2xs"
-                      : "text-zinc-600 hover:text-zinc-900"
+                      ? "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] shadow-2xs"
+                      : "text-[#6F5340] hover:text-[#3B2618]"
                   }`}
                 >
                   Right Hand (Present)
@@ -228,8 +228,8 @@ export default function PalmReadingPage() {
                   onClick={() => setSelectedHand("left")}
                   className={`px-3 py-1 rounded-full transition-all ${
                     selectedHand === "left"
-                      ? "bg-amber-500 text-white shadow-2xs"
-                      : "text-zinc-600 hover:text-zinc-900"
+                      ? "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] shadow-2xs"
+                      : "text-[#6F5340] hover:text-[#3B2618]"
                   }`}
                 >
                   Left Hand (Inborn)
@@ -238,7 +238,7 @@ export default function PalmReadingPage() {
             </div>
 
             {/* Palm Interactive Canvas / Scanner Viewport */}
-            <div className="relative aspect-[4/5] bg-gradient-to-b from-amber-50/70 via-white to-amber-50/40 rounded-2xl border-2 border-dashed border-[#FDE68A] overflow-hidden flex flex-col items-center justify-center p-4">
+            <div className="relative aspect-[4/5] bg-gradient-to-b from-amber-50/70 via-white to-amber-50/40 rounded-2xl border-2 border-dashed border-[#DECBB3] overflow-hidden flex flex-col items-center justify-center p-4">
               {uploadedImage ? (
                 <div className="relative w-full h-full">
                   <img
@@ -256,18 +256,18 @@ export default function PalmReadingPage() {
                   )}
 
                   {scanComplete && (
-                    <div className="absolute top-3 left-3 right-3 bg-white/95 backdrop-blur-md border border-emerald-300 p-2.5 rounded-xl shadow-lg flex items-center justify-between">
+                    <div className="absolute top-3 left-3 right-3 bg-[#FBF6EE]/95 backdrop-blur-md border border-emerald-300 p-2.5 rounded-xl shadow-lg flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                         <div>
                           <p className="text-xs font-bold text-emerald-950">Hand Scan Complete</p>
-                          <p className="text-[10px] text-zinc-500">Major lines detected with 98% clarity</p>
+                          <p className="text-[10px] text-[#7A5E4B]">Major lines detected with 98% clarity</p>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={handleResetScan}
-                        className="p-1.5 text-zinc-400 hover:text-zinc-700 rounded-lg hover:bg-zinc-100 transition-colors"
+                        className="p-1.5 text-[#9C806C] hover:text-[#5A3E2B] rounded-lg hover:bg-[#EAD9C3] transition-colors"
                         title="Upload another"
                       >
                         <RotateCcw className="w-4 h-4" />
@@ -281,13 +281,13 @@ export default function PalmReadingPage() {
                     <span className="text-4xl select-none">✋</span>
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-zinc-800">Scan or Upload Your Palm</h4>
-                    <p className="text-xs text-zinc-500 mt-1">
+                    <h4 className="text-sm font-bold text-[#3B2618]">Scan or Upload Your Palm</h4>
+                    <p className="text-xs text-[#7A5E4B] mt-1">
                       Capture a bright, flat photo of your {selectedHand === "right" ? "right" : "left"} hand with fingers naturally open.
                     </p>
                   </div>
 
-                  <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs shadow-md shadow-amber-500/20 hover:brightness-105 transition-all cursor-pointer">
+                  <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold text-xs shadow-md shadow-amber-500/20 hover:brightness-105 transition-all cursor-pointer">
                     <Camera className="w-4 h-4" />
                     <span>Upload Palm Photo</span>
                     <input
@@ -302,10 +302,10 @@ export default function PalmReadingPage() {
             </div>
 
             {/* Instruction note */}
-            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-[#FDE68A] text-xs text-zinc-600 shadow-2xs">
+            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[#FBF6EE] border border-[#DECBB3] text-xs text-[#6F5340] shadow-2xs">
               <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <p className="text-[11px] leading-relaxed">
-                <strong className="text-zinc-800">Vedic Rule:</strong> In Hastrekha, the dominant hand ({selectedHand === "right" ? "Right" : "Left"}) reflects your current karma, active career, and personal choices, while the opposite hand represents your inherited past life potentials.
+                <strong className="text-[#3B2618]">Vedic Rule:</strong> In Hastrekha, the dominant hand ({selectedHand === "right" ? "Right" : "Left"}) reflects your current karma, active career, and personal choices, while the opposite hand represents your inherited past life potentials.
               </p>
             </div>
           </div>
@@ -313,11 +313,11 @@ export default function PalmReadingPage() {
           {/* Right Column (7 cols): Major Lines Analysis & Detailed Explorer */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <h3 className="text-lg font-bold text-zinc-900 flex items-center gap-2">
+              <h3 className="text-lg font-bold text-[#3B2618] flex items-center gap-2">
                 <span>The 5 Primary Vedic Palm Lines</span>
-                <span className="text-xs font-normal text-zinc-500">(Click to inspect)</span>
+                <span className="text-xs font-normal text-[#7A5E4B]">(Click to inspect)</span>
               </h3>
-              <p className="text-xs text-zinc-600 mt-0.5">
+              <p className="text-xs text-[#6F5340] mt-0.5">
                 Every line reveals distinct planetary energy channels documented in ancient Samudrika Shastra.
               </p>
             </div>
@@ -334,13 +334,13 @@ export default function PalmReadingPage() {
                     className={`p-3 rounded-2xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
                       isSelected
                         ? "bg-amber-100/70 border-amber-400 shadow-sm"
-                        : "bg-white border-[#FDE68A] hover:bg-amber-50/50"
+                        : "bg-[#FBF6EE] border-[#DECBB3] hover:bg-amber-50/50"
                     }`}
                   >
                     <span className="text-2xl">{line.icon}</span>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-zinc-900 truncate">{line.name}</div>
-                      <div className="text-[10px] text-zinc-500 truncate">{line.mountsAssociated}</div>
+                      <div className="text-xs font-bold text-[#3B2618] truncate">{line.name}</div>
+                      <div className="text-[10px] text-[#7A5E4B] truncate">{line.mountsAssociated}</div>
                     </div>
                   </button>
                 );
@@ -349,45 +349,45 @@ export default function PalmReadingPage() {
 
             {/* Detailed Selected Line Card */}
             <div className={`p-5 sm:p-6 rounded-3xl border shadow-sm space-y-4 transition-all ${selectedLine.bgColor}`}>
-              <div className="flex items-center justify-between pb-3 border-b border-amber-200/60">
+              <div className="flex items-center justify-between pb-3 border-b border-[#DECBB3]/60">
                 <div className="flex items-center gap-3">
                   <span className="text-3xl">{selectedLine.icon}</span>
                   <div>
-                    <h4 className="text-base sm:text-lg font-bold text-zinc-900 flex items-center gap-2">
+                    <h4 className="text-base sm:text-lg font-bold text-[#3B2618] flex items-center gap-2">
                       <span>{selectedLine.name}</span>
-                      <span className="text-xs font-normal text-amber-800 bg-white/70 px-2 py-0.5 rounded-full border border-amber-200">
+                      <span className="text-xs font-normal text-amber-800 bg-[#FBF6EE]/70 px-2 py-0.5 rounded-full border border-[#DECBB3]">
                         {selectedLine.sanskrit}
                       </span>
                     </h4>
-                    <p className="text-xs text-zinc-600 mt-0.5">{selectedLine.description}</p>
+                    <p className="text-xs text-[#6F5340] mt-0.5">{selectedLine.description}</p>
                   </div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                <div className="p-3.5 rounded-2xl bg-white/80 border border-amber-200/60 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-[#FBF6EE]/80 border border-[#DECBB3]/60 space-y-1">
                   <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wide">
                     Vedic Interpretation
                   </span>
-                  <p className="text-zinc-700 leading-relaxed">{selectedLine.vedicSignificance}</p>
+                  <p className="text-[#5A3E2B] leading-relaxed">{selectedLine.vedicSignificance}</p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-white/80 border border-amber-200/60 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-[#FBF6EE]/80 border border-[#DECBB3]/60 space-y-1">
                   <span className="text-[11px] font-bold text-amber-800 uppercase tracking-wide">
                     Sacred Vedic Remedy
                   </span>
-                  <p className="text-zinc-700 leading-relaxed">{selectedLine.remedy}</p>
+                  <p className="text-[#5A3E2B] leading-relaxed">{selectedLine.remedy}</p>
                 </div>
               </div>
 
               {/* Consultation CTA Inside Line Card */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <span className="text-xs font-medium text-zinc-700">
+                <span className="text-xs font-medium text-[#5A3E2B]">
                   Want an in-depth reading of your {selectedLine.name}?
                 </span>
                 <Link
                   href="/astrologers?specialization=Palmistry&channel=chat"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold text-xs shadow-sm hover:brightness-105 transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold text-xs shadow-sm hover:brightness-105 transition-all"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
                   <span>Ask a Palmist Now</span>
@@ -398,16 +398,16 @@ export default function PalmReadingPage() {
         </div>
 
         {/* ── TALK TO CERTIFIED PALMISTS DIRECTORY ── */}
-        <div className="space-y-4 pt-4 border-t border-[#FDE68A]/60">
+        <div className="space-y-4 pt-4 border-t border-[#DECBB3]/60">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg sm:text-2xl font-bold text-zinc-900 flex items-center gap-2">
+              <h2 className="text-lg sm:text-2xl font-bold text-[#3B2618] flex items-center gap-2">
                 <span>Certified Vedic Palmists & Hastrekha Gurus</span>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                   Live Available
                 </span>
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-600 mt-1">
+              <p className="text-xs sm:text-sm text-[#6F5340] mt-1">
                 Consult verified palm readers through live instant chat or voice call with photo sharing.
               </p>
             </div>
@@ -426,8 +426,8 @@ export default function PalmReadingPage() {
               <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
             </div>
           ) : palmistList.length === 0 ? (
-            <div className="p-10 text-center bg-[#FFFDF7] rounded-3xl border border-[#FDE68A]">
-              <p className="text-sm font-semibold text-zinc-700">No palmists currently online.</p>
+            <div className="p-10 text-center bg-[#F5ECE0] rounded-3xl border border-[#DECBB3]">
+              <p className="text-sm font-semibold text-[#5A3E2B]">No palmists currently online.</p>
               <Link href="/astrologers" className="text-xs text-amber-700 underline font-bold mt-2 inline-block">
                 Browse All Certified Astrologers
               </Link>
@@ -437,7 +437,7 @@ export default function PalmReadingPage() {
               {palmistList.slice(0, 6).map((astro) => (
                 <div
                   key={astro.id}
-                  className="bg-white border border-[#FDE68A] hover:border-[#F7C93E] hover:shadow-md transition-all rounded-3xl p-4 flex flex-col justify-between space-y-3"
+                  className="bg-[#FBF6EE] border border-[#DECBB3] hover:border-[#F7C93E] hover:shadow-md transition-all rounded-3xl p-4 flex flex-col justify-between space-y-3"
                 >
                   <div className="flex items-start gap-3">
                     <div className="relative">
@@ -445,7 +445,7 @@ export default function PalmReadingPage() {
                         <img
                           src={astro.avatar_url}
                           alt={astro.display_name}
-                          className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-200"
+                          className="w-14 h-14 rounded-2xl object-cover border-2 border-[#DECBB3]"
                           onError={(e) => {
                             const target = e.currentTarget;
                             target.onerror = null;
@@ -456,7 +456,7 @@ export default function PalmReadingPage() {
                         />
                       ) : null}
                       <div
-                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border-2 border-amber-200 items-center justify-center font-bold text-lg text-amber-900 astro-palm-fallback ${
+                        className={`w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border-2 border-[#DECBB3] items-center justify-center font-bold text-lg text-amber-900 astro-palm-fallback ${
                           astro.avatar_url ? 'hidden' : 'flex'
                         }`}
                       >
@@ -471,23 +471,23 @@ export default function PalmReadingPage() {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
-                        <h4 className="text-sm font-bold text-zinc-900 truncate">{astro.display_name}</h4>
-                        <div className="flex items-center gap-1 text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                        <h4 className="text-sm font-bold text-[#3B2618] truncate">{astro.display_name}</h4>
+                        <div className="flex items-center gap-1 text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full border border-[#DECBB3]">
                           <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
                           <span>{Number(astro.rating || 5.0).toFixed(1)}</span>
                         </div>
                       </div>
 
-                      <p className="text-[11px] text-zinc-500 mt-0.5">
+                      <p className="text-[11px] text-[#7A5E4B] mt-0.5">
                         {astro.experience_years || 5} yrs exp • {Array.isArray(astro.languages) ? astro.languages.slice(0, 2).join(", ") : "Telugu, English"}
                       </p>
 
                       <div className="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                        <span className="text-[10px] font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                        <span className="text-[10px] font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded-md border border-[#DECBB3]">
                           ✋ Palmistry
                         </span>
                         {astro.specializations?.slice(0, 2).map((s, idx) => (
-                          <span key={idx} className="text-[10px] text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded-md">
+                          <span key={idx} className="text-[10px] text-[#6F5340] bg-[#EAD9C3] px-2 py-0.5 rounded-md">
                             {s}
                           </span>
                         ))}
@@ -496,10 +496,10 @@ export default function PalmReadingPage() {
                   </div>
 
                   {/* Pricing and Action Buttons */}
-                  <div className="pt-2 border-t border-amber-100 flex items-center justify-between">
+                  <div className="pt-2 border-t border-[#DECBB3] flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] text-zinc-500 block">Rate</span>
-                      <span className="text-xs font-black text-zinc-900">
+                      <span className="text-[10px] text-[#7A5E4B] block">Rate</span>
+                      <span className="text-xs font-black text-[#3B2618]">
                         ₹{astro.per_minute_rate || 25}/min
                       </span>
                     </div>
@@ -514,7 +514,7 @@ export default function PalmReadingPage() {
                       </Link>
                       <Link
                         href={`/astrologers/${astro.id}?channel=call`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold hover:brightness-105 transition-all shadow-xs"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] text-xs font-bold hover:brightness-105 transition-all shadow-xs"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         <span>Call</span>
@@ -528,37 +528,37 @@ export default function PalmReadingPage() {
         </div>
 
         {/* ── FREQUENTLY ASKED QUESTIONS (PALMISTRY) ── */}
-        <div className="bg-[#FFFDF7] rounded-3xl border border-[#FDE68A] p-6 sm:p-8 space-y-6 shadow-sm">
+        <div className="bg-[#F5ECE0] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 space-y-6 shadow-sm">
           <div className="text-center max-w-xl mx-auto space-y-1">
-            <h3 className="text-xl font-bold text-zinc-900">Frequently Asked Questions</h3>
-            <p className="text-xs text-zinc-500">Everything you need to know about Vedic Palmistry (హస్తరేఖ విజ్ఞానం)</p>
+            <h3 className="text-xl font-bold text-[#3B2618]">Frequently Asked Questions</h3>
+            <p className="text-xs text-[#7A5E4B]">Everything you need to know about Vedic Palmistry (హస్తరేఖ విజ్ఞానం)</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-2xl bg-white border border-[#FDE68A] space-y-1.5 shadow-2xs">
-              <h4 className="font-bold text-zinc-900 text-sm">Which hand should be examined for reading?</h4>
-              <p className="text-zinc-600 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] space-y-1.5 shadow-2xs">
+              <h4 className="font-bold text-[#3B2618] text-sm">Which hand should be examined for reading?</h4>
+              <p className="text-[#6F5340] leading-relaxed">
                 In authentic Samudrika Shastra, the dominant hand (which you write and work with) represents your conscious karma, decisions, and present reality. The passive hand represents inborn potential and subconscious tendencies.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#FDE68A] space-y-1.5 shadow-2xs">
-              <h4 className="font-bold text-zinc-900 text-sm">Do palm lines change over time?</h4>
-              <p className="text-zinc-600 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] space-y-1.5 shadow-2xs">
+              <h4 className="font-bold text-[#3B2618] text-sm">Do palm lines change over time?</h4>
+              <p className="text-[#6F5340] leading-relaxed">
                 Yes! While major line structures remain relatively stable, minor lines, branches, and depth change continuously as you change your lifestyle, spiritual practices, karma, and mindset.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#FDE68A] space-y-1.5 shadow-2xs">
-              <h4 className="font-bold text-zinc-900 text-sm">Can I send my palm photo during a live consultation?</h4>
-              <p className="text-zinc-600 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] space-y-1.5 shadow-2xs">
+              <h4 className="font-bold text-[#3B2618] text-sm">Can I send my palm photo during a live consultation?</h4>
+              <p className="text-[#6F5340] leading-relaxed">
                 Absolutely. Our live chat consultation allows you to share high-resolution photos of both palms directly with the verified pandit for instant line inspection.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white border border-[#FDE68A] space-y-1.5 shadow-2xs">
-              <h4 className="font-bold text-zinc-900 text-sm">How does Palmistry complement Kundli Horoscope?</h4>
-              <p className="text-zinc-600 leading-relaxed">
+            <div className="p-4 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] space-y-1.5 shadow-2xs">
+              <h4 className="font-bold text-[#3B2618] text-sm">How does Palmistry complement Kundli Horoscope?</h4>
+              <p className="text-[#6F5340] leading-relaxed">
                 When birth time is uncertain or unrecorded, Palmistry provides direct empirical validation of planetary strengths and Dasha transitions directly from physical body marks.
               </p>
             </div>

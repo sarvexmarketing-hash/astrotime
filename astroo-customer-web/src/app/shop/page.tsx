@@ -175,18 +175,18 @@ export default function ShopPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF5] text-[#18181B] pb-24">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       {/* Hero Astromall Banner */}
-      <div className="bg-gradient-to-b from-[#FEF3C7]/80 to-[#FFFDF5] border-b border-[#FDE68A]/60 py-10 px-4 sm:px-6">
+      <div className="bg-gradient-to-b from-[#FEF3C7]/80 to-[#FFFDF5] border-b border-[#DECBB3]/60 py-10 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-100/90 text-amber-900 border border-amber-300 rounded-full text-xs font-semibold shadow-xs">
             <Award className="w-3.5 h-3.5 text-amber-700" />
             100% Certified Astrological Gemstones & Energised Stones
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#18181B]">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#3B2618]">
             Sacred Astro Gems & Planetary Stones
           </h1>
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-600">
+          <p className="max-w-2xl mx-auto text-sm sm:text-base text-[#6F5340]">
             Handpicked, lab-certified Navratna gemstones, energised crystals, and consecrated malas prescribed by Vedic astrologers to harmonize planetary doshas and attract abundance.
           </p>
 
@@ -194,14 +194,14 @@ export default function ShopPage() {
           <div className="pt-2 flex flex-wrap justify-center items-center gap-3">
             <Link
               href="/astrologers?channel=chat"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md hover:from-amber-600 hover:to-amber-700 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] text-xs sm:text-sm font-semibold rounded-xl shadow-md  transition-all cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
               Not sure which Gem suits you? Ask Astrologer
             </Link>
             <Link
               href="/kundli"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold rounded-xl shadow-xs hover:bg-amber-50 transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#FBF6EE] border border-amber-300 text-amber-900 text-xs sm:text-sm font-semibold rounded-xl shadow-xs hover:bg-amber-50 transition-all cursor-pointer"
             >
               <Compass className="w-4 h-4 text-amber-600" />
               Check Planetary Rashi in Kundli
@@ -215,18 +215,18 @@ export default function ShopPage() {
         {/* Search & Planetary Filters */}
         <div className="space-y-3">
           <div className="relative flex items-center">
-            <Search className="absolute left-3.5 w-4 h-4 text-zinc-400" />
+            <Search className="absolute left-3.5 w-4 h-4 text-[#9C806C]" />
             <input
               type="text"
               placeholder="Search gemstones (e.g. Pukhraj, Neelam, Panna, Ruby, Pyrite, Rudraksha)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-zinc-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-xs"
+              className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-[#DECBB3] bg-[#FBF6EE] text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-xs"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 p-1 rounded-full text-zinc-400 hover:text-zinc-600"
+                className="absolute right-3 p-1 rounded-full text-[#9C806C] hover:text-[#6F5340]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -241,8 +241,8 @@ export default function ShopPage() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-amber-500 text-white shadow-xs"
-                    : "bg-white border border-zinc-200 text-zinc-700 hover:border-amber-300 hover:bg-amber-50/50"
+                    ? "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] shadow-xs"
+                    : "bg-[#FBF6EE] border border-[#DECBB3] text-[#5A3E2B] hover:border-amber-300 hover:bg-amber-50/50"
                 }`}
               >
                 {cat === "Gemstones" && "💎 "}
@@ -256,7 +256,7 @@ export default function ShopPage() {
 
           {/* Planetary Specific Filters */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
-            <span className="text-zinc-400 font-medium whitespace-nowrap pl-1">Planetary Filter:</span>
+            <span className="text-[#9C806C] font-medium whitespace-nowrap pl-1">Planetary Filter:</span>
             {PLANETARY_FILTERS.map((pf) => (
               <button
                 key={pf.key}
@@ -264,7 +264,7 @@ export default function ShopPage() {
                 className={`px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition-all cursor-pointer ${
                   selectedPlanet === pf.key
                     ? "bg-amber-100 text-amber-900 border border-amber-300 font-bold"
-                    : "bg-white text-zinc-600 border border-zinc-150 hover:bg-zinc-50"
+                    : "bg-[#FBF6EE] text-[#6F5340] border border-zinc-150 hover:bg-[#EFE3D3]"
                 }`}
               >
                 {pf.name}
@@ -277,13 +277,13 @@ export default function ShopPage() {
         {isLoading ? (
           <div className="py-20 text-center space-y-3">
             <div className="inline-block w-8 h-8 border-3 border-amber-500 border-t-transparent rounded-full animate-spin" />
-            <p className="text-sm text-zinc-500">Loading authentic astrological gems & stones...</p>
+            <p className="text-sm text-[#7A5E4B]">Loading authentic astrological gems & stones...</p>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="py-16 text-center space-y-3 bg-white rounded-2xl border border-zinc-200 p-8 shadow-xs">
+          <div className="py-16 text-center space-y-3 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] p-8 shadow-xs">
             <Gem className="w-12 h-12 text-zinc-300 mx-auto" />
-            <h3 className="text-base font-bold text-zinc-700">No gemstones or products found</h3>
-            <p className="text-xs sm:text-sm text-zinc-500">
+            <h3 className="text-base font-bold text-[#5A3E2B]">No gemstones or products found</h3>
+            <p className="text-xs sm:text-sm text-[#7A5E4B]">
               Try adjusting your search query or selecting a different planetary category.
             </p>
             <button
@@ -292,7 +292,7 @@ export default function ShopPage() {
                 setSelectedCategory("All");
                 setSelectedPlanet("all");
               }}
-              className="mt-2 px-4 py-2 bg-amber-500 text-white text-xs font-semibold rounded-xl hover:bg-amber-600 transition-colors"
+              className="mt-2 px-4 py-2 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] text-xs font-semibold rounded-xl hover:bg-amber-600 transition-colors"
             >
               Reset Filters
             </button>
@@ -306,17 +306,17 @@ export default function ShopPage() {
               return (
                 <div
                   key={product.id}
-                  className="bg-white rounded-2xl border border-zinc-200 overflow-hidden shadow-xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between group"
+                  className="bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] overflow-hidden shadow-xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between group"
                 >
                   {/* Top Image Box */}
-                  <div className="relative aspect-4/3 w-full bg-zinc-100 overflow-hidden">
+                  <div className="relative aspect-4/3 w-full bg-[#EAD9C3] overflow-hidden">
                     <img
                       src={product.image_url}
                       alt={product.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                      <span className="px-2 py-0.5 bg-amber-500 text-white rounded-md text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                      <span className="px-2 py-0.5 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-md text-[10px] font-bold uppercase tracking-wider shadow-xs">
                         {product.category}
                       </span>
                       {product.samagri_included && (
@@ -338,16 +338,16 @@ export default function ShopPage() {
                   <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                     <div className="space-y-1.5">
                       {/* Astrologer Recommendation Pill */}
-                      <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md w-fit border border-amber-200">
+                      <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md w-fit border border-[#DECBB3]">
                         <Sparkles className="w-3 h-3 text-amber-600" />
                         Astrologer Prescribed Vedic Stone
                       </div>
 
-                      <h3 className="text-base font-bold text-[#18181B] line-clamp-2 leading-snug">
+                      <h3 className="text-base font-bold text-[#3B2618] line-clamp-2 leading-snug">
                         {product.name}
                       </h3>
 
-                      <p className="text-xs text-zinc-600 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-[#6F5340] line-clamp-2 leading-relaxed">
                         {product.description}
                       </p>
 
@@ -357,7 +357,7 @@ export default function ShopPage() {
                           {product.benefits.slice(0, 3).map((b, i) => (
                             <span
                               key={i}
-                              className="text-[10px] font-medium bg-zinc-100 text-zinc-700 px-1.5 py-0.5 rounded-md"
+                              className="text-[10px] font-medium bg-[#EAD9C3] text-[#5A3E2B] px-1.5 py-0.5 rounded-md"
                             >
                               ✓ {b}
                             </span>
@@ -370,11 +370,11 @@ export default function ShopPage() {
                     <div className="pt-3 border-t border-zinc-150 flex items-center justify-between gap-3">
                       <div>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="text-lg font-extrabold text-[#18181B]">
+                          <span className="text-lg font-extrabold text-[#3B2618]">
                             ₹{product.price.toLocaleString("en-IN")}
                           </span>
                           {mrp > product.price && (
-                            <span className="text-xs text-zinc-400 line-through">
+                            <span className="text-xs text-[#9C806C] line-through">
                               ₹{mrp.toLocaleString("en-IN")}
                             </span>
                           )}
@@ -387,7 +387,7 @@ export default function ShopPage() {
 
                       <button
                         onClick={() => setSelectedProduct(product)}
-                        className="px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-xl text-xs font-bold hover:from-amber-600 hover:to-amber-700 transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-xl text-xs font-bold  transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <ShoppingBag className="w-3.5 h-3.5" />
                         Order Now
@@ -403,7 +403,7 @@ export default function ShopPage() {
         {/* Astrologer Consultation Guarantee Card */}
         <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 rounded-2xl p-6 sm:p-8 text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FBF6EE]/20 backdrop-blur-md rounded-full text-xs font-semibold">
               <ShieldCheck className="w-4 h-4" />
               100% Astrological Purity Guarantee
             </div>
@@ -418,7 +418,7 @@ export default function ShopPage() {
           <div className="shrink-0 flex flex-col sm:flex-row gap-3 w-full md:w-auto">
             <Link
               href="/astrologers?channel=chat"
-              className="px-5 py-2.5 bg-white text-amber-900 rounded-xl text-xs sm:text-sm font-bold shadow-md hover:bg-amber-50 transition-all text-center flex items-center justify-center gap-2"
+              className="px-5 py-2.5 bg-[#FBF6EE] text-amber-900 rounded-xl text-xs sm:text-sm font-bold shadow-md hover:bg-amber-50 transition-all text-center flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 text-amber-600" />
               Chat with Astrologer
@@ -437,10 +437,10 @@ export default function ShopPage() {
       {/* Buy & Consecration Order Dialog */}
       {selectedProduct && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-amber-200 my-8 space-y-4 relative">
+          <div className="bg-[#FBF6EE] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-[#DECBB3] my-8 space-y-4 relative">
             <button
               onClick={() => setSelectedProduct(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-full text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 transition-colors"
+              className="absolute top-4 right-4 p-1.5 rounded-full text-[#9C806C] hover:text-[#6F5340] hover:bg-[#EAD9C3] transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -448,8 +448,8 @@ export default function ShopPage() {
             {orderSuccess ? (
               <div className="py-8 text-center space-y-3">
                 <CheckCircle className="w-14 h-14 text-emerald-600 mx-auto animate-bounce" />
-                <h3 className="text-lg font-extrabold text-zinc-800">Order Placed Successfully!</h3>
-                <p className="text-xs text-zinc-600 leading-relaxed max-w-md mx-auto">
+                <h3 className="text-lg font-extrabold text-[#3B2618]">Order Placed Successfully!</h3>
+                <p className="text-xs text-[#6F5340] leading-relaxed max-w-md mx-auto">
                   {orderSuccess}
                 </p>
               </div>
@@ -459,25 +459,25 @@ export default function ShopPage() {
                   <img
                     src={selectedProduct.image_url}
                     alt={selectedProduct.name}
-                    className="w-16 h-16 rounded-xl object-cover shrink-0 border border-zinc-200"
+                    className="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#DECBB3]"
                   />
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-[#DECBB3]">
                       {selectedProduct.category}
                     </span>
-                    <h3 className="text-base font-bold text-zinc-900 leading-snug pt-0.5">
+                    <h3 className="text-base font-bold text-[#3B2618] leading-snug pt-0.5">
                       {selectedProduct.name}
                     </h3>
                     <div className="text-sm font-extrabold text-amber-600 pt-0.5">
                       ₹{selectedProduct.price.toLocaleString("en-IN")}
-                      <span className="text-xs text-zinc-400 font-normal line-through ml-1.5">
+                      <span className="text-xs text-[#9C806C] font-normal line-through ml-1.5">
                         ₹{(selectedProduct.duration_minutes || Math.round(selectedProduct.price * 1.5)).toLocaleString("en-IN")}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="bg-amber-50/80 rounded-xl p-3 border border-amber-200 text-xs text-amber-900 space-y-1">
+                <div className="bg-amber-50/80 rounded-xl p-3 border border-[#DECBB3] text-xs text-amber-900 space-y-1">
                   <div className="font-bold flex items-center gap-1.5 text-amber-800">
                     <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                     Vedic Consecration & Energisation Included
@@ -491,85 +491,85 @@ export default function ShopPage() {
                 <div className="space-y-3 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-semibold text-zinc-700 mb-1">Your Full Name *</label>
+                      <label className="block font-semibold text-[#5A3E2B] mb-1">Your Full Name *</label>
                       <input
                         type="text"
                         required
                         placeholder="Seeker Name"
                         value={shippingName}
                         onChange={(e) => setShippingName(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold text-zinc-700 mb-1">Contact Phone *</label>
+                      <label className="block font-semibold text-[#5A3E2B] mb-1">Contact Phone *</label>
                       <input
                         type="tel"
                         required
                         placeholder="+91 Mobile Number"
                         value={shippingPhone}
                         onChange={(e) => setShippingPhone(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-semibold text-zinc-700 mb-1">Gotra (For Sankalp)</label>
+                      <label className="block font-semibold text-[#5A3E2B] mb-1">Gotra (For Sankalp)</label>
                       <input
                         type="text"
                         placeholder="e.g. Kashyapa, Bharadwaj"
                         value={sankalpGotra}
                         onChange={(e) => setSankalpGotra(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold text-zinc-700 mb-1">Rashi / Nakshatra</label>
+                      <label className="block font-semibold text-[#5A3E2B] mb-1">Rashi / Nakshatra</label>
                       <input
                         type="text"
                         placeholder="e.g. Mithun, Rohini"
                         value={rashiNakshatra}
                         onChange={(e) => setRashiNakshatra(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block font-semibold text-zinc-700 mb-1">Delivery Address *</label>
+                    <label className="block font-semibold text-[#5A3E2B] mb-1">Delivery Address *</label>
                     <textarea
                       required
                       rows={2}
                       placeholder="Street address, Flat / House No, Landmark"
                       value={shippingAddress}
                       onChange={(e) => setShippingAddress(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs"
+                      className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block font-semibold text-zinc-700 mb-1">City / Town *</label>
+                      <label className="block font-semibold text-[#5A3E2B] mb-1">City / Town *</label>
                       <input
                         type="text"
                         required
                         placeholder="City"
                         value={shippingCity}
                         onChange={(e) => setShippingCity(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold text-zinc-700 mb-1">Pincode *</label>
+                      <label className="block font-semibold text-[#5A3E2B] mb-1">Pincode *</label>
                       <input
                         type="text"
                         required
                         placeholder="6 Digit PIN"
                         value={shippingPincode}
                         onChange={(e) => setShippingPincode(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full px-3 py-2 rounded-lg border border-[#DECBB3] focus:outline-none focus:ring-2 focus:ring-amber-500"
                       />
                     </div>
                   </div>
@@ -579,14 +579,14 @@ export default function ShopPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedProduct(null)}
-                    className="px-4 py-2 border border-zinc-200 text-zinc-600 rounded-xl text-xs font-semibold hover:bg-zinc-50"
+                    className="px-4 py-2 border border-[#DECBB3] text-[#6F5340] rounded-xl text-xs font-semibold hover:bg-[#EFE3D3]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isOrdering}
-                    className="flex-1 px-4 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 text-white rounded-xl text-xs font-bold hover:from-amber-600 hover:to-amber-700 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                    className="flex-1 px-4 py-2.5 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-xl text-xs font-bold  transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                   >
                     <Lock className="w-3.5 h-3.5" />
                     {isOrdering ? "Placing Order..." : `Confirm Order (₹${selectedProduct.price.toLocaleString("en-IN")})`}

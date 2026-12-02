@@ -132,11 +132,11 @@ export default function AstrologerPayoutsPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-8 pb-12">
       <div>
-        <h1 className="text-2xl sm:text-3xl font-black text-[#D97706] tracking-tight flex items-center gap-2">
-          <CreditCard className="h-7 w-7 text-[#D97706]" />
+        <h1 className="text-2xl sm:text-3xl font-black text-[#9A5B25] tracking-tight flex items-center gap-2">
+          <CreditCard className="h-7 w-7 text-[#9A5B25]" />
           <span>Practitioner Payouts</span>
         </h1>
-        <p className="text-xs sm:text-sm text-[#71717A] mt-1 font-medium">
+        <p className="text-xs sm:text-sm text-[#7A5E4B] mt-1 font-medium">
           Withdraw earned consultation balances directly to your registered bank account or UPI
         </p>
       </div>
@@ -144,21 +144,21 @@ export default function AstrologerPayoutsPage() {
       {/* Available Balance & Request Payout Grid */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         {/* Balance Card */}
-        <div className="md:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#FDE68A] shadow-xs space-y-4">
-          <span className="text-xs uppercase tracking-wider text-[#71717A] font-bold">Available For Withdrawal</span>
+        <div className="md:col-span-5 bg-[#FBF6EE] rounded-3xl p-6 sm:p-8 border border-[#DECBB3] shadow-xs space-y-4">
+          <span className="text-xs uppercase tracking-wider text-[#7A5E4B] font-bold">Available For Withdrawal</span>
           <div className="text-4xl sm:text-5xl font-black text-[#15803D]">
             ₹{availableBalance.toFixed(2)}
           </div>
-          <p className="text-xs text-[#71717A]">
+          <p className="text-xs text-[#7A5E4B]">
             Payout requests are cleared via IMPS/NEFT within 24 business hours.
           </p>
 
-          <div className="pt-2 border-t border-[#FDE68A]/60 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#71717A]">
+          <div className="pt-2 border-t border-[#DECBB3]/60 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[#7A5E4B]">
               <span>Minimum Payout:</span>
-              <strong className="text-[#18181B]">₹100.00</strong>
+              <strong className="text-[#3B2618]">₹100.00</strong>
             </div>
-            <div className="flex items-center justify-between text-xs text-[#71717A]">
+            <div className="flex items-center justify-between text-xs text-[#7A5E4B]">
               <span>Processing Fee:</span>
               <strong className="text-[#15803D]">₹0 (Free)</strong>
             </div>
@@ -166,8 +166,8 @@ export default function AstrologerPayoutsPage() {
         </div>
 
         {/* Withdrawal Form */}
-        <div className="md:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-[#FDE68A] shadow-xs space-y-5">
-          <h2 className="text-base font-black text-[#D97706] border-b border-[#FDE68A] pb-3">Request Withdrawal</h2>
+        <div className="md:col-span-7 bg-[#FBF6EE] rounded-3xl p-6 sm:p-8 border border-[#DECBB3] shadow-xs space-y-5">
+          <h2 className="text-base font-black text-[#9A5B25] border-b border-[#DECBB3] pb-3">Request Withdrawal</h2>
 
           {payoutSuccess && (
             <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[#15803D] text-xs flex items-center gap-2">
@@ -185,16 +185,16 @@ export default function AstrologerPayoutsPage() {
 
           <form onSubmit={handleRequestPayout} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#18181B] mb-1.5">Withdrawal Amount (₹)</label>
+              <label className="block text-xs font-bold text-[#3B2618] mb-1.5">Withdrawal Amount (₹)</label>
               <div className="relative">
-                <span className="absolute left-3 top-2.5 text-xs font-bold text-[#71717A]">₹</span>
+                <span className="absolute left-3 top-2.5 text-xs font-bold text-[#7A5E4B]">₹</span>
                 <input
                   type="number"
                   placeholder="e.g. 1500"
                   value={payoutAmount}
                   onChange={(e) => setPayoutAmount(e.target.value)}
                   max={availableBalance}
-                  className="w-full pl-8 pr-4 py-2.5 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-[#18181B] text-sm focus:outline-none focus:border-[#D97706]"
+                  className="w-full pl-8 pr-4 py-2.5 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-[#3B2618] text-sm focus:outline-none focus:border-[#9A5B25]"
                   required
                 />
               </div>
@@ -202,11 +202,11 @@ export default function AstrologerPayoutsPage() {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-[#18181B]">Disbursement Account</label>
+                <label className="text-xs font-bold text-[#3B2618]">Disbursement Account</label>
                 <button
                   type="button"
                   onClick={() => setIsAddAccountOpen(true)}
-                  className="text-xs text-[#D97706] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-[#9A5B25] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <PlusCircle className="h-3.5 w-3.5" />
                   <span>Add Bank/UPI</span>
@@ -217,7 +217,7 @@ export default function AstrologerPayoutsPage() {
                 <select
                   value={selectedAccountId}
                   onChange={(e) => setSelectedAccountId(e.target.value)}
-                  className="w-full px-3 py-2.5 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-[#18181B] text-xs focus:outline-none focus:border-[#D97706]"
+                  className="w-full px-3 py-2.5 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-[#3B2618] text-xs focus:outline-none focus:border-[#9A5B25]"
                 >
                   {accounts.map((acc) => (
                     <option key={acc.id} value={acc.id}>
@@ -226,12 +226,12 @@ export default function AstrologerPayoutsPage() {
                   ))}
                 </select>
               ) : (
-                <div className="p-3 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-xs text-[#71717A] flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-xs text-[#7A5E4B] flex items-center justify-between">
                   <span>No payout accounts configured yet</span>
                   <button
                     type="button"
                     onClick={() => setIsAddAccountOpen(true)}
-                    className="text-[#D97706] font-bold hover:underline"
+                    className="text-[#9A5B25] font-bold hover:underline"
                   >
                     + Add Account
                   </button>
@@ -251,20 +251,20 @@ export default function AstrologerPayoutsPage() {
       </div>
 
       {/* Payout Requests History */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#FDE68A] shadow-xs space-y-4">
-        <h2 className="text-base font-black text-[#D97706] border-b border-[#FDE68A] pb-3">Withdrawal Request History</h2>
+      <div className="bg-[#FBF6EE] rounded-3xl p-6 sm:p-8 border border-[#DECBB3] shadow-xs space-y-4">
+        <h2 className="text-base font-black text-[#9A5B25] border-b border-[#DECBB3] pb-3">Withdrawal Request History</h2>
 
         {isLoading ? (
           <div className="py-12 flex justify-center">
-            <Loader2 className="h-8 w-8 animate-spin text-[#D97706]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#9A5B25]" />
           </div>
         ) : payoutHistory.length > 0 ? (
-          <div className="divide-y divide-[#FDE68A]/60">
+          <div className="divide-y divide-[#DECBB3]/60">
             {payoutHistory.map((req) => (
               <div key={req.id} className="py-3 flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-[#18181B]">Withdrawal Request: ₹{Number(req.amount).toFixed(2)}</p>
-                  <p className="text-[10px] text-[#71717A]">{new Date(req.created_at).toLocaleString()}</p>
+                  <p className="text-xs font-bold text-[#3B2618]">Withdrawal Request: ₹{Number(req.amount).toFixed(2)}</p>
+                  <p className="text-[10px] text-[#7A5E4B]">{new Date(req.created_at).toLocaleString()}</p>
                 </div>
                 <span
                   className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider ${
@@ -272,7 +272,7 @@ export default function AstrologerPayoutsPage() {
                       ? 'bg-emerald-100 text-[#15803D]'
                       : req.status === 'rejected'
                       ? 'bg-rose-100 text-rose-700'
-                      : 'bg-amber-100 text-[#B45309]'
+                      : 'bg-amber-100 text-[#854D1E]'
                   }`}
                 >
                   {req.status}
@@ -281,7 +281,7 @@ export default function AstrologerPayoutsPage() {
             ))}
           </div>
         ) : (
-          <div className="py-8 text-center text-[#71717A] text-xs">
+          <div className="py-8 text-center text-[#7A5E4B] text-xs">
             No withdrawal requests submitted yet.
           </div>
         )}
@@ -290,15 +290,15 @@ export default function AstrologerPayoutsPage() {
       {/* Add Bank/UPI Modal */}
       {isAddAccountOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-xs animate-in fade-in">
-          <div className="relative w-full max-w-md rounded-3xl border border-[#FDE68A] bg-white p-6 shadow-2xl space-y-4">
+          <div className="relative w-full max-w-md rounded-3xl border border-[#DECBB3] bg-[#FBF6EE] p-6 shadow-2xl space-y-4">
             <button
               onClick={() => setIsAddAccountOpen(false)}
-              className="absolute top-4 right-4 p-2 text-[#71717A] hover:text-[#18181B]"
+              className="absolute top-4 right-4 p-2 text-[#7A5E4B] hover:text-[#3B2618]"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <h3 className="text-lg font-black text-[#D97706]">Add Payout Account</h3>
+            <h3 className="text-lg font-black text-[#9A5B25]">Add Payout Account</h3>
 
             {addAccError && (
               <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
@@ -306,12 +306,12 @@ export default function AstrologerPayoutsPage() {
               </div>
             )}
 
-            <div className="flex rounded-xl bg-[#FEF9C3] p-1 border border-[#FDE68A]">
+            <div className="flex rounded-xl bg-[#FEF08A] p-1 border border-[#DECBB3]">
               <button
                 type="button"
                 onClick={() => setAccType('bank_account')}
                 className={`flex-1 py-1.5 rounded-lg text-xs font-bold ${
-                  accType === 'bank_account' ? 'bg-amber-500 text-slate-950 shadow-xs' : 'text-[#78350F]'
+                  accType === 'bank_account' ? 'bg-amber-500 text-slate-950 shadow-xs' : 'text-[#4A2C18]'
                 }`}
               >
                 Bank Account
@@ -320,7 +320,7 @@ export default function AstrologerPayoutsPage() {
                 type="button"
                 onClick={() => setAccType('upi')}
                 className={`flex-1 py-1.5 rounded-lg text-xs font-bold ${
-                  accType === 'upi' ? 'bg-amber-500 text-slate-950 shadow-xs' : 'text-[#78350F]'
+                  accType === 'upi' ? 'bg-amber-500 text-slate-950 shadow-xs' : 'text-[#4A2C18]'
                 }`}
               >
                 UPI ID
@@ -329,13 +329,13 @@ export default function AstrologerPayoutsPage() {
 
             <form onSubmit={handleAddAccount} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-[#18181B] mb-1">Account Holder Legal Name</label>
+                <label className="block text-xs font-bold text-[#3B2618] mb-1">Account Holder Legal Name</label>
                 <input
                   type="text"
                   placeholder="As per bank passbook"
                   value={holderName}
                   onChange={(e) => setHolderName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-[#18181B] text-xs focus:outline-none focus:border-[#D97706]"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-[#3B2618] text-xs focus:outline-none focus:border-[#9A5B25]"
                   required
                 />
               </div>
@@ -343,38 +343,38 @@ export default function AstrologerPayoutsPage() {
               {accType === 'bank_account' ? (
                 <>
                   <div>
-                    <label className="block text-xs font-bold text-[#18181B] mb-1">Account Number</label>
+                    <label className="block text-xs font-bold text-[#3B2618] mb-1">Account Number</label>
                     <input
                       type="text"
                       placeholder="Bank account number"
                       value={accNumber}
                       onChange={(e) => setAccNumber(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-[#18181B] text-xs focus:outline-none focus:border-[#D97706]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-[#3B2618] text-xs focus:outline-none focus:border-[#9A5B25]"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-[#18181B] mb-1">IFSC Code</label>
+                    <label className="block text-xs font-bold text-[#3B2618] mb-1">IFSC Code</label>
                     <input
                       type="text"
                       placeholder="e.g. SBIN0001234"
                       value={ifsc}
                       onChange={(e) => setIfsc(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-[#18181B] text-xs uppercase focus:outline-none focus:border-[#D97706]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-[#3B2618] text-xs uppercase focus:outline-none focus:border-[#9A5B25]"
                       required
                     />
                   </div>
                 </>
               ) : (
                 <div>
-                  <label className="block text-xs font-bold text-[#18181B] mb-1">UPI ID (VPA)</label>
+                  <label className="block text-xs font-bold text-[#3B2618] mb-1">UPI ID (VPA)</label>
                   <input
                     type="text"
                     placeholder="name@okaxis / mobile@upi"
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] text-[#18181B] text-xs focus:outline-none focus:border-[#D97706]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] text-[#3B2618] text-xs focus:outline-none focus:border-[#9A5B25]"
                     required
                   />
                 </div>

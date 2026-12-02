@@ -114,18 +114,18 @@ export function TopNavigation({ onMenuClick }: { onMenuClick?: () => void }) {
             playNotificationChime()
             brandNewItems.forEach((newNotif) => {
               toast.custom((t) => (
-                <div className="flex items-start gap-3 p-4 bg-white border-2 border-amber-400 rounded-2xl shadow-2xl max-w-md w-full">
+                <div className="flex items-start gap-3 p-4 bg-[#FBF6EE] border-2 border-amber-400 rounded-2xl shadow-2xl max-w-md w-full">
                   <div className="h-10 w-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 text-lg font-bold">
                     🔔
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-bold text-xs text-zinc-900 flex items-center gap-1.5">
+                    <div className="font-bold text-xs text-[#3B2618] flex items-center gap-1.5">
                       <span>{newNotif.title}</span>
-                      <span className="px-1.5 py-0.2 bg-amber-500 text-white rounded-full text-[9px] font-bold">
+                      <span className="px-1.5 py-0.2 bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] rounded-full text-[9px] font-bold">
                         NEW
                       </span>
                     </div>
-                    <div className="text-[11px] text-zinc-600 mt-1 line-clamp-2 leading-relaxed">
+                    <div className="text-[11px] text-[#6F5340] mt-1 line-clamp-2 leading-relaxed">
                       {newNotif.message}
                     </div>
                   </div>
@@ -136,14 +136,14 @@ export function TopNavigation({ onMenuClick }: { onMenuClick?: () => void }) {
                         toast.dismiss(t)
                         if (newNotif.link) router.push(newNotif.link)
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs cursor-pointer transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold text-xs shadow-xs cursor-pointer transition-colors"
                     >
                       View
                     </button>
                     <button
                       type="button"
                       onClick={() => toast.dismiss(t)}
-                      className="text-zinc-400 hover:text-zinc-600 text-sm px-1"
+                      className="text-[#9C806C] hover:text-[#6F5340] text-sm px-1"
                     >
                       ✕
                     </button>

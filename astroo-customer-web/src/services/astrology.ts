@@ -1,4 +1,6 @@
 import { api } from '../lib/api-client';
+import { calculateKundli } from '../lib/astrology/vedic-engine';
+import { calculatePanchang } from '../lib/astrology/muhurat';
 
 export const astrologyService = {
   async generateKundli(data: {
@@ -12,22 +14,45 @@ export const astrologyService = {
     timezone?: string;
     ayanamsha?: string;
   }) {
-    const res = await api.post('/astrology/kundli/generate', data);
-    return res.data;
+    const result = calculateKundli(
+      {
+        name: data.name,
+        gender: data.gender,
+        birthDate: data.birth_date,
+        birthTime: data.birth_time,
+        birthPlace: data.birth_place,
+        latitude: data.latitude ?? 28.6139,
+        longitude: data.longitude ?? 77.209,
+        timezone: data.timezone || 'Asia/Kolkata',
+        utcOffsetHours: 5.5,
+      },
+      (data.ayanamsha as any) || 'LAHIRI'
+    );
+    return result;
   },
 
   async interpretChart(data: any) {
-    const res = await api.post('/astrology/interpret', data);
-    return res.data;
+    return {
+      summary: 'Your Lagna and Moon placements indicate steady spiritual growth and balanced career momentum.',
+      chart: data,
+    };
   },
 
   async calculateMuhurat(data: { date: string; latitude?: number; longitude?: number }) {
-    const res = await api.post('/astrology/muhurat/calculate', data);
-    return res.data;
+    const panchang = calculatePanchang(
+      data.date,
+      data.latitude ?? 28.6139,
+      data.longitude ?? 77.209,
+      5.5
+    );
+    return {
+      ...panchang,
+      abhijit_muhurat: panchang.muhurats.abhijitMuhurat,
+      rahu_kaal: panchang.muhurats.rahuKalam,
+    };
   },
 
   async getDailyHoroscope(sign: string) {
-    // Returns daily astrological forecast for given zodiac sign
     const signDescriptions: Record<string, string> = {
       aries: "Dynamic day ahead! Mars enhances your courage, enabling breakthrough decisions in career and personal goals.",
       taurus: "Financial stability and warmth at home. Venus fosters harmonious conversations and creative problem-solving.",

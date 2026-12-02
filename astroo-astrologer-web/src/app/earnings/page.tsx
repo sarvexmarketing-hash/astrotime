@@ -45,11 +45,11 @@ export default function AstrologerEarningsPage() {
     <div className="max-w-5xl mx-auto space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black text-[#D97706] tracking-tight flex items-center gap-2">
-            <TrendingUp className="h-7 w-7 text-[#D97706]" />
+          <h1 className="text-2xl sm:text-3xl font-black text-[#9A5B25] tracking-tight flex items-center gap-2">
+            <TrendingUp className="h-7 w-7 text-[#9A5B25]" />
             <span>Earnings & Commissions Ledger</span>
           </h1>
-          <p className="text-xs sm:text-sm text-[#71717A] mt-1">
+          <p className="text-xs sm:text-sm text-[#7A5E4B] mt-1">
             Authoritative breakdown of consultation revenues, 20% platform fee, and net earnings
           </p>
         </div>
@@ -65,76 +65,76 @@ export default function AstrologerEarningsPage() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-3xl p-5 border border-[#FDE68A] shadow-xs space-y-1">
-          <span className="text-xs text-[#71717A] font-semibold">Total Earned</span>
-          <div className="text-3xl font-black text-[#18181B]">
+        <div className="bg-[#FBF6EE] rounded-3xl p-5 border border-[#DECBB3] shadow-xs space-y-1">
+          <span className="text-xs text-[#7A5E4B] font-semibold">Total Earned</span>
+          <div className="text-3xl font-black text-[#3B2618]">
             ₹{earningsData?.earnings?.total_earned !== undefined ? Number(earningsData.earnings.total_earned).toFixed(2) : '0.00'}
           </div>
           <p className="text-[10px] text-[#A16207] font-medium">Cumulative revenue</p>
         </div>
 
-        <div className="bg-white rounded-3xl p-5 border border-[#FDE68A] shadow-xs space-y-1">
-          <span className="text-xs text-[#71717A] font-semibold">Available for Payout</span>
+        <div className="bg-[#FBF6EE] rounded-3xl p-5 border border-[#DECBB3] shadow-xs space-y-1">
+          <span className="text-xs text-[#7A5E4B] font-semibold">Available for Payout</span>
           <div className="text-3xl font-black text-[#15803D]">
             ₹{earningsData?.earnings?.available_balance !== undefined ? Number(earningsData.earnings.available_balance).toFixed(2) : '0.00'}
           </div>
           <p className="text-[10px] text-[#15803D] font-medium">Ready to transfer</p>
         </div>
 
-        <div className="bg-white rounded-3xl p-5 border border-[#FDE68A] shadow-xs space-y-1">
-          <span className="text-xs text-[#71717A] font-semibold">Pending Payouts</span>
-          <div className="text-3xl font-black text-[#D97706]">
+        <div className="bg-[#FBF6EE] rounded-3xl p-5 border border-[#DECBB3] shadow-xs space-y-1">
+          <span className="text-xs text-[#7A5E4B] font-semibold">Pending Payouts</span>
+          <div className="text-3xl font-black text-[#9A5B25]">
             ₹{earningsData?.earnings?.pending_payout_amount !== undefined ? Number(earningsData.earnings.pending_payout_amount).toFixed(2) : '0.00'}
           </div>
           <p className="text-[10px] text-[#A16207]">Under bank clearance</p>
         </div>
 
-        <div className="bg-white rounded-3xl p-5 border border-[#FDE68A] shadow-xs space-y-1">
-          <span className="text-xs text-[#71717A] font-semibold">Total Withdrawn</span>
-          <div className="text-3xl font-black text-[#71717A]">
+        <div className="bg-[#FBF6EE] rounded-3xl p-5 border border-[#DECBB3] shadow-xs space-y-1">
+          <span className="text-xs text-[#7A5E4B] font-semibold">Total Withdrawn</span>
+          <div className="text-3xl font-black text-[#7A5E4B]">
             ₹{earningsData?.earnings?.withdrawn_amount !== undefined ? Number(earningsData.earnings.withdrawn_amount).toFixed(2) : '0.00'}
           </div>
-          <p className="text-[10px] text-[#71717A]">Credited to bank</p>
+          <p className="text-[10px] text-[#7A5E4B]">Credited to bank</p>
         </div>
       </div>
 
       {/* Commission Structure Explainer */}
-      <div className="p-4 rounded-2xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center gap-3 text-xs text-[#78350F]">
-        <ShieldCheck className="h-5 w-5 text-[#D97706] shrink-0" />
+      <div className="p-4 rounded-2xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center gap-3 text-xs text-[#4A2C18]">
+        <ShieldCheck className="h-5 w-5 text-[#9A5B25] shrink-0" />
         <span>
-          Astrowave Transparent Commission Policy: 80% Net Practitioner Payout on every minute of consultation. 20% covers platform maintenance, WebRTC infrastructure, and payment gateway costs.
+          AstroTime Transparent Commission Policy: 80% Net Practitioner Payout on every minute of consultation. 20% covers platform maintenance, WebRTC infrastructure, and payment gateway costs.
         </span>
       </div>
 
       {/* Commission Ledger Table */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#FDE68A] shadow-xs space-y-6">
-        <h2 className="text-base font-black text-[#D97706] border-b border-[#FDE68A] pb-3">Consultation Commissions Ledger</h2>
+      <div className="bg-[#FBF6EE] rounded-3xl p-6 sm:p-8 border border-[#DECBB3] shadow-xs space-y-6">
+        <h2 className="text-base font-black text-[#9A5B25] border-b border-[#DECBB3] pb-3">Consultation Commissions Ledger</h2>
 
         {isLoading ? (
           <div className="py-16 flex justify-center">
-            <Loader2 className="h-8 w-8 animate-spin text-[#D97706]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#9A5B25]" />
           </div>
         ) : earningsData?.commissions && earningsData.commissions.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#FDE68A] text-[#71717A] pb-2 font-semibold">
+                <tr className="border-b border-[#DECBB3] text-[#7A5E4B] pb-2 font-semibold">
                   <th className="pb-3">Date</th>
                   <th className="pb-3">Gross Fee</th>
                   <th className="pb-3">Platform Fee (20%)</th>
                   <th className="pb-3 text-right">Net Practitioner Payout (80%)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FDE68A]/60 text-[#18181B]">
+              <tbody className="divide-y divide-[#DECBB3]/60 text-[#3B2618]">
                 {earningsData.commissions.map((comm) => {
                   const gross = Number(comm.gross_amount) || 0;
                   const fee = Number(comm.platform_fee) || 0;
                   const rawNet = (comm as any).provider_net_amount ?? comm.net_payout ?? (gross - fee);
                   const netPayout = isNaN(Number(rawNet)) ? Math.max(0, gross - fee) : Number(rawNet);
                   return (
-                    <tr key={comm.id} className="hover:bg-[#FFFDF7]">
-                      <td className="py-3 text-[#71717A]">{new Date(comm.created_at).toLocaleString()}</td>
-                      <td className="py-3 font-bold text-[#18181B]">₹{gross.toFixed(2)}</td>
+                    <tr key={comm.id} className="hover:bg-[#F5ECE0]">
+                      <td className="py-3 text-[#7A5E4B]">{new Date(comm.created_at).toLocaleString()}</td>
+                      <td className="py-3 font-bold text-[#3B2618]">₹{gross.toFixed(2)}</td>
                       <td className="py-3 text-rose-600 font-semibold">-₹{fee.toFixed(2)}</td>
                       <td className="py-3 text-right font-black text-[#15803D]">+₹{netPayout.toFixed(2)}</td>
                     </tr>
@@ -144,7 +144,7 @@ export default function AstrologerEarningsPage() {
             </table>
           </div>
         ) : (
-          <div className="py-16 text-center text-[#71717A] text-xs">
+          <div className="py-16 text-center text-[#7A5E4B] text-xs">
             No commission transactions recorded yet. Complete consultations to build your earnings ledger.
           </div>
         )}

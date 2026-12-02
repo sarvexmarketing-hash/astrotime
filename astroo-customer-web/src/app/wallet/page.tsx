@@ -6,7 +6,6 @@ import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../context/SocketContext";
 import { walletService } from "../../services/wallet";
 import { Wallet, Transaction } from "../../lib/types";
-import { openRazorpayStandardCheckout } from "../../lib/razorpay";
 import {
   ArrowLeft,
   Info,
@@ -18,16 +17,15 @@ import {
 
 export default function WalletPage() {
   const router = useRouter();
-  const { isAuthenticated, isLoading: authLoading, user } = useAuth();
+  const { isAuthenticated, isLoading: authLoading } = useAuth();
   const { walletBalance: socketBalance } = useSocket();
 
   const [wallet, setWallet] = useState<Wallet | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Recharge options from WalletScreen.kt: listOf(99, 199, 499, 999, 1999, 4999)
   const rechargeOptions = [99, 199, 499, 999, 1999, 4999];
-  const [selectedAmount, setSelectedAmount] = useState<number>(rechargeOptions[1]); // default 199
+  const [selectedAmount, setSelectedAmount] = useState<number>(rechargeOptions[1]);
   const [isProcessingPayment, setIsProcessingPayment] = useState<boolean>(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -36,7 +34,7 @@ export default function WalletPage() {
     if (!authLoading && !isAuthenticated) {
       router.push("/login?redirect=/wallet");
     }
-  }, [authLoading, isAuthenticated]);
+  }, [authLoading, isAuthenticated, router]);
 
   const loadWalletData = async () => {
     try {
@@ -72,36 +70,12 @@ export default function WalletPage() {
     setIsProcessingPayment(true);
 
     try {
-      await openRazorpayStandardCheckout({
-        amount: selectedAmount * 100, // converted to smallest currency unit (paise)
-        currency: "INR",
-        name: "Astrowave",
-        description: `Wallet Recharge: ₹${selectedAmount}`,
-        prefill: {
-          name: user?.fullName || "Seeker",
-          email: user?.email || "",
-          contact: user?.phone || "",
-        },
-        notes: {
-          userId: user?.id || "",
-          purpose: "wallet_recharge",
-        },
-        themeColor: "#F7C93E",
-        onSuccess: async () => {
-          setSuccessMessage(`Payment of ₹${selectedAmount} successful! Wallet credited.`);
-          setIsProcessingPayment(false);
-          await loadWalletData();
-        },
-        onError: (errMessage: string) => {
-          setErrorMessage(errMessage);
-          setIsProcessingPayment(false);
-        },
-        onDismiss: () => {
-          setIsProcessingPayment(false);
-        },
-      });
+      await walletService.rechargeWallet(selectedAmount);
+      setSuccessMessage(`Added ₹${selectedAmount} to your wallet!`);
+      await loadWalletData();
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to initiate payment.");
+      setErrorMessage(err.message || "Failed to add credits.");
+    } finally {
       setIsProcessingPayment(false);
     }
   };
@@ -109,28 +83,28 @@ export default function WalletPage() {
   const balance = wallet?.balance !== undefined ? Number(wallet.balance) : 0;
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] pb-24">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       <div className="max-w-md sm:max-w-xl mx-auto px-4 py-3 space-y-4">
-        {/* Top App Bar (WalletScreen.kt line 61) */}
+        {/* Top App Bar */}
         <div className="flex items-center justify-between py-2">
           <div className="flex items-center gap-3">
             <button
               onClick={() => router.back()}
-              className="p-2 -ml-2 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors"
+              className="p-2 -ml-2 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
             >
               <ArrowLeft className="w-6 h-6" />
             </button>
-            <h1 className="text-xl font-bold text-[#18181B]">My Wallet</h1>
+            <h1 className="text-xl font-bold text-[#3B2618]">My Wallet</h1>
           </div>
           <button
             onClick={loadWalletData}
-            className="p-2 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors"
+            className="p-2 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
           >
             <Info className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Success Message Banner (WalletScreen.kt line 90) */}
+        {/* Success Message Banner */}
         {successMessage && (
           <div className="rounded-xl bg-[#DCFCE7] border border-emerald-300 p-3 flex items-center gap-2.5 text-[#166534]">
             <CheckCircle className="w-5 h-5 flex-shrink-0 text-[#16A34A]" />
@@ -138,7 +112,7 @@ export default function WalletPage() {
           </div>
         )}
 
-        {/* Error Message Banner (WalletScreen.kt line 114) */}
+        {/* Error Message Banner */}
         {errorMessage && (
           <div className="rounded-xl bg-[#FEE2E2] border border-red-300 p-3 flex items-center gap-2.5 text-[#991B1B]">
             <AlertCircle className="w-5 h-5 flex-shrink-0 text-[#DC2626]" />
@@ -146,23 +120,22 @@ export default function WalletPage() {
           </div>
         )}
 
-        {/* Balance Card (WalletScreen.kt line 138 - primaryContainer color: #FEF08A) */}
-        <div className="rounded-[20px] bg-[#FEF08A] border border-[#FDE68A] p-6 text-center shadow-xs">
-          <span className="text-sm font-medium text-[#78350F]/80">Current Balance</span>
-          <div className="text-4xl sm:text-5xl font-bold text-[#78350F] tracking-tight my-2">
-            ₹{balance.toFixed(2)}
+        {/* Balance Card */}
+        <div className="rounded-[20px] bg-[#FEF08A] border border-[#DECBB3] p-6 text-center shadow-xs">
+          <span className="text-sm font-medium text-[#4A2C18]/80">Current Balance</span>
+          <div className="text-4xl sm:text-5xl font-bold text-[#4A2C18] tracking-tight my-2">
+            {isLoading ? "..." : `₹${balance.toFixed(2)}`}
           </div>
-          <div className="inline-flex items-center justify-center gap-1.5 text-xs text-[#78350F]/80 font-medium">
+          <div className="inline-flex items-center justify-center gap-1.5 text-xs text-[#4A2C18]/80 font-medium">
             <Shield className="w-4 h-4 text-[#16A34A]" />
-            <span>100% Safe & Secure via Razorpay (Test Mode)</span>
+            <span>Standalone Local Wallet (No External Payment Gateway)</span>
           </div>
         </div>
 
-        {/* Recharge Section (WalletScreen.kt line 174) */}
+        {/* Recharge Section */}
         <div className="space-y-3 pt-2">
-          <h2 className="text-base font-bold text-[#18181B]">Select Recharge Amount</h2>
+          <h2 className="text-base font-bold text-[#3B2618]">Select Credit Pack</h2>
 
-          {/* 3-Column Grid (WalletScreen.kt line 182) */}
           <div className="grid grid-cols-3 gap-2.5">
             {rechargeOptions.map((amount) => {
               const isSelected = amount === selectedAmount;
@@ -171,10 +144,10 @@ export default function WalletPage() {
                   key={amount}
                   type="button"
                   onClick={() => setSelectedAmount(amount)}
-                  className={`py-3.5 px-2 rounded-2xl border text-center transition-all ${
+                  className={`py-3.5 px-2 rounded-2xl border text-center transition-all cursor-pointer ${
                     isSelected
-                      ? "bg-[#FEF08A] border-[#F7C93E] shadow-xs text-[#18181B] font-bold"
-                      : "bg-white border-[#FDE68A] text-[#18181B] hover:bg-[#FFFBEB] font-semibold"
+                      ? "bg-[#FEF08A] border-[#F7C93E] shadow-xs text-[#3B2618] font-bold"
+                      : "bg-[#FBF6EE] border-[#DECBB3] text-[#3B2618] hover:bg-[#EFE3D3] font-semibold"
                   }`}
                 >
                   <span className="text-sm sm:text-base">₹{amount}</span>
@@ -183,37 +156,35 @@ export default function WalletPage() {
             })}
           </div>
 
-          {/* Pay Button / Processing (WalletScreen.kt line 199) */}
           <div className="pt-2">
             {isProcessingPayment ? (
-              <div className="w-full h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center gap-3 text-blue-600 font-semibold text-sm">
+              <div className="w-full h-12 rounded-xl bg-amber-50 border border-[#DECBB3] flex items-center justify-center gap-3 text-amber-800 font-semibold text-sm">
                 <Loader2 className="w-5 h-5 animate-spin" />
-                <span>Processing Razorpay Checkout...</span>
+                <span>Adding Credits...</span>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={handlePay}
-                className="w-full h-12 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#18181B] font-bold text-sm shadow-xs hover:shadow transition-all"
+                className="w-full h-12 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] font-bold text-sm shadow-xs hover:shadow transition-all cursor-pointer"
               >
-                Pay ₹{selectedAmount} via Razorpay
+                Add ₹{selectedAmount} to Wallet
               </button>
             )}
           </div>
         </div>
 
-        {/* Divider (WalletScreen.kt line 238) */}
-        <div className="border-b border-[#FDE68A]/60 pt-2" />
+        <div className="border-b border-[#DECBB3]/60 pt-2" />
 
-        {/* Recent Transactions (WalletScreen.kt line 241) */}
+        {/* Recent Transactions */}
         <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-bold text-[#18181B]">Recent Transactions</h2>
-            <span className="text-xs text-[#71717A]">{transactions.length} entries</span>
+            <h2 className="text-base font-bold text-[#3B2618]">Recent Transactions</h2>
+            <span className="text-xs text-[#7A5E4B]">{transactions.length} entries</span>
           </div>
 
           {transactions.length === 0 ? (
-            <div className="py-12 text-center text-[#71717A] text-xs">
+            <div className="py-12 text-center text-[#7A5E4B] text-xs">
               No recent transactions recorded.
             </div>
           ) : (
@@ -223,16 +194,16 @@ export default function WalletPage() {
                 return (
                   <div
                     key={tx.id}
-                    className="p-3.5 bg-white rounded-2xl border border-[#FDE68A] flex items-center justify-between shadow-2xs"
+                    className="p-3.5 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] flex items-center justify-between shadow-2xs"
                   >
                     <div>
-                      <h4 className="text-sm font-bold text-[#18181B]">{tx.purpose || tx.type}</h4>
-                      <p className="text-[11px] text-[#71717A] mt-0.5">
+                      <h4 className="text-sm font-bold text-[#3B2618]">{tx.purpose || tx.type}</h4>
+                      <p className="text-[11px] text-[#7A5E4B] mt-0.5">
                         {new Date(tx.created_at).toLocaleDateString()} • {new Date(tx.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </p>
                     </div>
 
-                    <div className={`text-sm font-bold ${isCredit ? "text-[#16A34A]" : "text-[#18181B]"}`}>
+                    <div className={`text-sm font-bold ${isCredit ? "text-[#16A34A]" : "text-[#3B2618]"}`}>
                       {isCredit ? "+" : "-"}₹{Number(tx.amount).toFixed(2)}
                     </div>
                   </div>

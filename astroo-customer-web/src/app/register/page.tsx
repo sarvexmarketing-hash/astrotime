@@ -55,18 +55,18 @@ function RegisterContent() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white rounded-3xl p-8 space-y-6 border border-[#FDE68A] shadow-xl relative">
+    <div className="min-h-[85vh] flex items-center justify-center px-4 py-12 bg-[#F5ECE0]">
+      <div className="w-full max-w-md bg-[#FBF6EE] rounded-3xl p-8 space-y-6 border border-[#DECBB3] shadow-xl relative">
         <div className="text-center space-y-2">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl overflow-hidden shadow-xs border border-amber-300 bg-[#FFE814]">
             <img
               src="/images/app_logo.png"
-              alt="Astrowave Logo"
+              alt="AstroTime Logo"
               className="w-full h-full object-cover scale-110"
             />
           </div>
-          <h2 className="text-2xl font-bold text-[#18181B] tracking-tight">Create Customer Account</h2>
-          <p className="text-xs text-[#71717A]">Join Astrowave to start your spiritual journey</p>
+          <h2 className="text-2xl font-bold text-[#3B2618] tracking-tight">Create Customer Account</h2>
+          <p className="text-xs text-[#7A5E4B]">Join AstroTime to start your spiritual journey</p>
         </div>
 
         {error && (
@@ -78,61 +78,61 @@ function RegisterContent() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#18181B] mb-1.5">Full Name</label>
+            <label className="block text-xs font-bold text-[#3B2618] mb-1.5">Full Name</label>
             <div className="relative">
               <input
                 type="text"
                 placeholder="Aarav Sharma"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
                 required
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#18181B] mb-1.5">Phone Number (Optional)</label>
+            <label className="block text-xs font-bold text-[#3B2618] mb-1.5">Phone Number (Optional)</label>
             <div className="relative">
-              <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#71717A]">+91</span>
+              <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#7A5E4B]">+91</span>
               <input
                 type="tel"
                 placeholder="9876543210"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                className="w-full pl-12 pr-4 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#18181B] mb-1.5">Email Address (Optional)</label>
+            <label className="block text-xs font-bold text-[#3B2618] mb-1.5">Email Address (Optional)</label>
             <div className="relative">
               <input
                 type="email"
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                className="w-full px-4 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#18181B] mb-1.5">Password</label>
+            <label className="block text-xs font-bold text-[#3B2618] mb-1.5">Password</label>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Create a password (min 6 chars)"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-4 pr-10 py-2.5 rounded-2xl bg-white border border-[#FDE68A] text-[#18181B] placeholder-[#A1A1AA] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
+                className="w-full pl-4 pr-10 py-2.5 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] placeholder-[#9C806C] text-sm focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A]"
                 required
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 top-2.5 text-[#71717A] hover:text-[#18181B] cursor-pointer"
+                className="absolute right-3.5 top-2.5 text-[#7A5E4B] hover:text-[#3B2618] cursor-pointer"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -142,15 +142,15 @@ function RegisterContent() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] text-[#18181B] font-bold text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] font-bold text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            {isLoading ? <Loader2 className="h-4 w-4 animate-spin text-[#18181B]" /> : <span>Sign Up Free</span>}
+            {isLoading ? <Loader2 className="h-4 w-4 animate-spin text-[#3B2618]" /> : <span>Sign Up Free</span>}
           </button>
         </form>
 
-        <div className="pt-4 border-t border-[#FDE68A]/60 text-center text-xs text-[#71717A]">
+        <div className="pt-4 border-t border-[#DECBB3]/60 text-center text-xs text-[#7A5E4B]">
           <span>Already registered? </span>
-          <Link href={`/login?redirect=${encodeURIComponent(redirectUrl)}`} className="text-[#D97706] font-bold hover:underline">
+          <Link href={`/login?redirect=${encodeURIComponent(redirectUrl)}`} className="text-[#9A5B25] font-bold hover:underline">
             Log In
           </Link>
         </div>

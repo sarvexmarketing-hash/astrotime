@@ -391,9 +391,9 @@ function AstrologersListContent() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] pb-28">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-28">
       {/* ── Top Hero / Mode Banner ── */}
-      <section className="bg-white border-b border-[#FDE68A]/60 pt-6 pb-6 px-4 sm:px-6">
+      <section className="bg-[#FBF6EE] border-b border-[#DECBB3]/60 pt-6 pb-6 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto space-y-4">
           {/* Header Title */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -401,26 +401,26 @@ function AstrologersListContent() {
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-[#FEF08A] text-[#18181B] text-xs font-bold border border-[#FDE68A] shadow-2xs transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF6EE] hover:bg-[#FEF08A] text-[#3B2618] text-xs font-bold border border-[#DECBB3] shadow-2xs transition-all cursor-pointer"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#D97706]" />
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#9A5B25]" />
                   <span>Back to Home</span>
                 </Link>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#78350F] text-xs font-bold border border-[#F7C93E]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#D97706]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#4A2C18] text-xs font-bold border border-[#F7C93E]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#9A5B25]" />
                   <span>Verified Vedic Practitioners</span>
                 </div>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#18181B] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#3B2618] tracking-tight">
                 {isMuhuratView
                   ? "Book Auspicious Muhurtham Astrologer"
                   : activeChannel === "call"
                   ? "Call an Astrologer"
                   : "Chat with Astrologer"}
               </h1>
-              <p className="text-xs sm:text-sm text-[#71717A] max-w-2xl mt-1">
+              <p className="text-xs sm:text-sm text-[#7A5E4B] max-w-2xl mt-1">
                 {isMuhuratView
-                  ? "Consult certified Vedic Astrologers authorized by Astrowave to calculate accurate Shubh Muhurat for Vivah, Griha Pravesh, Namkaran & business inaugurations."
+                  ? "Consult certified Vedic Astrologers authorized by AstroTime to calculate accurate Shubh Muhurat for Vivah, Griha Pravesh, Namkaran & business inaugurations."
                   : activeChannel === "call"
                   ? "Talk directly to India's top certified Vedic Pandits, Tarot masters & Numerologists via crystal-clear voice calling."
                   : "Connect instantly with top certified Vedic Astrologers, Kundli Readers & Tarot Masters for 1-on-1 private live chat guidance."}
@@ -428,13 +428,13 @@ function AstrologersListContent() {
             </div>
 
             {/* Mode Switcher Tabs */}
-            <div className="flex bg-white/80 backdrop-blur-sm p-1 rounded-2xl border border-[#FDE68A] shadow-xs self-start md:self-auto">
+            <div className="flex bg-[#FBF6EE]/80 backdrop-blur-sm p-1 rounded-2xl border border-[#DECBB3] shadow-xs self-start md:self-auto">
               <button
                 onClick={() => setActiveChannel("chat")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeChannel === "chat"
-                    ? "bg-[#FEF08A] text-[#78350F] shadow-2xs border border-[#F7C93E]"
-                    : "text-[#71717A] hover:text-[#18181B]"
+                    ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
+                    : "text-[#7A5E4B] hover:text-[#3B2618]"
                 }`}
               >
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -444,8 +444,8 @@ function AstrologersListContent() {
                 onClick={() => setActiveChannel("call")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeChannel === "call"
-                    ? "bg-[#FEF08A] text-[#78350F] shadow-2xs border border-[#F7C93E]"
-                    : "text-[#71717A] hover:text-[#18181B]"
+                    ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
+                    : "text-[#7A5E4B] hover:text-[#3B2618]"
                 }`}
               >
                 <Phone className="w-3.5 h-3.5" />
@@ -455,8 +455,8 @@ function AstrologersListContent() {
                 onClick={() => setActiveChannel("all")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeChannel === "all"
-                    ? "bg-[#FEF08A] text-[#78350F] shadow-2xs border border-[#F7C93E]"
-                    : "text-[#71717A] hover:text-[#18181B]"
+                    ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
+                    : "text-[#7A5E4B] hover:text-[#3B2618]"
                 }`}
               >
                 <Zap className="w-3.5 h-3.5" />
@@ -469,18 +469,18 @@ function AstrologersListContent() {
           <div className="pt-2 flex flex-col sm:flex-row gap-3">
             {/* Search Input */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A5E4B]" />
               <input
                 type="text"
                 placeholder="Search by name, skill (Vedic, Tarot, Kundli), or language..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2.5 bg-white border border-[#FDE68A] rounded-2xl text-xs sm:text-sm text-[#18181B] placeholder-[#71717A] focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A] transition-all shadow-2xs"
+                className="w-full pl-10 pr-9 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-2xl text-xs sm:text-sm text-[#3B2618] placeholder-[#71717A] focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A] transition-all shadow-2xs"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#71717A] hover:text-[#18181B]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A5E4B] hover:text-[#3B2618]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -494,7 +494,7 @@ function AstrologersListContent() {
                 className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-2xs ${
                   onlyOnline
                     ? "bg-[#DCFCE7] text-[#15803D] border-[#86EFAC]"
-                    : "bg-white text-[#71717A] border-[#FDE68A] hover:bg-[#FFFBEB]"
+                    : "bg-[#FBF6EE] text-[#7A5E4B] border-[#DECBB3] hover:bg-[#EFE3D3]"
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full ${onlyOnline ? "bg-[#16A34A] animate-pulse" : "bg-zinc-400"}`} />
@@ -504,7 +504,7 @@ function AstrologersListContent() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-white border border-[#FDE68A] text-[#18181B] text-xs font-bold py-2.5 px-3 rounded-2xl focus:outline-none focus:border-[#F7C93E] cursor-pointer shadow-2xs"
+                className="bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] text-xs font-bold py-2.5 px-3 rounded-2xl focus:outline-none focus:border-[#F7C93E] cursor-pointer shadow-2xs"
               >
                 <option value="rating">⭐ Top Rated</option>
                 <option value="experience">💼 Experience: High to Low</option>
@@ -522,8 +522,8 @@ function AstrologersListContent() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                   selectedCategory === cat
-                    ? "bg-[#FEF08A] text-[#78350F] border border-[#F7C93E] shadow-2xs"
-                    : "bg-white text-[#71717A] border border-[#FDE68A] hover:bg-[#FEF3C7]"
+                    ? "bg-[#FEF08A] text-[#4A2C18] border border-[#F7C93E] shadow-2xs"
+                    : "bg-[#FBF6EE] text-[#7A5E4B] border border-[#DECBB3] hover:bg-[#EAD9C3]"
                 }`}
               >
                 {cat}
@@ -551,7 +551,7 @@ function AstrologersListContent() {
             </div>
             <Link
               href="/palm-reading"
-              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs hover:bg-amber-100/50 transition-colors shadow-2xs shrink-0"
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FBF6EE] border border-amber-300 text-amber-900 font-bold text-xs hover:bg-amber-100/50 transition-colors shadow-2xs shrink-0"
             >
               <span>Palm Guide</span>
               <ChevronRight className="w-3.5 h-3.5 text-amber-700" />
@@ -561,8 +561,8 @@ function AstrologersListContent() {
 
         {/* Count Bar */}
         <div className="flex items-center justify-between pb-4">
-          <p className="text-xs font-bold text-[#71717A]">
-            Showing <span className="text-[#18181B]">{filteredAstrologers.length}</span> certified astrologers
+          <p className="text-xs font-bold text-[#7A5E4B]">
+            Showing <span className="text-[#3B2618]">{filteredAstrologers.length}</span> certified astrologers
           </p>
           {(searchQuery || selectedCategory !== "All" || onlyOnline) && (
             <button
@@ -571,7 +571,7 @@ function AstrologersListContent() {
                 setSelectedCategory("All");
                 setOnlyOnline(false);
               }}
-              className="text-xs font-bold text-[#D97706] hover:underline"
+              className="text-xs font-bold text-[#9A5B25] hover:underline"
             >
               Reset Filters
             </button>
@@ -584,7 +584,7 @@ function AstrologersListContent() {
             {[1, 2, 3, 4, 5, 6].map((idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-3xl p-5 border border-[#FDE68A] shadow-xs animate-pulse space-y-4"
+                className="bg-[#FBF6EE] rounded-3xl p-5 border border-[#DECBB3] shadow-xs animate-pulse space-y-4"
               >
                 <div className="flex gap-3">
                   <div className="w-16 h-16 rounded-2xl bg-amber-100" />
@@ -600,12 +600,12 @@ function AstrologersListContent() {
           </div>
         ) : filteredAstrologers.length === 0 ? (
           /* Empty State */
-          <div className="bg-white rounded-3xl p-12 text-center border border-[#FDE68A] shadow-xs max-w-md mx-auto space-y-4 my-8">
-            <div className="w-16 h-16 rounded-2xl bg-[#FEF9C3] border border-[#FDE68A] mx-auto flex items-center justify-center text-3xl">
+          <div className="bg-[#FBF6EE] rounded-3xl p-12 text-center border border-[#DECBB3] shadow-xs max-w-md mx-auto space-y-4 my-8">
+            <div className="w-16 h-16 rounded-2xl bg-[#EFE3D3] border border-[#DECBB3] mx-auto flex items-center justify-center text-3xl">
               🔮
             </div>
-            <h3 className="text-base font-bold text-[#18181B]">No Astrologers Found</h3>
-            <p className="text-xs text-[#71717A]">
+            <h3 className="text-base font-bold text-[#3B2618]">No Astrologers Found</h3>
+            <p className="text-xs text-[#7A5E4B]">
               We couldn't find any astrologer matching your current filter criteria.
             </p>
             <button
@@ -614,7 +614,7 @@ function AstrologersListContent() {
                 setSelectedCategory("All");
                 setOnlyOnline(false);
               }}
-              className="px-5 py-2.5 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#78350F] text-xs font-bold transition-all"
+              className="px-5 py-2.5 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#4A2C18] text-xs font-bold transition-all"
             >
               Show All Astrologers
             </button>
@@ -625,7 +625,7 @@ function AstrologersListContent() {
             {filteredAstrologers.map((astro) => (
               <div
                 key={astro.id}
-                className="bg-white rounded-3xl p-4 sm:p-5 flex flex-col justify-between border border-[#FDE68A] shadow-xs hover:border-[#F7C93E] hover:shadow-md transition-all relative overflow-hidden group"
+                className="bg-[#FBF6EE] rounded-3xl p-4 sm:p-5 flex flex-col justify-between border border-[#DECBB3] shadow-xs hover:border-[#F7C93E] hover:shadow-md transition-all relative overflow-hidden group"
               >
                 {/* Upper Card Info */}
                 <div>
@@ -637,7 +637,7 @@ function AstrologersListContent() {
                           <img
                             src={astro.avatar_url}
                             alt={astro.display_name}
-                            className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-cover border-2 border-amber-300 shadow-xs group-hover:border-[#F7C93E] transition-colors"
+                            className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl object-cover object-top border-2 border-amber-300 shadow-xs group-hover:border-[#F7C93E] transition-colors"
                             onError={(e) => {
                               const target = e.currentTarget;
                               target.onerror = null;
@@ -648,7 +648,7 @@ function AstrologersListContent() {
                           />
                         ) : null}
                         <div
-                          className={`h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border border-[#FDE68A] items-center justify-center text-amber-900 font-bold text-2xl shadow-xs astro-list-fallback ${
+                          className={`h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-gradient-to-br from-amber-100 via-amber-200 to-amber-300 border border-[#DECBB3] items-center justify-center text-amber-900 font-bold text-2xl shadow-xs astro-list-fallback ${
                             astro.avatar_url ? 'hidden' : 'flex'
                           }`}
                         >
@@ -671,9 +671,9 @@ function AstrologersListContent() {
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
                             astro.is_busy
-                              ? "bg-white animate-pulse"
+                              ? "bg-[#FBF6EE] animate-pulse"
                               : astro.is_online
-                              ? "bg-white animate-pulse"
+                              ? "bg-[#FBF6EE] animate-pulse"
                               : "bg-zinc-200"
                           }`}
                         />
@@ -693,7 +693,7 @@ function AstrologersListContent() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <Link href={`/astrologers/${astro.id}`}>
-                          <h3 className="font-bold text-[#18181B] text-sm sm:text-base truncate hover:text-[#D97706] transition-colors">
+                          <h3 className="font-bold text-[#3B2618] text-sm sm:text-base truncate hover:text-[#9A5B25] transition-colors">
                             {astro.display_name}
                           </h3>
                         </Link>
@@ -701,7 +701,7 @@ function AstrologersListContent() {
                           <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 fill-emerald-100" />
                         )}
                         {user?.id === astro.id && (
-                          <span className="px-1.5 py-0.5 rounded-md bg-[#FEF08A] text-[#78350F] text-[10px] font-black border border-[#F7C93E]">
+                          <span className="px-1.5 py-0.5 rounded-md bg-[#FEF08A] text-[#4A2C18] text-[10px] font-black border border-[#F7C93E]">
                             You (Your Profile)
                           </span>
                         )}
@@ -728,23 +728,23 @@ function AstrologersListContent() {
                       </div>
 
                       {/* Specialization Tags */}
-                      <p className="text-xs text-[#71717A] truncate mt-0.5 font-medium">
+                      <p className="text-xs text-[#7A5E4B] truncate mt-0.5 font-medium">
                         {astro.specializations?.length
                           ? astro.specializations.slice(0, 3).join(", ")
                           : "Vedic, Kundli, Tarot"}
                       </p>
 
                       {/* Languages */}
-                      <div className="flex items-center gap-1 text-[11px] text-[#71717A] mt-1">
-                        <Languages className="h-3 w-3 shrink-0 text-[#B45309]" />
+                      <div className="flex items-center gap-1 text-[11px] text-[#7A5E4B] mt-1">
+                        <Languages className="h-3 w-3 shrink-0 text-[#854D1E]" />
                         <span className="truncate">
                           {astro.languages?.join(", ") || "English, Hindi"}
                         </span>
                       </div>
 
                       {/* Experience & Orders */}
-                      <div className="flex items-center gap-1 text-[11px] text-[#71717A] mt-0.5">
-                        <Briefcase className="h-3 w-3 shrink-0 text-[#B45309]" />
+                      <div className="flex items-center gap-1 text-[11px] text-[#7A5E4B] mt-0.5">
+                        <Briefcase className="h-3 w-3 shrink-0 text-[#854D1E]" />
                         <span>{astro.experience_years || 5}+ yrs</span>
                         <span className="mx-1">•</span>
                         <span>{astro.total_consultations || 150}+ orders</span>
@@ -753,15 +753,15 @@ function AstrologersListContent() {
                   </div>
 
                   {/* Rating & Rate Per Minute */}
-                  <div className="mt-3.5 pt-2.5 border-t border-[#FDE68A]/60 flex items-center justify-between">
+                  <div className="mt-3.5 pt-2.5 border-t border-[#DECBB3]/60 flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <div className="flex items-center gap-1 bg-[#FEF08A] border border-[#F7C93E] px-2 py-0.5 rounded-lg shadow-2xs">
                         <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-                        <span className="text-xs font-bold text-[#78350F]">
+                        <span className="text-xs font-bold text-[#4A2C18]">
                           {astro.rating ? Number(astro.rating).toFixed(1) : "5.0"}
                         </span>
                       </div>
-                      <span className="text-[11px] text-[#71717A]">
+                      <span className="text-[11px] text-[#7A5E4B]">
                         ({astro.total_reviews || 36} reviews)
                       </span>
                     </div>
@@ -769,24 +769,24 @@ function AstrologersListContent() {
                     <div className="text-right">
                       {activeChannel === "call" ? (
                         <div>
-                          <span className="text-base font-extrabold text-[#18181B]">
+                          <span className="text-base font-extrabold text-[#3B2618]">
                             ₹{astro.call_per_minute_rate || 25}
                           </span>
-                          <span className="text-[10px] text-[#71717A]">/min (Call)</span>
+                          <span className="text-[10px] text-[#7A5E4B]">/min (Call)</span>
                         </div>
                       ) : activeChannel === "chat" ? (
                         <div>
-                          <span className="text-base font-extrabold text-[#18181B]">
+                          <span className="text-base font-extrabold text-[#3B2618]">
                             ₹{astro.per_minute_rate || 20}
                           </span>
-                          <span className="text-[10px] text-[#71717A]">/min (Chat)</span>
+                          <span className="text-[10px] text-[#7A5E4B]">/min (Chat)</span>
                         </div>
                       ) : (
                         <div className="leading-tight">
-                          <div className="text-xs font-bold text-[#18181B]">
+                          <div className="text-xs font-bold text-[#3B2618]">
                             Chat: ₹{astro.per_minute_rate || 20}/m
                           </div>
-                          <div className="text-[11px] text-[#71717A]">
+                          <div className="text-[11px] text-[#7A5E4B]">
                             Call: ₹{astro.call_per_minute_rate || 25}/m
                           </div>
                         </div>
@@ -796,22 +796,22 @@ function AstrologersListContent() {
                 </div>
 
                 {/* Direct Action Buttons: Chat & Call */}
-                <div className="mt-3.5 pt-3 border-t border-[#FDE68A]/60 grid grid-cols-2 gap-2">
+                <div className="mt-3.5 pt-3 border-t border-[#DECBB3]/60 grid grid-cols-2 gap-2">
                   {/* Chat Button (Always prominent) */}
                   <button
                     onClick={() => handleStartChat(astro)}
                     disabled={user?.id === astro.id || astro.is_chat_enabled === false}
                     className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl transition-all font-bold text-xs shadow-2xs cursor-pointer active:scale-98 disabled:opacity-50 ${
                       user?.id === astro.id
-                        ? "bg-zinc-100 text-zinc-500 border border-zinc-200"
+                        ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
                         : astro.is_chat_enabled === false
-                        ? "bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed"
+                        ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
                         : astro.is_busy
                         ? "bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300"
-                        : "bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E]"
+                        : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
                     }`}
                   >
-                    <MessageSquare className="w-3.5 h-3.5 text-[#B45309]" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#3B2618]" />
                     <span>
                       {user?.id === astro.id
                         ? "Your Profile"
@@ -831,15 +831,15 @@ function AstrologersListContent() {
                     disabled={user?.id === astro.id || astro.is_call_enabled === false}
                     className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl transition-all font-bold text-xs shadow-2xs cursor-pointer active:scale-98 disabled:opacity-50 ${
                       user?.id === astro.id
-                        ? "bg-zinc-100 text-zinc-500 border border-zinc-200"
+                        ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
                         : astro.is_call_enabled === false
-                        ? "bg-zinc-100 text-zinc-400 border border-zinc-200 cursor-not-allowed"
+                        ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
                         : astro.is_busy
                         ? "bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"
-                        : "bg-[#DCFCE7] hover:bg-[#BBF7D0] text-[#15803D] border border-[#86EFAC]"
+                        : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
                     }`}
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#16A34A]" />
+                    <Phone className="w-3.5 h-3.5 text-[#3B2618]" />
                     <span>
                       {user?.id === astro.id
                         ? "Your Profile"
@@ -859,9 +859,9 @@ function AstrologersListContent() {
 
       {/* ── Floating Offer Banner (First Chat Offer) ── */}
       <div className="fixed bottom-4 left-4 right-4 max-w-xl mx-auto z-20">
-        <div className="bg-[#18181B] text-white p-3.5 sm:p-4 rounded-2xl shadow-xl border border-amber-400/40 flex items-center justify-between gap-3">
+        <div className="bg-[#3B2618] text-[#FBF6EE] p-3.5 sm:p-4 rounded-2xl shadow-xl border border-[#C49A6C]/50 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#FEF08A] text-[#78350F] flex items-center justify-center text-xl shrink-0 font-bold">
+            <div className="w-10 h-10 rounded-xl bg-[#FEF08A] text-[#4A2C18] flex items-center justify-center text-xl shrink-0 font-bold">
               🎁
             </div>
             <div className="min-w-0">
@@ -892,38 +892,38 @@ function AstrologersListContent() {
       {/* ── Insufficient Balance Dialog ── */}
       {insufficientDialog.show && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl p-6 max-w-sm w-full space-y-4 border border-[#FDE68A] shadow-2xl relative animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-[#FBF6EE] rounded-3xl p-6 max-w-sm w-full space-y-4 border border-[#DECBB3] shadow-2xl relative animate-in fade-in zoom-in-95 duration-150">
             <button
               onClick={() =>
                 setInsufficientDialog({ show: false, astrologer: null, mode: "chat", requiredAmount: 100 })
               }
-              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-zinc-100 text-[#71717A]"
+              className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-[#EAD9C3] text-[#7A5E4B]"
             >
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-12 h-12 rounded-2xl bg-[#FEF9C3] text-[#D97706] border border-[#FDE68A] flex items-center justify-center text-2xl mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[#FEF08A] text-[#9A5B25] border border-[#DECBB3] flex items-center justify-center text-2xl mx-auto">
               💳
             </div>
 
             <div className="text-center space-y-1">
-              <h3 className="text-base font-bold text-[#18181B]">Low Wallet Balance</h3>
-              <p className="text-xs text-[#71717A]">
+              <h3 className="text-base font-bold text-[#3B2618]">Low Wallet Balance</h3>
+              <p className="text-xs text-[#7A5E4B]">
                 You need a minimum balance of{" "}
-                <span className="font-bold text-[#18181B]">
+                <span className="font-bold text-[#3B2618]">
                   ₹{insufficientDialog.requiredAmount}
                 </span>{" "}
                 to start a {insufficientDialog.mode} consultation with{" "}
-                <span className="font-bold text-[#D97706]">
+                <span className="font-bold text-[#9A5B25]">
                   {insufficientDialog.astrologer?.display_name || "this astrologer"}
                 </span>
                 .
               </p>
             </div>
 
-            <div className="p-3 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-between text-xs">
-              <span className="text-[#71717A]">Current Wallet Balance:</span>
-              <span className="font-extrabold text-[#18181B]">₹{walletBalance.toFixed(2)}</span>
+            <div className="p-3 rounded-2xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-between text-xs">
+              <span className="text-[#7A5E4B]">Current Wallet Balance:</span>
+              <span className="font-extrabold text-[#3B2618]">₹{walletBalance.toFixed(2)}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-2 pt-1">
@@ -933,7 +933,7 @@ function AstrologersListContent() {
                   setInsufficientDialog({ show: false, astrologer: null, mode: "chat", requiredAmount: 100 });
                   if (astroId) router.push(`/chat/${astroId}`);
                 }}
-                className="py-2.5 px-3 rounded-xl border border-zinc-200 text-xs font-semibold text-[#71717A] hover:bg-zinc-50 transition-colors"
+                className="py-2.5 px-3 rounded-xl border border-[#DECBB3] text-xs font-semibold text-[#7A5E4B] hover:bg-[#EFE3D3] transition-colors"
               >
                 Proceed Anyway
               </button>
@@ -942,7 +942,7 @@ function AstrologersListContent() {
                   setInsufficientDialog({ show: false, astrologer: null, mode: "chat", requiredAmount: 100 });
                   setShowWalletModal(true);
                 }}
-                className="py-2.5 px-3 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E] text-xs font-bold transition-all shadow-xs"
+                className="py-2.5 px-3 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#4A2C18] border border-[#F7C93E] text-xs font-bold transition-all shadow-xs"
               >
                 Recharge Wallet
               </button>
@@ -971,8 +971,8 @@ export default function AstrologersPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-white flex items-center justify-center">
-          <Loader2 className="w-8 h-8 animate-spin text-[#D97706]" />
+        <div className="min-h-screen bg-[#F5ECE0] flex items-center justify-center">
+          <Loader2 className="w-8 h-8 animate-spin text-[#9A5B25]" />
         </div>
       }
     >

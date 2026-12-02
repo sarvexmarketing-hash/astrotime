@@ -12,22 +12,8 @@ export const walletService = {
     return res.data || [];
   },
 
-  async createRechargeOrder(amount: number) {
-    const res = await api.post('/payments/create-order', {
-      amount,
-      currency: 'INR',
-      purpose: 'wallet_recharge',
-      description: `Wallet recharge of ₹${amount}`,
-      idempotencyKey: `rech_${Date.now()}_${Math.random().toString(36).substring(7)}`,
-    });
+  async rechargeWallet(amount: number): Promise<{ wallet: Wallet; transaction: Transaction }> {
+    const res = await api.post('/wallet/recharge', { amount });
     return res.data;
-  },
-
-  async verifyPayment(data: { orderId: string; paymentId: string; signature: string }) {
-    const res = await api.post('/payments/verify', {
-      ...data,
-      idempotencyKey: `ver_${data.orderId}_${Date.now()}`,
-    });
-    return res;
   },
 };

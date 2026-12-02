@@ -78,23 +78,23 @@ export default function AstrologerHeader({ onMenuToggle }: HeaderProps) {
   };
 
   return (
-    <header className="h-16 border-b border-[#FDE68A]/60 bg-white/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+    <header className="h-16 border-b border-[#DECBB3]/60 bg-[#FBF6EE]/90 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
       <div className="flex items-center gap-3">
         <button
           onClick={onMenuToggle}
-          className="lg:hidden p-2 text-[#71717A] hover:text-[#18181B]"
+          className="lg:hidden p-2 text-[#7A5E4B] hover:text-[#3B2618]"
         >
           <Menu className="h-6 w-6" />
         </button>
         <div className="hidden sm:block">
-          <h2 className="text-sm font-black text-[#D97706] tracking-tight">Astrologer Command Center</h2>
+          <h2 className="text-sm font-black text-[#9A5B25] tracking-tight">Astrologer Command Center</h2>
           <p className="text-[10px] text-[#A16207] font-medium">Live consultation dispatch & queue</p>
         </div>
       </div>
 
       <div className="flex items-center gap-4">
         {/* Real-time Online / Offline Status Button */}
-        <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-[#FDE68A] shadow-xs">
+        <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FBF6EE] border border-[#DECBB3] shadow-xs">
           <div className="flex items-center gap-2">
             <span
               className={`h-2.5 w-2.5 rounded-full transition-all ${
@@ -103,7 +103,7 @@ export default function AstrologerHeader({ onMenuToggle }: HeaderProps) {
                   : 'bg-zinc-400'
               }`}
             />
-            <span className={`text-xs font-bold select-none ${isOnline ? 'text-emerald-700' : 'text-zinc-600'}`}>
+            <span className={`text-xs font-bold select-none ${isOnline ? 'text-emerald-700' : 'text-[#6F5340]'}`}>
               {isOnline ? 'Accepting Consultations' : 'Offline'}
             </span>
           </div>
@@ -114,7 +114,7 @@ export default function AstrologerHeader({ onMenuToggle }: HeaderProps) {
             className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-xs disabled:opacity-50 ${
               isOnline
                 ? 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100'
-                : 'bg-emerald-600 text-white border border-emerald-600 hover:bg-emerald-700'
+                : 'bg-[#F7C93E] text-[#3B2618] border border-[#EAB308] hover:bg-[#FACC15]'
             }`}
           >
             {isUpdatingStatus ? (
@@ -129,7 +129,7 @@ export default function AstrologerHeader({ onMenuToggle }: HeaderProps) {
         {/* Notifications */}
         <Link
           href="/notifications"
-          className="relative p-2 rounded-full text-[#71717A] hover:text-[#D97706] hover:bg-[#FEF9C3] transition-colors"
+          className="relative p-2 rounded-full text-[#7A5E4B] hover:text-[#9A5B25] hover:bg-[#FEF08A] transition-colors"
         >
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (

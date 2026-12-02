@@ -40,7 +40,7 @@ export default function ServicesPage() {
         </div>
         <div className="flex items-center gap-3">
           <Link href="/shop">
-            <Button className="bg-amber-500 hover:bg-amber-600 text-black font-semibold flex items-center gap-2">
+            <Button className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-semibold flex items-center gap-2">
               <ShoppingBag className="h-4 w-4" />
               Manage Shop & Products
               <ArrowRight className="h-4 w-4" />
@@ -51,7 +51,7 @@ export default function ServicesPage() {
 
       {/* Overview Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Card className="border-amber-100 bg-amber-50/50">
+        <Card className="border-[#DECBB3] bg-amber-50/50">
           <CardHeader className="py-4">
             <CardDescription className="text-xs font-semibold uppercase tracking-wider text-amber-700">
               Vedic Poojas & Rituals

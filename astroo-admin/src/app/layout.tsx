@@ -3,8 +3,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "Astrowave Admin",
-  description: "Administrative portal for Astrowave platform",
+  title: "AstroTime Admin",
+  description: "Administrative portal for AstroTime platform",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

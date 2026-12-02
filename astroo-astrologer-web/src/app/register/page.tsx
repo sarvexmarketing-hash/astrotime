@@ -443,10 +443,10 @@ export default function AstrologerRegisterPage() {
   if (submittedData) {
     return (
       <div className="min-h-screen bg-linear-to-b from-[#FFFDF7] via-[#FFFBEB] to-[#FEF3C7] py-12 px-4 sm:px-6 flex items-center justify-center">
-        <div className="max-w-xl w-full bg-white rounded-3xl border border-[#FDE68A] shadow-xl p-8 sm:p-10 text-center space-y-6">
+        <div className="max-w-xl w-full bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] shadow-xl p-8 sm:p-10 text-center space-y-6">
           {/* Animated Gold Ring & Icon */}
           <div className="relative mx-auto w-24 h-24 rounded-full bg-gradient-to-tr from-amber-400 to-amber-200 flex items-center justify-center shadow-lg shadow-amber-200/50">
-            <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center">
+            <div className="w-20 h-20 rounded-full bg-[#FBF6EE] flex items-center justify-center">
               <CheckCircle2 className="w-12 h-12 text-emerald-600" />
             </div>
             <div className="absolute -top-1 -right-1 bg-amber-500 rounded-full p-1.5 text-white">
@@ -455,29 +455,29 @@ export default function AstrologerRegisterPage() {
           </div>
 
           <div>
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F] border border-amber-300 mb-2">
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#4A2C18] border border-amber-300 mb-2">
               Verification Under Process
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#3B2618] tracking-tight">
               Application Submitted Successfully!
             </h1>
-            <p className="text-sm text-zinc-600 mt-2 leading-relaxed">
-              Your astrologer account and credentials have been created. Your profile and KYC verification documents are now <strong>under review</strong> by the AstroWave administration team.
+            <p className="text-sm text-[#6F5340] mt-2 leading-relaxed">
+              Your astrologer account and credentials have been created. Your profile and KYC verification documents are now <strong>under review</strong> by the AstroTime administration team.
             </p>
           </div>
 
           {/* Application Details Summary Card */}
-          <div className="bg-[#FFFDF7] rounded-2xl border border-[#FDE68A] p-5 text-left space-y-3 shadow-2xs">
-            <div className="flex items-center justify-between pb-3 border-b border-[#FDE68A]">
-              <span className="text-xs text-zinc-500 font-medium">Application ID</span>
+          <div className="bg-[#F5ECE0] rounded-2xl border border-[#DECBB3] p-5 text-left space-y-3 shadow-2xs">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DECBB3]">
+              <span className="text-xs text-[#7A5E4B] font-medium">Application ID</span>
               <div className="flex items-center gap-1.5">
-                <span className="font-mono font-bold text-sm text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                <span className="font-mono font-bold text-sm text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-[#DECBB3]">
                   {submittedData.applicationId}
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyApplicationId}
-                  className="p-1 text-zinc-400 hover:text-zinc-700 transition-colors"
+                  className="p-1 text-[#9C806C] hover:text-[#5A3E2B] transition-colors"
                   title="Copy ID"
                 >
                   <Copy className="w-4 h-4" />
@@ -487,18 +487,18 @@ export default function AstrologerRegisterPage() {
             </div>
 
             <div className="flex items-center justify-between py-1">
-              <span className="text-xs text-zinc-500 font-medium">Practitioner Name</span>
-              <span className="text-xs font-bold text-zinc-800">{submittedData.fullName}</span>
+              <span className="text-xs text-[#7A5E4B] font-medium">Practitioner Name</span>
+              <span className="text-xs font-bold text-[#3B2618]">{submittedData.fullName}</span>
             </div>
 
             <div className="flex items-center justify-between py-1">
-              <span className="text-xs text-zinc-500 font-medium">Display Name in App</span>
+              <span className="text-xs text-[#7A5E4B] font-medium">Display Name in App</span>
               <span className="text-xs font-bold text-amber-800">{submittedData.displayName}</span>
             </div>
 
             <div className="flex items-center justify-between py-1">
-              <span className="text-xs text-zinc-500 font-medium">Submission Date</span>
-              <span className="text-xs text-zinc-700 font-medium">
+              <span className="text-xs text-[#7A5E4B] font-medium">Submission Date</span>
+              <span className="text-xs text-[#5A3E2B] font-medium">
                 {new Date(submittedData.submittedAt).toLocaleDateString("en-IN", {
                   year: "numeric",
                   month: "short",
@@ -509,8 +509,8 @@ export default function AstrologerRegisterPage() {
               </span>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#FDE68A]">
-              <span className="text-xs text-zinc-500 font-medium">Current Status</span>
+            <div className="flex items-center justify-between pt-2 border-t border-[#DECBB3]">
+              <span className="text-xs text-[#7A5E4B] font-medium">Current Status</span>
               <span className="flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                 <Clock className="w-3.5 h-3.5 text-amber-700 animate-pulse" />
                 <span>Verification Under Process</span>
@@ -537,16 +537,16 @@ export default function AstrologerRegisterPage() {
             </Link>
             <Link
               href="/login"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 font-bold text-xs transition-colors"
+              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#DECBB3] text-[#5A3E2B] font-bold text-xs transition-colors"
             >
               Astrologer Login
             </Link>
           </div>
 
-          <p className="text-[11px] text-zinc-400 text-center">
+          <p className="text-[11px] text-[#9C806C] text-center">
             Need assistance with your application? Contact our team at{' '}
-            <a href="mailto:astrowave.official999@gmail.com" className="text-amber-700 font-semibold underline">
-              astrowave.official999@gmail.com
+            <a href="mailto:astrotime.official999@gmail.com" className="text-amber-700 font-semibold underline">
+              astrotime.official999@gmail.com
             </a>
           </p>
         </div>
@@ -564,7 +564,7 @@ export default function AstrologerRegisterPage() {
         <div>
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 text-xs font-bold text-zinc-600 hover:text-zinc-900 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#6F5340] hover:text-[#3B2618] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Already applied? Go to Astrologer Login</span>
@@ -577,11 +577,11 @@ export default function AstrologerRegisterPage() {
             <Sparkles className="w-3.5 h-3.5 text-amber-700" />
             <span>Astrologer Verification & Onboarding</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
-            Become an AstroWave Astrologer
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#3B2618] tracking-tight">
+            Become an AstroTime Astrologer
           </h1>
-          <p className="text-sm sm:text-base text-zinc-600 max-w-xl mx-auto leading-relaxed">
-            Join AstroWave and connect with clients looking for trusted astrology and spiritual guidance.
+          <p className="text-sm sm:text-base text-[#6F5340] max-w-xl mx-auto leading-relaxed">
+            Join AstroTime and connect with clients looking for trusted astrology and spiritual guidance.
           </p>
         </div>
 
@@ -598,14 +598,14 @@ export default function AstrologerRegisterPage() {
           {/* ===================================================================== */}
           {/* 1. BASIC INFORMATION                                                  */}
           {/* ===================================================================== */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-6 sm:p-8 shadow-xs space-y-6">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#FDE68A]">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#DECBB3]">
               <div className="w-9 h-9 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-sm">
                 1
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900">Basic Information</h2>
-                <p className="text-xs text-zinc-500">Your personal identity and public practitioner portrait</p>
+                <h2 className="text-base font-bold text-[#3B2618]">Basic Information</h2>
+                <p className="text-xs text-[#7A5E4B]">Your personal identity and public practitioner portrait</p>
               </div>
             </div>
 
@@ -641,12 +641,12 @@ export default function AstrologerRegisterPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#78350F] border border-amber-300 font-bold text-xs transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
+                  className="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-[#4A2C18] border border-amber-300 font-bold text-xs transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
                 >
                   <Camera className="w-4 h-4 text-amber-700" />
                   <span>Upload Profile Photo *</span>
                 </button>
-                <p className="text-xs text-zinc-500 leading-tight">
+                <p className="text-xs text-[#7A5E4B] leading-tight">
                   Upload a clear portrait photo. This image will be shown on your astrologer card and call screens on the Seeker Portal once approved (.jpg or .png, max 5MB).
                 </p>
               </div>
@@ -655,17 +655,17 @@ export default function AstrologerRegisterPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Full Name */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Full Name (as on Government ID) <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <User className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <User className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Ramesh Chandra Sharma"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -673,7 +673,7 @@ export default function AstrologerRegisterPage() {
 
               {/* Display Name in App */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Display Name in App <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
@@ -683,26 +683,26 @@ export default function AstrologerRegisterPage() {
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder="e.g. Astro Ravi, Acharya Ramesh"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
-                <p className="text-[11px] text-zinc-400 mt-1">This name will be publicly visible to seekers.</p>
+                <p className="text-[11px] text-[#9C806C] mt-1">This name will be publicly visible to seekers.</p>
               </div>
 
               {/* Mobile Number */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Mobile Number (with WhatsApp/SMS) <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <span className="absolute left-3 text-xs font-bold text-zinc-500">+91</span>
+                  <span className="absolute left-3 text-xs font-bold text-[#7A5E4B]">+91</span>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="9876543210"
-                    className="w-full h-11 pl-12 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-12 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -710,17 +710,17 @@ export default function AstrologerRegisterPage() {
 
               {/* Email ID */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Email ID <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <Mail className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <Mail className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="astrologer@example.com"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -728,22 +728,22 @@ export default function AstrologerRegisterPage() {
 
               {/* Password for Astrologer Portal */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Create Astrologer Portal Password <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <Lock className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Create a secure password (min 6 characters)"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                     minLength={6}
                   />
                 </div>
-                <p className="text-[11px] text-zinc-400 mt-1">
+                <p className="text-[11px] text-[#9C806C] mt-1">
                   Used to access your Astrologer Command Center after application approval.
                 </p>
               </div>
@@ -753,14 +753,14 @@ export default function AstrologerRegisterPage() {
           {/* ===================================================================== */}
           {/* 2. ASTROLOGY SKILLS / EXPERTISE                                       */}
           {/* ===================================================================== */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-6 sm:p-8 shadow-xs space-y-4">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#FDE68A]">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 shadow-xs space-y-4">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#DECBB3]">
               <div className="w-9 h-9 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-sm">
                 2
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900">Your Areas of Expertise</h2>
-                <p className="text-xs text-zinc-500">Select all astrology and spiritual domains you practice (multi-select)</p>
+                <h2 className="text-base font-bold text-[#3B2618]">Your Areas of Expertise</h2>
+                <p className="text-xs text-[#7A5E4B]">Select all astrology and spiritual domains you practice (multi-select)</p>
               </div>
             </div>
 
@@ -775,13 +775,13 @@ export default function AstrologerRegisterPage() {
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                       isSelected
                         ? "bg-amber-100 text-amber-900 border-2 border-amber-400 shadow-xs scale-102"
-                        : "bg-zinc-50 text-zinc-600 border border-zinc-200 hover:border-amber-300"
+                        : "bg-[#EFE3D3] text-[#6F5340] border border-[#DECBB3] hover:border-amber-300"
                     }`}
                   >
                     {isSelected ? (
                       <CheckCircle2 className="w-4 h-4 text-amber-700 fill-amber-300" />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-zinc-300" />
+                      <div className="w-4 h-4 rounded-full border border-[#D4BFA6]" />
                     )}
                     <span>{skill}</span>
                   </button>
@@ -792,7 +792,7 @@ export default function AstrologerRegisterPage() {
             {/* Other Expertise Text Input */}
             {selectedSkills.includes("Other") && (
               <div className="pt-2 animate-in fade-in duration-200">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Please specify your expertise <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -800,7 +800,7 @@ export default function AstrologerRegisterPage() {
                   value={otherSkill}
                   onChange={(e) => setOtherSkill(e.target.value)}
                   placeholder="e.g. Nadi Astrology, KP System, Lal Kitab, Gemology"
-                  className="w-full h-11 px-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  className="w-full h-11 px-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                   required
                 />
               </div>
@@ -810,14 +810,14 @@ export default function AstrologerRegisterPage() {
           {/* ===================================================================== */}
           {/* 3. LANGUAGES                                                          */}
           {/* ===================================================================== */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-6 sm:p-8 shadow-xs space-y-4">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#FDE68A]">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 shadow-xs space-y-4">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#DECBB3]">
               <div className="w-9 h-9 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-sm">
                 3
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900">Languages You Are Comfortable With</h2>
-                <p className="text-xs text-zinc-500">Languages in which you can conduct live audio and chat consultations</p>
+                <h2 className="text-base font-bold text-[#3B2618]">Languages You Are Comfortable With</h2>
+                <p className="text-xs text-[#7A5E4B]">Languages in which you can conduct live audio and chat consultations</p>
               </div>
             </div>
 
@@ -832,13 +832,13 @@ export default function AstrologerRegisterPage() {
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                       isSelected
                         ? "bg-amber-100 text-amber-900 border-2 border-amber-400 shadow-xs scale-102"
-                        : "bg-zinc-50 text-zinc-600 border border-zinc-200 hover:border-amber-300"
+                        : "bg-[#EFE3D3] text-[#6F5340] border border-[#DECBB3] hover:border-amber-300"
                     }`}
                   >
                     {isSelected ? (
                       <CheckCircle2 className="w-4 h-4 text-amber-700 fill-amber-300" />
                     ) : (
-                      <div className="w-4 h-4 rounded-full border border-zinc-300" />
+                      <div className="w-4 h-4 rounded-full border border-[#D4BFA6]" />
                     )}
                     <span>{lang}</span>
                   </button>
@@ -849,7 +849,7 @@ export default function AstrologerRegisterPage() {
             {/* Other Language Text Input */}
             {selectedLanguages.includes("Other") && (
               <div className="pt-2 animate-in fade-in duration-200">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Please specify language <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -857,7 +857,7 @@ export default function AstrologerRegisterPage() {
                   value={otherLanguage}
                   onChange={(e) => setOtherLanguage(e.target.value)}
                   placeholder="e.g. Malayalam, Marathi, Bengali, Sanskrit"
-                  className="w-full h-11 px-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  className="w-full h-11 px-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                   required
                 />
               </div>
@@ -867,25 +867,25 @@ export default function AstrologerRegisterPage() {
           {/* ===================================================================== */}
           {/* 4. PROFESSIONAL VERIFICATION                                          */}
           {/* ===================================================================== */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-6 sm:p-8 shadow-xs space-y-5">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#FDE68A]">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#DECBB3]">
               <div className="w-9 h-9 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-sm">
                 4
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900">Professional Verification</h2>
-                <p className="text-xs text-zinc-500">Share your consultation background, experience and credentials</p>
+                <h2 className="text-base font-bold text-[#3B2618]">Professional Verification</h2>
+                <p className="text-xs text-[#7A5E4B]">Share your consultation background, experience and credentials</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Years of Experience */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Years of Experience <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <Calendar className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <Calendar className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="number"
                     min={0}
@@ -893,7 +893,7 @@ export default function AstrologerRegisterPage() {
                     value={yearsOfExperience}
                     onChange={(e) => setYearsOfExperience(e.target.value)}
                     placeholder="e.g. 8"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -901,24 +901,24 @@ export default function AstrologerRegisterPage() {
 
               {/* Current Location */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Current Location (City, State)
                 </label>
                 <div className="relative flex items-center">
-                  <MapPin className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <MapPin className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="e.g. Hyderabad, Telangana"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                   />
                 </div>
               </div>
 
               {/* Specializations */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Specializations / Focus Areas
                 </label>
                 <input
@@ -926,13 +926,13 @@ export default function AstrologerRegisterPage() {
                   value={specializations}
                   onChange={(e) => setSpecializations(e.target.value)}
                   placeholder="e.g. Marriage Matching, Career Guidance, Business Growth, Gemstone Remedies"
-                  className="w-full h-11 px-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  className="w-full h-11 px-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                 />
               </div>
 
               {/* Professional Bio / About You */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Professional Bio / About You <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -940,15 +940,15 @@ export default function AstrologerRegisterPage() {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Describe your background, lineage/parampara, study of astrological scriptures, and consultation philosophy..."
-                  className="w-full p-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  className="w-full p-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                   required
                 />
-                <p className="text-[11px] text-zinc-400 mt-1">This bio will be displayed on your verified practitioner profile.</p>
+                <p className="text-[11px] text-[#9C806C] mt-1">This bio will be displayed on your verified practitioner profile.</p>
               </div>
 
               {/* Consultation Experience */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Consultation Experience (Clients served, past platforms, ashram work)
                 </label>
                 <textarea
@@ -956,30 +956,30 @@ export default function AstrologerRegisterPage() {
                   value={consultationExperience}
                   onChange={(e) => setConsultationExperience(e.target.value)}
                   placeholder="e.g. Over 5,000+ Kundli consultations conducted across temple trust camps and private consultations..."
-                  className="w-full p-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  className="w-full p-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                 />
               </div>
 
               {/* Optional Intro Video Link */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Optional Introduction Video URL (YouTube, Drive, or Loom link)
                 </label>
                 <div className="relative flex items-center">
-                  <Video className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <Video className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="url"
                     value={introVideo}
                     onChange={(e) => setIntroVideo(e.target.value)}
                     placeholder="https://youtube.com/watch?v=..."
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                   />
                 </div>
               </div>
 
               {/* Optional Certificates Upload */}
               <div className="sm:col-span-2 space-y-2">
-                <label className="block text-xs font-semibold text-zinc-900">
+                <label className="block text-xs font-semibold text-[#3B2618]">
                   Optional Certificates / Awards / Gurukul Credentials
                 </label>
                 <input
@@ -993,7 +993,7 @@ export default function AstrologerRegisterPage() {
                 <button
                   type="button"
                   onClick={() => certInputRef.current?.click()}
-                  className="px-4 py-2 rounded-xl bg-zinc-50 hover:bg-zinc-100 border border-zinc-300 text-xs font-bold text-zinc-700 flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#D4BFA6] text-xs font-bold text-[#5A3E2B] flex items-center gap-2 cursor-pointer"
                 >
                   <Award className="w-4 h-4 text-amber-600" />
                   <span>Upload Certificates (PDF / Images)</span>
@@ -1003,7 +1003,7 @@ export default function AstrologerRegisterPage() {
                     {certificates.map((cert, idx) => (
                       <div
                         key={idx}
-                        className="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-amber-50/70 border border-amber-200"
+                        className="flex flex-col sm:flex-row sm:items-center gap-2 p-2.5 rounded-xl bg-amber-50/70 border border-[#DECBB3]"
                       >
                         <div className="flex items-center gap-2 min-w-0 flex-1">
                           <FileCheck className="w-4 h-4 text-amber-600 shrink-0" />
@@ -1019,12 +1019,12 @@ export default function AstrologerRegisterPage() {
                             );
                           }}
                           placeholder="Certificate Title (e.g. Jyotish Acharya)"
-                          className="h-8 px-2.5 rounded-lg border border-amber-300 bg-white text-xs text-zinc-900 focus:outline-none focus:border-amber-500 sm:w-56"
+                          className="h-8 px-2.5 rounded-lg border border-amber-300 bg-[#FBF6EE] text-xs text-[#3B2618] focus:outline-none focus:border-amber-500 sm:w-56"
                         />
                         <button
                           type="button"
                           onClick={() => setCertificates((prev) => prev.filter((_, i) => i !== idx))}
-                          className="text-zinc-400 hover:text-red-500 self-end sm:self-center p-1"
+                          className="text-[#9C806C] hover:text-red-500 self-end sm:self-center p-1"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -1039,25 +1039,25 @@ export default function AstrologerRegisterPage() {
           {/* ===================================================================== */}
           {/* 5. IDENTITY & KYC DOCUMENTS (MANDATORY)                               */}
           {/* ===================================================================== */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-6 sm:p-8 shadow-xs space-y-5">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#FDE68A]">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#DECBB3]">
               <div className="w-9 h-9 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-sm">
                 5
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900">Identity &amp; KYC Verification <span className="text-red-500">*</span></h2>
-                <p className="text-xs text-zinc-500">Mandatory government ID numbers and named KYC documents</p>
+                <h2 className="text-base font-bold text-[#3B2618]">Identity &amp; KYC Verification <span className="text-red-500">*</span></h2>
+                <p className="text-xs text-[#7A5E4B]">Mandatory government ID numbers and named KYC documents</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Aadhaar Number */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Aadhaar Number <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <CreditCard className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <CreditCard className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -1069,39 +1069,39 @@ export default function AstrologerRegisterPage() {
                       setAadhaarNumber(formatted);
                     }}
                     placeholder="1234 5678 9012"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs font-mono text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs font-mono text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
-                <p className="text-[11px] text-zinc-400 mt-1">12-digit Aadhaar Card number</p>
+                <p className="text-[11px] text-[#9C806C] mt-1">12-digit Aadhaar Card number</p>
               </div>
 
               {/* PAN Number */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   PAN Card Number <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <CreditCard className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <CreditCard className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     maxLength={10}
                     value={panNumber}
                     onChange={(e) => setPanNumber(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10))}
                     placeholder="ABCDE1234F"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs font-mono uppercase text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs font-mono uppercase text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
-                <p className="text-[11px] text-zinc-400 mt-1">10-character PAN (e.g. ABCDE1234F)</p>
+                <p className="text-[11px] text-[#9C806C] mt-1">10-character PAN (e.g. ABCDE1234F)</p>
               </div>
 
               {/* Mandatory KYC Documents Upload + Document Names */}
               <div className="sm:col-span-2 space-y-2.5 pt-1">
-                <label className="block text-xs font-semibold text-zinc-900">
+                <label className="block text-xs font-semibold text-[#3B2618]">
                   KYC Documents &amp; Document Names (Aadhaar Card / PAN Card) <span className="text-red-500">*</span>
                 </label>
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-[#7A5E4B]">
                   Upload your Aadhaar and PAN card scans/PDFs and enter the mandatory Document Name for each file.
                 </p>
                 <input
@@ -1126,17 +1126,17 @@ export default function AstrologerRegisterPage() {
                     {documents.map((doc, idx) => (
                       <div
                         key={idx}
-                        className="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2"
+                        className="p-3 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2 min-w-0">
                             <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span className="truncate text-xs font-semibold text-zinc-800">{doc.name}</span>
+                            <span className="truncate text-xs font-semibold text-[#3B2618]">{doc.name}</span>
                           </div>
                           <button
                             type="button"
                             onClick={() => setDocuments((prev) => prev.filter((_, i) => i !== idx))}
-                            className="text-zinc-400 hover:text-red-500 p-1"
+                            className="text-[#9C806C] hover:text-red-500 p-1"
                             title="Remove document"
                           >
                             <X className="w-4 h-4" />
@@ -1144,7 +1144,7 @@ export default function AstrologerRegisterPage() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                          <label className="text-[11px] font-bold text-zinc-700 shrink-0">
+                          <label className="text-[11px] font-bold text-[#5A3E2B] shrink-0">
                             Document Name <span className="text-red-500">*</span>:
                           </label>
                           <input
@@ -1158,7 +1158,7 @@ export default function AstrologerRegisterPage() {
                               );
                             }}
                             placeholder="e.g. Aadhaar Card, PAN Card, Bank Passbook"
-                            className="flex-1 h-9 px-3 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-900 focus:outline-none focus:border-amber-500"
+                            className="flex-1 h-9 px-3 rounded-lg border border-[#D4BFA6] bg-[#FBF6EE] text-xs text-[#3B2618] focus:outline-none focus:border-amber-500"
                           />
                           <div className="flex gap-1 flex-wrap">
                             {["Aadhaar Card", "PAN Card", "Bank Passbook"].map((preset) => (
@@ -1188,31 +1188,31 @@ export default function AstrologerRegisterPage() {
           {/* ===================================================================== */}
           {/* 6. BANK DETAILS FOR SETTLEMENT (MANDATORY)                            */}
           {/* ===================================================================== */}
-          <div className="bg-white rounded-3xl border border-[#FDE68A] p-6 sm:p-8 shadow-xs space-y-5">
-            <div className="flex items-center gap-3 pb-3 border-b border-[#FDE68A]">
+          <div className="bg-[#FBF6EE] rounded-3xl border border-[#DECBB3] p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="flex items-center gap-3 pb-3 border-b border-[#DECBB3]">
               <div className="w-9 h-9 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-800 font-bold text-sm">
                 6
               </div>
               <div>
-                <h2 className="text-base font-bold text-zinc-900">Bank Account Details <span className="text-red-500">*</span></h2>
-                <p className="text-xs text-zinc-500">Mandatory payout bank account for your consultation earnings</p>
+                <h2 className="text-base font-bold text-[#3B2618]">Bank Account Details <span className="text-red-500">*</span></h2>
+                <p className="text-xs text-[#7A5E4B]">Mandatory payout bank account for your consultation earnings</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Bank Name */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Bank Name <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <Landmark className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <Landmark className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
                     placeholder="e.g. State Bank of India, HDFC Bank"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -1220,17 +1220,17 @@ export default function AstrologerRegisterPage() {
 
               {/* Account Holder Name */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Account Holder Name <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <User className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <User className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     value={accountHolderName}
                     onChange={(e) => setAccountHolderName(e.target.value)}
                     placeholder="Exact name as on bank passbook"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -1238,11 +1238,11 @@ export default function AstrologerRegisterPage() {
 
               {/* Account Number */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Account Number <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <CreditCard className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <CreditCard className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     inputMode="numeric"
@@ -1250,7 +1250,7 @@ export default function AstrologerRegisterPage() {
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 20))}
                     placeholder="Enter 9-18 digit account number"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs font-mono text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs font-mono text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
@@ -1258,27 +1258,27 @@ export default function AstrologerRegisterPage() {
 
               {/* IFSC Code */}
               <div>
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   IFSC Code <span className="text-red-500">*</span>
                 </label>
                 <div className="relative flex items-center">
-                  <Landmark className="w-4 h-4 text-zinc-400 absolute left-3.5" />
+                  <Landmark className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                   <input
                     type="text"
                     maxLength={11}
                     value={ifscCode}
                     onChange={(e) => setIfscCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 11))}
                     placeholder="e.g. SBIN0001234"
-                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-zinc-200 text-xs font-mono uppercase text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs font-mono uppercase text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                     required
                   />
                 </div>
-                <p className="text-[11px] text-zinc-400 mt-1">11-character IFSC (e.g. HDFC0001234)</p>
+                <p className="text-[11px] text-[#9C806C] mt-1">11-character IFSC (e.g. HDFC0001234)</p>
               </div>
 
               {/* Optional UPI ID */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-zinc-900 mb-1">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
                   Optional UPI ID (for quick settlements)
                 </label>
                 <input
@@ -1286,23 +1286,23 @@ export default function AstrologerRegisterPage() {
                   value={upiId}
                   onChange={(e) => setUpiId(e.target.value)}
                   placeholder="e.g. yourname@okicici"
-                  className="w-full h-11 px-4 rounded-xl border border-zinc-200 text-xs text-zinc-900 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  className="w-full h-11 px-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                 />
               </div>
             </div>
 
             {/* Declaration Checkbox */}
-            <div className="pt-4 border-t border-[#FDE68A]">
+            <div className="pt-4 border-t border-[#DECBB3]">
               <label className="flex items-start gap-3 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={isConfirmed}
                   onChange={(e) => setIsConfirmed(e.target.checked)}
-                  className="w-4 h-4 rounded mt-0.5 text-amber-600 focus:ring-amber-500 border-zinc-300"
+                  className="w-4 h-4 rounded mt-0.5 text-amber-600 focus:ring-amber-500 border-[#D4BFA6]"
                   required
                 />
-                <span className="text-xs text-zinc-700 leading-snug">
-                  <strong>I confirm that all KYC, Aadhaar, PAN, bank account, and professional details provided by me are accurate and complete.</strong> I agree to undergo practitioner credential verification and abide by AstroWave's ethical consultation standards.
+                <span className="text-xs text-[#5A3E2B] leading-snug">
+                  <strong>I confirm that all KYC, Aadhaar, PAN, bank account, and professional details provided by me are accurate and complete.</strong> I agree to undergo practitioner credential verification and abide by AstroTime's ethical consultation standards.
                 </span>
               </label>
             </div>
@@ -1329,8 +1329,8 @@ export default function AstrologerRegisterPage() {
                 </div>
               )}
             </button>
-            <p className="text-[11px] text-zinc-500 text-center mt-2.5">
-              🔒 Submitting this form creates a verification application in SUBMITTED status. Your profile will become publicly visible on AstroWave upon Admin approval.
+            <p className="text-[11px] text-[#7A5E4B] text-center mt-2.5">
+              🔒 Submitting this form creates a verification application in SUBMITTED status. Your profile will become publicly visible on AstroTime upon Admin approval.
             </p>
           </div>
         </form>

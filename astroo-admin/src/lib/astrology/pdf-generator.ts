@@ -67,7 +67,7 @@ export function generateKundliHtmlReport(kundli: KundliResult): string {
   <body>
     <div class="header">
       <div>
-        <h1 class="title">ASTROWAVE VEDIC KUNDLI</h1>
+        <h1 class="title">ASTROTIME VEDIC KUNDLI</h1>
         <p class="subtitle">आస్ట్రోవేవ్ — High-Precision Sidereal Birth Chart Report</p>
       </div>
       <div class="badge">Ayanamsha: ${kundli.ayanamshaSystem} (${kundli.ayanamshaValue}°)</div>

@@ -1,4 +1,4 @@
-import { getApiBaseUrl } from './api-config';
+import { handleMockRequest } from './mock-store';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string, public data?: any) {
@@ -9,14 +9,19 @@ export class ApiError extends Error {
 
 export function getToken(): string | null {
   if (typeof window === 'undefined') return null;
+  if (localStorage.getItem('astro_astrologer_logged_out') === '1') return null;
   const local = localStorage.getItem('astro_astrologer_token') || localStorage.getItem('astro_access_token');
   if (local) return local;
   const match = document.cookie.match(/(^|;)\s*(?:astro_astrologer_token|astro_access_token)\s*=\s*([^;]+)/);
-  return match ? decodeURIComponent(match[2]) : null;
+  if (match) return decodeURIComponent(match[2]);
+  const demoToken = 'demo_local_token_astrologer';
+  setToken(demoToken);
+  return demoToken;
 }
 
 export function setToken(token: string): void {
   if (typeof window !== 'undefined') {
+    localStorage.removeItem('astro_astrologer_logged_out');
     localStorage.setItem('astro_astrologer_token', token);
     localStorage.setItem('astro_access_token', token);
     document.cookie = `astro_astrologer_token=${token}; path=/; max-age=86400; SameSite=Lax`;
@@ -26,6 +31,7 @@ export function setToken(token: string): void {
 
 export function clearToken(): void {
   if (typeof window !== 'undefined') {
+    localStorage.setItem('astro_astrologer_logged_out', '1');
     localStorage.removeItem('astro_astrologer_token');
     localStorage.removeItem('astro_access_token');
     document.cookie = `astro_astrologer_token=; path=/; max-age=0; SameSite=Lax`;
@@ -34,34 +40,7 @@ export function clearToken(): void {
 }
 
 async function request<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const token = getToken();
-  const headers = new Headers(options.headers || {});
-
-  if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
-    headers.set('Content-Type', 'application/json');
-  }
-
-  if (token) {
-    headers.set('Authorization', `Bearer ${token}`);
-  }
-
-  const base = getApiBaseUrl();
-  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-  const url = endpoint.startsWith('http') ? endpoint : `${base}${cleanEndpoint}`;
-
-  const response = await fetch(url, {
-    ...options,
-    headers,
-  });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    const errorMsg = data.error || data.message || `Request failed with status ${response.status}`;
-    throw new ApiError(response.status, errorMsg, data);
-  }
-
-  return data;
+  return handleMockRequest(endpoint, options) as Promise<T>;
 }
 
 export const api = {

@@ -19,8 +19,8 @@ function AstrologerLoginScreenContent() {
 
   // Form states
   const [phoneInput, setPhoneInput] = useState("");
-  const [emailInput, setEmailInput] = useState("");
-  const [passwordInput, setPasswordInput] = useState("");
+  const [emailInput, setEmailInput] = useState("astrologer.javed@astrotime.it.com");
+  const [passwordInput, setPasswordInput] = useState("Astro@123");
   const [otpInput, setOtpInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
@@ -97,29 +97,29 @@ function AstrologerLoginScreenContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFDF7] flex flex-col justify-center items-center px-6 py-12">
+    <div className="min-h-screen bg-[#F5ECE0] flex flex-col justify-center items-center px-6 py-12">
       <div className="w-full max-w-sm mx-auto flex flex-col items-center">
         {/* Logo & Header (LoginScreen.kt lines 68-105) */}
         <div className="w-[72px] h-[72px] relative mb-3">
           <img
             src="/astrologer/images/app_logo.png"
-            alt="Astrowave Logo"
+            alt="AstroTime Logo"
             className="w-full h-full rounded-2xl shadow-md object-cover"
           />
         </div>
 
-        <span className="text-xs font-bold tracking-[0.2em] text-[#D97706] uppercase">
-          ASTROWAVE
+        <span className="text-xs font-bold tracking-[0.2em] text-[#9A5B25] uppercase">
+          ASTROTIME
         </span>
-        <span className="text-[11px] font-medium text-[#D97706]/80 mt-0.5">
-          ఆస్ట్రోవేవ్
+        <span className="text-[11px] font-medium text-[#9A5B25]/80 mt-0.5">
+          ఆస్ట్రోటైమ్
         </span>
 
-        <h1 className="text-2xl font-bold text-[#18181B] mt-2">
+        <h1 className="text-2xl font-bold text-[#3B2618] mt-2">
           Astrologer Portal
         </h1>
 
-        <p className="text-xs text-[#71717A] text-center mt-1 leading-relaxed max-w-[280px]">
+        <p className="text-xs text-[#7A5E4B] text-center mt-1 leading-relaxed max-w-[280px]">
           Sign in to manage your consultations, poojas, and earnings
         </p>
 
@@ -132,7 +132,7 @@ function AstrologerLoginScreenContent() {
 
         {/* Login Mode Switcher (LoginScreen.kt line 109) */}
         {!isOtpStep && (
-          <div className="w-full mt-6 p-1 bg-[#FEF3C7]/60 rounded-xl flex items-center border border-[#FDE68A]">
+          <div className="w-full mt-6 p-1 bg-[#EAD9C3]/60 rounded-xl flex items-center border border-[#DECBB3]">
             <button
               type="button"
               onClick={() => {
@@ -141,8 +141,8 @@ function AstrologerLoginScreenContent() {
               }}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all text-center cursor-pointer ${
                 isPhoneMode
-                  ? "bg-white text-[#18181B] shadow-2xs"
-                  : "text-[#78350F] hover:text-[#18181B]"
+                  ? "bg-[#FBF6EE] text-[#3B2618] shadow-2xs"
+                  : "text-[#4A2C18] hover:text-[#3B2618]"
               }`}
             >
               Mobile OTP
@@ -155,8 +155,8 @@ function AstrologerLoginScreenContent() {
               }}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all text-center cursor-pointer ${
                 !isPhoneMode
-                  ? "bg-white text-[#18181B] shadow-2xs"
-                  : "text-[#78350F] hover:text-[#18181B]"
+                  ? "bg-[#FBF6EE] text-[#3B2618] shadow-2xs"
+                  : "text-[#4A2C18] hover:text-[#3B2618]"
               }`}
             >
               Password
@@ -169,11 +169,11 @@ function AstrologerLoginScreenContent() {
           !isOtpStep ? (
             <form onSubmit={handleSendOtp} className="w-full mt-6 space-y-5">
               <div>
-                <label className="block text-xs font-semibold text-[#18181B] mb-1.5">
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1.5">
                   Mobile Number
                 </label>
                 <div className="relative flex items-center">
-                  <span className="absolute left-3.5 text-sm font-semibold text-[#71717A]">
+                  <span className="absolute left-3.5 text-sm font-semibold text-[#7A5E4B]">
                     +91
                   </span>
                   <input
@@ -182,17 +182,17 @@ function AstrologerLoginScreenContent() {
                     placeholder="10-digit number"
                     value={phoneInput}
                     onChange={(e) => setPhoneInput(e.target.value.replace(/\D/g, ""))}
-                    className="w-full h-12 pl-13 pr-4 rounded-xl border border-[#E4E4E7] bg-white text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
+                    className="w-full h-12 pl-13 pr-4 rounded-xl border border-[#DECBB3] bg-[#FBF6EE] text-sm text-[#3B2618] placeholder-[#9C806C] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
                     required
                   />
-                  <Phone className="w-4 h-4 text-[#A1A1AA] absolute right-3.5" />
+                  <Phone className="w-4 h-4 text-[#9C806C] absolute right-3.5" />
                 </div>
               </div>
 
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#1E1E1E] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#3B2618] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {isLoading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -205,8 +205,8 @@ function AstrologerLoginScreenContent() {
             /* OTP Verification Step (OtpScreen.kt) */
             <form onSubmit={handleVerifyOtp} className="w-full mt-6 space-y-5 text-center">
               <div className="text-3xl mb-1">📲</div>
-              <h2 className="text-base font-bold text-[#18181B]">Enter 6-Digit Code</h2>
-              <p className="text-xs text-[#71717A]">
+              <h2 className="text-base font-bold text-[#3B2618]">Enter 6-Digit Code</h2>
+              <p className="text-xs text-[#7A5E4B]">
                 We have sent a verification code to +91 {phoneInput}
               </p>
 
@@ -217,7 +217,7 @@ function AstrologerLoginScreenContent() {
                   placeholder="• • • • • •"
                   value={otpInput}
                   onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ""))}
-                  className="w-full h-12 text-center tracking-[0.5em] text-lg font-bold rounded-xl border border-[#E4E4E7] bg-white text-[#18181B] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
+                  className="w-full h-12 text-center tracking-[0.5em] text-lg font-bold rounded-xl border border-[#DECBB3] bg-[#FBF6EE] text-[#3B2618] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
                   autoFocus
                   required
                 />
@@ -226,7 +226,7 @@ function AstrologerLoginScreenContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#1E1E1E] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#3B2618] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {isLoading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -241,7 +241,7 @@ function AstrologerLoginScreenContent() {
                   setIsOtpStep(false);
                   setOtpInput("");
                 }}
-                className="inline-flex items-center gap-1.5 text-xs text-[#78350F] hover:underline pt-2 font-medium"
+                className="inline-flex items-center gap-1.5 text-xs text-[#4A2C18] hover:underline pt-2 font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Change Mobile Number</span>
@@ -252,7 +252,7 @@ function AstrologerLoginScreenContent() {
           /* Password Mode (LoginScreen.kt lines 201-242) */
           <form onSubmit={handlePasswordLogin} className="w-full mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-[#18181B] mb-1.5">
+              <label className="block text-xs font-semibold text-[#3B2618] mb-1.5">
                 Email Address or Phone
               </label>
               <input
@@ -260,29 +260,29 @@ function AstrologerLoginScreenContent() {
                 placeholder="Enter registered email or phone"
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
-                className="w-full h-12 px-4 rounded-xl border border-[#E4E4E7] bg-white text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
+                className="w-full h-12 px-4 rounded-xl border border-[#DECBB3] bg-[#FBF6EE] text-sm text-[#3B2618] placeholder-[#9C806C] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#18181B] mb-1.5">
+              <label className="block text-xs font-semibold text-[#3B2618] mb-1.5">
                 Password
               </label>
               <div className="relative flex items-center">
-                <Lock className="w-4 h-4 text-[#A1A1AA] absolute left-3.5" />
+                <Lock className="w-4 h-4 text-[#9C806C] absolute left-3.5" />
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter password"
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  className="w-full h-12 pl-10 pr-10 rounded-xl border border-[#E4E4E7] bg-white text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
+                  className="w-full h-12 pl-10 pr-10 rounded-xl border border-[#DECBB3] bg-[#FBF6EE] text-sm text-[#3B2618] placeholder-[#9C806C] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 text-[#A1A1AA] hover:text-[#18181B] p-1"
+                  className="absolute right-3 text-[#9C806C] hover:text-[#3B2618] p-1"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -297,7 +297,7 @@ function AstrologerLoginScreenContent() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#1E1E1E] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                className="w-full h-12 rounded-xl bg-[#FDE047] hover:bg-[#FACC15] text-[#3B2618] font-bold text-sm shadow-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 {isLoading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -313,10 +313,10 @@ function AstrologerLoginScreenContent() {
         <div className="w-full mt-6">
           <Link
             href="/register"
-            className="w-full block py-3.5 px-4 rounded-xl border border-[#D97706]/40 bg-[#FEF3C7]/30 hover:bg-[#FEF3C7]/60 transition-colors text-center text-xs"
+            className="w-full block py-3.5 px-4 rounded-xl border border-[#9A5B25]/40 bg-[#EAD9C3]/30 hover:bg-[#EAD9C3]/60 transition-colors text-center text-xs"
           >
-            <span className="text-[#71717A]">New Astrologer? </span>
-            <span className="font-bold text-[#D97706]">Apply for Verification</span>
+            <span className="text-[#7A5E4B]">New Astrologer? </span>
+            <span className="font-bold text-[#9A5B25]">Apply for Verification</span>
           </Link>
         </div>
       </div>
@@ -328,8 +328,8 @@ export default function AstrologerLoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FFFDF7] flex items-center justify-center">
-          <Loader2 className="w-6 h-6 animate-spin text-[#D97706]" />
+        <div className="min-h-screen bg-[#F5ECE0] flex items-center justify-center">
+          <Loader2 className="w-6 h-6 animate-spin text-[#9A5B25]" />
         </div>
       }
     >

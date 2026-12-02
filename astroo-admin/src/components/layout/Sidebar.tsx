@@ -138,11 +138,11 @@ export function Sidebar({ className, isMobileOpen, onClose }: { className?: stri
           <Link href="/" className="flex items-center gap-2.5 px-4 mb-4">
             <img
               src="/admin/logo.png"
-              alt="Astrowave Logo"
+              alt="AstroTime Logo"
               className="h-8 w-8 rounded-lg object-cover shadow-xs border border-amber-300 bg-[#FFE814]"
             />
             <h2 className="text-lg font-bold tracking-tight text-primary">
-              ASTROWAVE ADMIN
+              ASTROTIME ADMIN
             </h2>
           </Link>
           {isMobileOpen && onClose && (
@@ -176,7 +176,7 @@ export function Sidebar({ className, isMobileOpen, onClose }: { className?: stri
                   <item.icon className={cn("h-4 w-4 shrink-0", isActive ? "text-primary-foreground" : "text-muted-foreground")} />
                   <span className="truncate">{item.title}</span>
                   {isVerificationItem && pendingCount > 0 && (
-                    <span className="ml-auto px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500 text-white animate-pulse">
+                    <span className="ml-auto px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] animate-pulse">
                       {pendingCount}
                     </span>
                   )}

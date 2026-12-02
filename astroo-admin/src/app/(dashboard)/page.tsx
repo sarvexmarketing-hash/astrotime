@@ -92,7 +92,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">Welcome to the Astrowave Admin Portal.</p>
+        <p className="text-muted-foreground">Welcome to the AstroTime Admin Portal.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -189,7 +189,7 @@ export default function DashboardPage() {
               <CardTitle>Revenue Overview</CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">Last 7 days consultation & platform turnover</p>
             </div>
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-[#DECBB3]">
               Live Database
             </span>
           </CardHeader>
@@ -249,10 +249,10 @@ export default function DashboardPage() {
                               isSuccess
                                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                 : isActive
-                                ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                                ? 'bg-amber-50 text-amber-700 border border-[#DECBB3]'
                                 : isCancelled
                                 ? 'bg-red-50 text-red-600 border border-red-200'
-                                : 'bg-zinc-100 text-zinc-600'
+                                : 'bg-[#EAD9C3] text-[#6F5340]'
                             }`}
                           >
                             {tx.state}

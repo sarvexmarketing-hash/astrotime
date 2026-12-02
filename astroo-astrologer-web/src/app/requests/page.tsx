@@ -88,11 +88,11 @@ export default function ConsultationRequestsPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-[#D97706] tracking-tight flex items-center gap-2">
-          <MessageSquare className="h-6 w-6 text-[#D97706]" />
+        <h1 className="text-2xl font-black text-[#9A5B25] tracking-tight flex items-center gap-2">
+          <MessageSquare className="h-6 w-6 text-[#9A5B25]" />
           <span>Consultation Requests Queue</span>
         </h1>
-        <p className="text-xs text-[#71717A] mt-1 font-medium">Incoming live chat, voice call, and video requests from seekers</p>
+        <p className="text-xs text-[#7A5E4B] mt-1 font-medium">Incoming live chat, voice call, and video requests from seekers</p>
       </div>
 
       {/* Realtime Live Active Notification */}
@@ -103,16 +103,16 @@ export default function ConsultationRequestsPage() {
               <span className="h-2 w-2 rounded-full bg-slate-950 animate-ping" />
               Incoming Live Request!
             </span>
-            <span className="text-xs text-[#B45309] font-black">₹{incomingRequest.ratePerMinute}/min</span>
+            <span className="text-xs text-[#854D1E] font-black">₹{incomingRequest.ratePerMinute}/min</span>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="h-14 w-14 rounded-2xl bg-amber-100 text-[#D97706] flex items-center justify-center shrink-0 border border-[#FDE68A]">
+            <div className="h-14 w-14 rounded-2xl bg-amber-100 text-[#9A5B25] flex items-center justify-center shrink-0 border border-[#DECBB3]">
               {incomingRequest.type === 'video' ? <Video className="h-7 w-7" /> : incomingRequest.type === 'chat' ? <MessageSquare className="h-7 w-7" /> : <Phone className="h-7 w-7" />}
             </div>
             <div>
-              <h3 className="text-lg font-black text-[#18181B]">{incomingRequest.customerName}</h3>
-              <p className="text-xs text-[#71717A]">Requested a live {incomingRequest.type} consultation</p>
+              <h3 className="text-lg font-black text-[#3B2618]">{incomingRequest.customerName}</h3>
+              <p className="text-xs text-[#7A5E4B]">Requested a live {incomingRequest.type} consultation</p>
             </div>
           </div>
 
@@ -132,7 +132,7 @@ export default function ConsultationRequestsPage() {
 
             <button
               onClick={clearIncomingRequest}
-              className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#3F3F46] font-bold text-xs cursor-pointer border border-slate-200"
+              className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#5A3E2B] font-bold text-xs cursor-pointer border border-slate-200"
             >
               Decline
             </button>
@@ -141,25 +141,25 @@ export default function ConsultationRequestsPage() {
       )}
 
       {/* Pending Queue List */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#FDE68A] shadow-xs space-y-6">
-        <h2 className="text-base font-black text-[#D97706] border-b border-[#FDE68A] pb-3">Waiting Queue</h2>
+      <div className="bg-[#FBF6EE] rounded-3xl p-6 sm:p-8 border border-[#DECBB3] shadow-xs space-y-6">
+        <h2 className="text-base font-black text-[#9A5B25] border-b border-[#DECBB3] pb-3">Waiting Queue</h2>
 
         {isLoading ? (
           <div className="py-12 flex justify-center">
-            <Loader2 className="h-8 w-8 animate-spin text-[#D97706]" />
+            <Loader2 className="h-8 w-8 animate-spin text-[#9A5B25]" />
           </div>
         ) : pendingConsultations.length > 0 ? (
-          <div className="divide-y divide-[#FDE68A]/60">
+          <div className="divide-y divide-[#DECBB3]/60">
             {pendingConsultations.map((c) => (
               <div key={c.id} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-xl bg-[#FEF9C3] border border-[#FDE68A] text-[#D97706] flex items-center justify-center shrink-0">
+                  <div className="h-10 w-10 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] text-[#9A5B25] flex items-center justify-center shrink-0">
                     {c.type === 'chat' ? <MessageSquare className="h-5 w-5" /> : c.type === 'video' ? <Video className="h-5 w-5" /> : <Phone className="h-5 w-5" />}
                   </div>
                   <div>
-                    <h4 className="text-sm font-black text-[#18181B]">{c.customer_name || 'Customer'}</h4>
-                    <p className="text-xs text-[#71717A]">
-                      {c.type.toUpperCase()} • Requested {new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • <span className="font-bold text-[#B45309]">₹{c.rate_per_minute}/min</span>
+                    <h4 className="text-sm font-black text-[#3B2618]">{c.customer_name || 'Customer'}</h4>
+                    <p className="text-xs text-[#7A5E4B]">
+                      {c.type.toUpperCase()} • Requested {new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} • <span className="font-bold text-[#854D1E]">₹{c.rate_per_minute}/min</span>
                     </p>
                   </div>
                 </div>
@@ -178,9 +178,9 @@ export default function ConsultationRequestsPage() {
             ))}
           </div>
         ) : (
-          <div className="py-12 text-center text-[#71717A] text-xs space-y-2">
+          <div className="py-12 text-center text-[#7A5E4B] text-xs space-y-2">
             <Users className="h-8 w-8 mx-auto text-[#A16207]" />
-            <p className="text-[#18181B] font-bold text-sm">No Pending Requests</p>
+            <p className="text-[#3B2618] font-bold text-sm">No Pending Requests</p>
             <p>Your queue is clear. New incoming consultation requests will pop up automatically.</p>
           </div>
         )}

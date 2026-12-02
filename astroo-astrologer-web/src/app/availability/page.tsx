@@ -146,11 +146,11 @@ export default function AvailabilityPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div>
-        <h1 className="text-2xl font-black text-[#D97706] flex items-center gap-2">
-          <Clock className="w-7 h-7 text-[#D97706]" />
+        <h1 className="text-2xl font-black text-[#9A5B25] flex items-center gap-2">
+          <Clock className="w-7 h-7 text-[#9A5B25]" />
           Availability & Service Rates
         </h1>
-        <p className="text-[#71717A] text-sm mt-1 font-medium">
+        <p className="text-[#7A5E4B] text-sm mt-1 font-medium">
           Manage your live broadcast status, per-minute consultation charges, languages, and consultation domains.
         </p>
       </div>
@@ -169,7 +169,7 @@ export default function AvailabilityPage() {
       )}
 
       {/* Online / Offline Quick Toggle Banner */}
-      <div className="p-6 rounded-2xl bg-white border border-[#FDE68A] shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="p-6 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${isOnline ? "bg-emerald-100 text-[#15803D] border border-emerald-200" : "bg-slate-100 text-slate-400 border border-slate-200"}`}>
             <Radio className={`w-7 h-7 ${isOnline ? "animate-pulse" : ""}`} />
@@ -177,9 +177,9 @@ export default function AvailabilityPage() {
           <div>
             <div className="flex items-center gap-2">
               <span className={`w-3 h-3 rounded-full ${isOnline ? "bg-emerald-500 shadow-sm" : "bg-slate-400"}`}></span>
-              <h2 className="text-lg font-black text-[#18181B]">Status: {isOnline ? "Broadcasting Online" : "Currently Offline"}</h2>
+              <h2 className="text-lg font-black text-[#3B2618]">Status: {isOnline ? "Broadcasting Online" : "Currently Offline"}</h2>
             </div>
-            <p className="text-xs text-[#71717A] mt-0.5">
+            <p className="text-xs text-[#7A5E4B] mt-0.5">
               {isOnline
                 ? "Seekers can call or chat with you right now. Ensure your browser stays open."
                 : "You will not receive any incoming chat or call requests until switched online."}
@@ -202,22 +202,22 @@ export default function AvailabilityPage() {
       {/* Rate & Expertise Configuration Form */}
       <form onSubmit={handleSaveRatesAndExpertise} className="space-y-6">
         {/* Per Minute Rate */}
-        <div className="p-6 rounded-2xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
+        <div className="p-6 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-[#D97706]">
+            <div className="w-10 h-10 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[#9A5B25]">
               <DollarSign className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black text-[#D97706]">Per-Minute Consultation Rate</h2>
-              <p className="text-xs text-[#71717A]">Continuous authoritative billing tick charges customers every 60 seconds.</p>
+              <h2 className="text-base font-black text-[#9A5B25]">Per-Minute Consultation Rate</h2>
+              <p className="text-xs text-[#7A5E4B]">Continuous authoritative billing tick charges customers every 60 seconds.</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-bold text-[#18181B] mb-2">Rate (₹ per minute)</label>
+              <label className="block text-xs font-bold text-[#3B2618] mb-2">Rate (₹ per minute)</label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#71717A] font-bold">₹</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7A5E4B] font-bold">₹</span>
                 <input
                   type="number"
                   min="5"
@@ -226,30 +226,30 @@ export default function AvailabilityPage() {
                   value={perMinuteRate}
                   onChange={(e) => setPerMinuteRate(Number(e.target.value))}
                   required
-                  className="w-full pl-9 pr-4 py-3 bg-[#FFFDF7] border border-[#FDE68A] rounded-xl text-[#18181B] font-bold text-lg focus:outline-none focus:border-[#D97706] transition-colors"
+                  className="w-full pl-9 pr-4 py-3 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl text-[#3B2618] font-bold text-lg focus:outline-none focus:border-[#9A5B25] transition-colors"
                 />
               </div>
               <p className="text-[11px] text-[#A16207] mt-1">Recommended range: ₹15 – ₹100 per minute.</p>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FFFDF7] border border-[#FDE68A] flex flex-col justify-center">
-              <span className="text-xs text-[#71717A]">Your Net Earnings (80% after 20% platform fee):</span>
+            <div className="p-4 rounded-xl bg-[#F5ECE0] border border-[#DECBB3] flex flex-col justify-center">
+              <span className="text-xs text-[#7A5E4B]">Your Net Earnings (80% after 20% platform fee):</span>
               <span className="text-xl font-black text-[#15803D] mt-1">₹{(perMinuteRate * 0.8).toFixed(2)} / min</span>
-              <span className="text-[11px] text-[#71717A] mt-0.5">₹{(perMinuteRate * 0.8 * 15).toFixed(0)} for a 15-minute consultation</span>
+              <span className="text-[11px] text-[#7A5E4B] mt-0.5">₹{(perMinuteRate * 0.8 * 15).toFixed(0)} for a 15-minute consultation</span>
             </div>
           </div>
         </div>
 
         {/* Consultation Channels Selection */}
-        <div className="p-6 rounded-2xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
+        <div className="p-6 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-[#D97706]">
+              <div className="w-10 h-10 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[#9A5B25]">
                 <Radio className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-black text-[#D97706]">Consultation Channels</h2>
-                <p className="text-xs text-[#71717A]">Choose whether you accept live chat, audio/video calls, or both.</p>
+                <h2 className="text-base font-black text-[#9A5B25]">Consultation Channels</h2>
+                <p className="text-xs text-[#7A5E4B]">Choose whether you accept live chat, audio/video calls, or both.</p>
               </div>
             </div>
             {!isChatEnabled && isCallEnabled ? (
@@ -268,12 +268,12 @@ export default function AvailabilityPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <label className={`p-4 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${isChatEnabled ? 'bg-amber-50/70 border-amber-300' : 'bg-zinc-50 border-zinc-200 opacity-60'}`}>
+            <label className={`p-4 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${isChatEnabled ? 'bg-amber-50/70 border-amber-300' : 'bg-[#EFE3D3] border-[#DECBB3] opacity-60'}`}>
               <div className="flex items-center gap-3">
                 <span className="text-2xl">💬</span>
                 <div>
-                  <span className="font-bold text-sm block text-zinc-900">Live Chat Consultations</span>
-                  <span className="text-xs text-zinc-500">Allow seekers to message and chat with you</span>
+                  <span className="font-bold text-sm block text-[#3B2618]">Live Chat Consultations</span>
+                  <span className="text-xs text-[#7A5E4B]">Allow seekers to message and chat with you</span>
                 </div>
               </div>
               <input
@@ -284,12 +284,12 @@ export default function AvailabilityPage() {
               />
             </label>
 
-            <label className={`p-4 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${isCallEnabled ? 'bg-amber-50/70 border-amber-300' : 'bg-zinc-50 border-zinc-200 opacity-60'}`}>
+            <label className={`p-4 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${isCallEnabled ? 'bg-amber-50/70 border-amber-300' : 'bg-[#EFE3D3] border-[#DECBB3] opacity-60'}`}>
               <div className="flex items-center gap-3">
                 <span className="text-2xl">📞</span>
                 <div>
-                  <span className="font-bold text-sm block text-zinc-900">Voice & Video Calls</span>
-                  <span className="text-xs text-zinc-500">Allow seekers to initiate audio/video calls</span>
+                  <span className="font-bold text-sm block text-[#3B2618]">Voice & Video Calls</span>
+                  <span className="text-xs text-[#7A5E4B]">Allow seekers to initiate audio/video calls</span>
                 </div>
               </div>
               <input
@@ -303,14 +303,14 @@ export default function AvailabilityPage() {
         </div>
 
         {/* Specializations */}
-        <div className="p-6 rounded-2xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
+        <div className="p-6 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-[#D97706]">
+            <div className="w-10 h-10 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[#9A5B25]">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black text-[#D97706]">Astrology Disciplines & Expertise</h2>
-              <p className="text-xs text-[#71717A]">Select the domains you actively advise clients in.</p>
+              <h2 className="text-base font-black text-[#9A5B25]">Astrology Disciplines & Expertise</h2>
+              <p className="text-xs text-[#7A5E4B]">Select the domains you actively advise clients in.</p>
             </div>
           </div>
 
@@ -324,8 +324,8 @@ export default function AvailabilityPage() {
                   onClick={() => toggleSpecialization(spec)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                     isSelected
-                      ? "bg-[#FEF08A] border-[#D97706] text-[#78350F] shadow-xs"
-                      : "bg-[#FFFDF7] border-[#FDE68A] text-[#71717A] hover:border-[#D97706] hover:text-[#18181B]"
+                      ? "bg-[#FEF08A] border-[#9A5B25] text-[#4A2C18] shadow-xs"
+                      : "bg-[#F5ECE0] border-[#DECBB3] text-[#7A5E4B] hover:border-[#9A5B25] hover:text-[#3B2618]"
                   }`}
                 >
                   {isSelected && <span className="mr-1.5 font-bold">✓</span>}
@@ -337,14 +337,14 @@ export default function AvailabilityPage() {
         </div>
 
         {/* Languages */}
-        <div className="p-6 rounded-2xl bg-white border border-[#FDE68A] shadow-xs space-y-4">
+        <div className="p-6 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xs space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-[#D97706]">
+            <div className="w-10 h-10 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[#9A5B25]">
               <Languages className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black text-[#D97706]">Languages You Speak</h2>
-              <p className="text-xs text-[#71717A]">Clients filter astrologers by language preference.</p>
+              <h2 className="text-base font-black text-[#9A5B25]">Languages You Speak</h2>
+              <p className="text-xs text-[#7A5E4B]">Clients filter astrologers by language preference.</p>
             </div>
           </div>
 
@@ -358,8 +358,8 @@ export default function AvailabilityPage() {
                   onClick={() => toggleLanguage(lang)}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                     isSelected
-                      ? "bg-[#FEF08A] border-[#D97706] text-[#78350F] shadow-xs"
-                      : "bg-[#FFFDF7] border-[#FDE68A] text-[#71717A] hover:border-[#D97706] hover:text-[#18181B]"
+                      ? "bg-[#FEF08A] border-[#9A5B25] text-[#4A2C18] shadow-xs"
+                      : "bg-[#F5ECE0] border-[#DECBB3] text-[#7A5E4B] hover:border-[#9A5B25] hover:text-[#3B2618]"
                   }`}
                 >
                   {isSelected && <span className="mr-1.5 font-bold">✓</span>}

@@ -47,7 +47,7 @@ export default function GlobalCallListener() {
               </button>
               <button
                 onClick={() => dismissWaitingSeeker(waitingSeekers[0].consultationId)}
-                className="p-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-lg text-amber-300 hover:text-white hover:bg-[#FBF6EE]/10 transition-colors"
                 title="Dismiss"
               >
                 <X className="h-4 w-4" />

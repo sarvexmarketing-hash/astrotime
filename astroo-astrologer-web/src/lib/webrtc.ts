@@ -1,11 +1,10 @@
 import { api } from './api-client';
-import { Socket } from 'socket.io-client';
 
 export interface WebRTCConnectionOptions {
   consultationId: string;
   sessionId: string;
   type: 'voice' | 'video';
-  socket: Socket;
+  socket: any;
   isInitiator: boolean;
   onRemoteStream: (stream: MediaStream) => void;
   onConnectionStateChange?: (state: RTCPeerConnectionState) => void;

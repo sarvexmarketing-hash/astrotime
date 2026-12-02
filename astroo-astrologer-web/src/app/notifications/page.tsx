@@ -67,11 +67,11 @@ export default function AstrologerNotificationsPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#D97706] flex items-center gap-2">
+          <h1 className="text-2xl font-bold text-[#9A5B25] flex items-center gap-2">
             <Bell className="w-7 h-7 text-amber-500" />
             Notifications
           </h1>
-          <p className="text-zinc-600 text-sm mt-1">
+          <p className="text-[#6F5340] text-sm mt-1">
             Real-time alerts for incoming consultation calls, completed sessions, and payout settlements.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function AstrologerNotificationsPage() {
         {notifications.some((n) => !n.is_read) && (
           <button
             onClick={handleMarkAllRead}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-800 hover:bg-amber-50 text-xs font-semibold shadow-sm transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FBF6EE] border border-amber-300 text-amber-800 hover:bg-amber-50 text-xs font-semibold shadow-sm transition-all self-start sm:self-auto"
           >
             <CheckCheck className="w-4 h-4 text-amber-500" />
             Mark all as read
@@ -92,10 +92,10 @@ export default function AstrologerNotificationsPage() {
           <div className="w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
         </div>
       ) : notifications.length === 0 ? (
-        <div className="text-center py-20 bg-white border border-[#FDE68A] rounded-3xl shadow-sm">
+        <div className="text-center py-20 bg-[#FBF6EE] border border-[#DECBB3] rounded-3xl shadow-sm">
           <Bell className="w-12 h-12 text-amber-300 mx-auto mb-3" />
-          <h3 className="text-lg font-bold text-[#B45309] mb-1">No notifications yet</h3>
-          <p className="text-sm text-zinc-500 max-w-sm mx-auto">
+          <h3 className="text-lg font-bold text-[#854D1E] mb-1">No notifications yet</h3>
+          <p className="text-sm text-[#7A5E4B] max-w-sm mx-auto">
             When seekers request consultations or your earnings are transferred, updates will appear here.
           </p>
         </div>
@@ -107,25 +107,25 @@ export default function AstrologerNotificationsPage() {
               onClick={() => !item.is_read && handleMarkOneRead(item.id)}
               className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-4 ${
                 item.is_read
-                  ? "bg-white/70 border-amber-100 text-zinc-600"
-                  : "bg-white border-amber-300 shadow-sm text-zinc-900"
+                  ? "bg-[#FBF6EE]/70 border-[#DECBB3] text-[#6F5340]"
+                  : "bg-[#FBF6EE] border-amber-300 shadow-sm text-[#3B2618]"
               }`}
             >
-              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-[#DECBB3] flex items-center justify-center flex-shrink-0 mt-0.5">
                 {getIcon(item.type)}
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2 mb-1">
-                  <h4 className={`text-sm font-bold truncate ${item.is_read ? "text-zinc-700" : "text-[#B45309]"}`}>
+                  <h4 className={`text-sm font-bold truncate ${item.is_read ? "text-[#5A3E2B]" : "text-[#854D1E]"}`}>
                     {item.title}
                   </h4>
-                  <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 whitespace-nowrap">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#7A5E4B] whitespace-nowrap">
                     <Clock className="w-3 h-3" />
                     <span>{new Date(item.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
                   </div>
                 </div>
-                <p className="text-xs text-zinc-600 leading-relaxed">{item.body || (item as any).message}</p>
+                <p className="text-xs text-[#6F5340] leading-relaxed">{item.body || (item as any).message}</p>
               </div>
 
               {!item.is_read && (

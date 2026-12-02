@@ -370,6 +370,29 @@ export default function ChatScreenPage({
     };
   }, [socket, consultation?.id, astrologerId, astrologerName]);
 
+  // Listen for local simulated astrologer replies in standalone mode
+  useEffect(() => {
+    const handleLocalReply = (e: Event) => {
+      const reply = (e as CustomEvent<any>).detail;
+      if (!reply || (consultation?.id && reply.consultationId !== consultation.id)) return;
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === reply.id)) return prev;
+        return [
+          ...prev,
+          {
+            id: reply.id,
+            text: reply.content || reply.text || "",
+            isFromUser: false,
+            timestamp: reply.createdAt || new Date().toISOString(),
+            status: "SENT",
+          },
+        ];
+      });
+    };
+    window.addEventListener("astro_chat_reply", handleLocalReply);
+    return () => window.removeEventListener("astro_chat_reply", handleLocalReply);
+  }, [consultation?.id]);
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages.length]);
@@ -463,9 +486,9 @@ export default function ChatScreenPage({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center space-y-3">
-        <Loader2 className="w-8 h-8 animate-spin text-[#D97706]" />
-        <span className="text-sm font-semibold text-[#18181B]">
+      <div className="min-h-screen bg-[#F5ECE0] flex flex-col items-center justify-center space-y-3">
+        <Loader2 className="w-8 h-8 animate-spin text-[#9A5B25]" />
+        <span className="text-sm font-semibold text-[#3B2618]">
           Connecting with {astrologerName}...
         </span>
       </div>
@@ -482,22 +505,22 @@ export default function ChatScreenPage({
 
     if (isSelfError) {
       return (
-        <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center space-y-4 max-w-md mx-auto">
-          <div className="w-16 h-16 rounded-2xl bg-[#FEF9C3] border border-[#FDE68A] flex items-center justify-center text-3xl shadow-xs">
+        <div className="min-h-screen bg-[#F5ECE0] flex flex-col items-center justify-center p-6 text-center space-y-4 max-w-md mx-auto">
+          <div className="w-16 h-16 rounded-2xl bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-3xl shadow-xs">
             👤
           </div>
           <div className="space-y-1.5">
-            <h2 className="text-lg font-bold text-[#18181B]">
+            <h2 className="text-lg font-bold text-[#3B2618]">
               You Cannot Consult with Yourself
             </h2>
-            <p className="text-xs text-[#71717A] leading-relaxed">
-              You are currently logged in as this astrologer (<strong className="text-[#18181B]">{astrologerName}</strong>). Astrologers cannot book or chat with their own account. Please choose another certified astrologer to chat as a seeker, or open your practitioner portal.
+            <p className="text-xs text-[#7A5E4B] leading-relaxed">
+              You are currently logged in as this astrologer (<strong className="text-[#3B2618]">{astrologerName}</strong>). Astrologers cannot book or chat with their own account. Please choose another certified astrologer to chat as a seeker, or open your practitioner portal.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2.5 w-full pt-3">
             <button
               onClick={() => router.push("/astrologers")}
-              className="w-full py-3 px-4 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E] text-xs font-bold transition-all shadow-2xs cursor-pointer"
+              className="w-full py-3 px-4 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#4A2C18] border border-[#F7C93E] text-xs font-bold transition-all shadow-2xs cursor-pointer"
             >
               Browse Available Astrologers
             </button>
@@ -507,29 +530,29 @@ export default function ChatScreenPage({
     }
 
     return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center space-y-4 max-w-sm mx-auto">
-        <div className="w-16 h-16 rounded-2xl bg-amber-100 border border-[#FDE68A] flex items-center justify-center text-3xl">
+      <div className="min-h-screen bg-[#F5ECE0] flex flex-col items-center justify-center p-6 text-center space-y-4 max-w-sm mx-auto">
+        <div className="w-16 h-16 rounded-2xl bg-amber-100 border border-[#DECBB3] flex items-center justify-center text-3xl">
           {isAuthError ? "🔐" : "⚠️"}
         </div>
-        <h2 className="text-base font-bold text-[#18181B]">{error}</h2>
+        <h2 className="text-base font-bold text-[#3B2618]">{error}</h2>
         <div className="flex gap-2 w-full pt-2">
           <button
             onClick={() => router.push("/astrologers")}
-            className="flex-1 py-2.5 px-4 rounded-xl border border-zinc-300 text-xs font-semibold text-[#71717A] hover:bg-zinc-50 transition-colors"
+            className="flex-1 py-2.5 px-4 rounded-xl border border-[#D4BFA6] text-xs font-semibold text-[#7A5E4B] hover:bg-[#EFE3D3] transition-colors"
           >
             All Astrologers
           </button>
           {isAuthError ? (
             <button
               onClick={() => router.push(`/login?redirect=/chat/${astrologerId}`)}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E] text-xs font-bold transition-all"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#4A2C18] border border-[#F7C93E] text-xs font-bold transition-all"
             >
               Log In
             </button>
           ) : (
             <button
               onClick={() => initializeChat()}
-              className="flex-1 py-2.5 px-4 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#78350F] border border-[#F7C93E] text-xs font-bold transition-all"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-[#FEF08A] hover:bg-[#FACC15] text-[#4A2C18] border border-[#F7C93E] text-xs font-bold transition-all"
             >
               Retry
             </button>
@@ -540,18 +563,18 @@ export default function ChatScreenPage({
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#18181B] flex flex-col">
+    <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] flex flex-col">
       {/* ── Chat Header (ChatScreen.kt line 390) ── */}
-      <header className="sticky top-0 z-30 bg-white border-b border-[#FDE68A] px-3 py-2.5 flex items-center justify-between shadow-2xs">
+      <header className="sticky top-0 z-30 bg-[#FBF6EE] border-b border-[#DECBB3] px-3 py-2.5 flex items-center justify-between shadow-2xs">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             onClick={handleEndSession}
-            className="p-1.5 -ml-1 rounded-full hover:bg-[#FFFBEB] text-[#18181B] transition-colors"
+            className="p-1.5 -ml-1 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
           >
             <ArrowLeft className="w-6 h-6" />
           </button>
 
-          <div className="w-10 h-10 rounded-full bg-[#FEF3C7] border border-[#FDE68A] overflow-hidden flex items-center justify-center font-bold text-sm text-[#B45309] flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-[#EAD9C3] border border-[#DECBB3] overflow-hidden flex items-center justify-center font-bold text-sm text-[#854D1E] flex-shrink-0">
             {astrologer?.avatar_url ? (
               <img
                 src={astrologer.avatar_url}
@@ -567,7 +590,7 @@ export default function ChatScreenPage({
               />
             ) : null}
             <span
-              className={`w-full h-full items-center justify-center font-bold text-sm text-[#B45309] astro-chat-fallback ${
+              className={`w-full h-full items-center justify-center font-bold text-sm text-[#854D1E] astro-chat-fallback ${
                 astrologer?.avatar_url ? 'hidden' : 'flex'
               }`}
             >
@@ -576,7 +599,7 @@ export default function ChatScreenPage({
           </div>
 
           <div className="min-w-0">
-            <h2 className="text-sm font-bold text-[#18181B] truncate">{astrologerName}</h2>
+            <h2 className="text-sm font-bold text-[#3B2618] truncate">{astrologerName}</h2>
             {consultation?.state === "ACTIVE" || astrologer?.is_online ? (
               <div className="flex items-center gap-1.5 text-xs text-[#10B981] font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
@@ -610,7 +633,7 @@ export default function ChatScreenPage({
       </header>
 
       {/* ── Timer and Billing Bar (ChatScreen.kt line 470) ── */}
-      <div className="bg-[#FEF3C7] border-b border-[#FDE68A] px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-bold text-[#92400E]">
+      <div className="bg-[#EAD9C3] border-b border-[#DECBB3] px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-bold text-[#5C3A21]">
         <div className="flex items-center gap-1.5">
           {hasAstrologerJoined ? (
             <>
@@ -665,12 +688,12 @@ export default function ChatScreenPage({
       >
         {messages.length === 0 ? (
           <div className="py-12 flex flex-col items-center justify-center text-center space-y-4">
-            <p className="text-xs sm:text-sm font-medium text-[#71717A]">
+            <p className="text-xs sm:text-sm font-medium text-[#7A5E4B]">
               🕉️ Start your consultation with {astrologerName}
             </p>
             <button
               onClick={() => handleSendMessage("Namaste Pandit Ji 🙏")}
-              className="px-4 py-2 rounded-full bg-white border border-[#FDE68A] hover:bg-[#FFFBEB] text-xs font-bold text-[#18181B] shadow-2xs transition-all"
+              className="px-4 py-2 rounded-full bg-[#FBF6EE] border border-[#DECBB3] hover:bg-[#EFE3D3] text-xs font-bold text-[#3B2618] shadow-2xs transition-all"
             >
               Namaste Pandit Ji 🙏
             </button>
@@ -680,7 +703,7 @@ export default function ChatScreenPage({
             if (message.isSystem) {
               return (
                 <div key={message.id} className="flex justify-center my-2">
-                  <span className="px-3 py-1 rounded-full bg-[#FFFBEB] border border-[#FEF08A] text-[11px] font-semibold text-[#78350F]">
+                  <span className="px-3 py-1 rounded-full bg-[#EFE3D3] border border-[#FEF08A] text-[11px] font-semibold text-[#4A2C18]">
                     {message.text}
                   </span>
                 </div>
@@ -696,7 +719,7 @@ export default function ChatScreenPage({
                   className={`max-w-[280px] sm:max-w-md p-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
                     message.isFromUser
                       ? "bg-[#D97706] text-white rounded-br-xs shadow-xs"
-                      : "bg-[#FFFBEB] border border-[#FEF08A] text-[#18181B] rounded-bl-xs shadow-2xs"
+                      : "bg-[#EFE3D3] border border-[#FEF08A] text-[#3B2618] rounded-bl-xs shadow-2xs"
                   }`}
                 >
                   {message.mediaUrl && (
@@ -719,7 +742,7 @@ export default function ChatScreenPage({
                 </div>
 
                 {message.isFromUser && message.status === "SENDING" && (
-                  <span className="text-[10px] text-[#A1A1AA] mr-1 mt-0.5">Sending...</span>
+                  <span className="text-[10px] text-[#9C806C] mr-1 mt-0.5">Sending...</span>
                 )}
                 {message.isFromUser && message.status === "FAILED" && (
                   <span className="text-[10px] text-rose-500 mr-1 mt-0.5">Not delivered</span>
@@ -732,7 +755,7 @@ export default function ChatScreenPage({
       </div>
 
       {/* ── Fixed Input Bar (ChatScreen.kt line 593) ── */}
-      <div className="sticky bottom-0 bg-white border-t border-[#FDE68A] p-2.5 sm:p-3 shadow-lg">
+      <div className="sticky bottom-0 bg-[#FBF6EE] border-t border-[#DECBB3] p-2.5 sm:p-3 shadow-lg">
         {/* Pending Palm Photo Preview Bar */}
         {pendingPhoto && (
           <div className="max-w-2xl mx-auto mb-2.5 p-2 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 rounded-2xl flex items-center justify-between shadow-2xs">
@@ -747,13 +770,13 @@ export default function ChatScreenPage({
                   <span className="text-xs font-bold text-amber-950">✋ Palm Photo Attached</span>
                   <span className="text-[10px] bg-amber-200 text-amber-900 font-bold px-1.5 py-0.2 rounded">Ready</span>
                 </div>
-                <p className="text-[11px] text-zinc-500">Pandit {astrologerName} will inspect your hand lines</p>
+                <p className="text-[11px] text-[#7A5E4B]">Pandit {astrologerName} will inspect your hand lines</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setPendingPhoto(null)}
-              className="p-1.5 text-zinc-400 hover:text-zinc-700 rounded-lg hover:bg-amber-100/60 transition-colors"
+              className="p-1.5 text-[#9C806C] hover:text-[#5A3E2B] rounded-lg hover:bg-amber-100/60 transition-colors"
               title="Remove photo"
             >
               <X className="w-4 h-4" />
@@ -770,10 +793,10 @@ export default function ChatScreenPage({
         >
           {/* Photo / Palm Upload Button */}
           <label
-            className="w-10 h-10 rounded-full bg-[#FFFBEB] border border-[#FDE68A] hover:bg-[#FEF3C7] text-amber-800 flex items-center justify-center transition-all cursor-pointer flex-shrink-0 shadow-2xs"
+            className="w-10 h-10 rounded-full bg-[#EFE3D3] border border-[#DECBB3] hover:bg-[#EAD9C3] text-amber-800 flex items-center justify-center transition-all cursor-pointer flex-shrink-0 shadow-2xs"
             title="Upload Palm Photo for Reading"
           >
-            <Camera className="w-4 h-4 text-[#D97706]" />
+            <Camera className="w-4 h-4 text-[#9A5B25]" />
             <input
               type="file"
               accept="image/*"
@@ -787,7 +810,7 @@ export default function ChatScreenPage({
             value={messageText}
             onChange={(e) => setMessageText(e.target.value)}
             placeholder={pendingPhoto ? "Add note (e.g. Right hand, career lines)..." : "Type a message or attach palm photo..."}
-            className="flex-1 px-4 py-2.5 bg-[#FFFFFF] border border-[#FDE68A] focus:border-[#D97706] rounded-full text-xs sm:text-sm text-[#18181B] focus:outline-none transition-colors"
+            className="flex-1 px-4 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] focus:border-[#9A5B25] rounded-full text-xs sm:text-sm text-[#3B2618] focus:outline-none transition-colors"
           />
 
           <button

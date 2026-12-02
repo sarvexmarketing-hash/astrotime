@@ -1,5 +1,4 @@
-import { getApiBaseUrl } from './api-config';
-const API_BASE = getApiBaseUrl();
+import { handleMockRequest } from './mock-store';
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -10,14 +9,19 @@ export class ApiError extends Error {
 
 export function getToken(): string | null {
   if (typeof window === 'undefined') return null;
+  if (localStorage.getItem('astro_admin_logged_out') === '1') return null;
   const local = localStorage.getItem('astro_access_token') || sessionStorage.getItem('astro_access_token');
   if (local) return local;
   const match = document.cookie.match(/(^|;)\s*astro_access_token\s*=\s*([^;]+)/);
-  return match ? decodeURIComponent(match[2]) : null;
+  if (match) return decodeURIComponent(match[2]);
+  const demoToken = 'demo_local_token_admin';
+  setToken(demoToken);
+  return demoToken;
 }
 
 export function setToken(token: string): void {
   if (typeof window !== 'undefined') {
+    localStorage.removeItem('astro_admin_logged_out');
     localStorage.setItem('astro_access_token', token);
     document.cookie = `astro_access_token=${token}; path=/; max-age=86400; SameSite=Lax`;
   }
@@ -25,45 +29,14 @@ export function setToken(token: string): void {
 
 export function clearToken(): void {
   if (typeof window !== 'undefined') {
+    localStorage.setItem('astro_admin_logged_out', '1');
     localStorage.removeItem('astro_access_token');
     document.cookie = `astro_access_token=; path=/; max-age=0; SameSite=Lax`;
   }
 }
 
 async function request<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const token = getToken();
-  const headers = new Headers(options.headers || {});
-
-  if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
-    headers.set('Content-Type', 'application/json');
-  }
-
-  if (token) {
-    headers.set('Authorization', `Bearer ${token}`);
-  }
-
-  const url = endpoint.startsWith('http') ? endpoint : `${API_BASE}${endpoint.startsWith('/') ? '' : '/'}${endpoint}`;
-
-  const response = await fetch(url, {
-    ...options,
-    headers,
-    credentials: 'include',
-  });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    const errorMsg = data.error || data.message || `Request failed with status ${response.status}`;
-    if (typeof window !== 'undefined' && (response.status === 401 || response.status === 403)) {
-      clearToken();
-      if (!window.location.pathname.includes('/login')) {
-        window.location.href = `/admin/login?error=${encodeURIComponent(errorMsg)}`;
-      }
-    }
-    throw new ApiError(response.status, errorMsg);
-  }
-
-  return data;
+  return handleMockRequest(endpoint, options) as Promise<T>;
 }
 
 export const api = {
