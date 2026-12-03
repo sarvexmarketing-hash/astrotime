@@ -42,8 +42,11 @@ export default function Navbar() {
       }
     };
     window.addEventListener("astro_wallet_updated", handleWalletUpdate);
+    const handleOpenDrawer = () => setDrawerOpen(true);
+    window.addEventListener("astro_open_drawer", handleOpenDrawer);
     return () => {
       window.removeEventListener("astro_wallet_updated", handleWalletUpdate);
+      window.removeEventListener("astro_open_drawer", handleOpenDrawer);
     };
   }, [user]);
 
@@ -53,6 +56,7 @@ export default function Navbar() {
   }
 
   const isHome = pathname === "/";
+  const isCustomMobileHeader = isHome || pathname === "/pooja";
   const firstName =
     (
       user?.fullName ||
@@ -154,7 +158,7 @@ export default function Navbar() {
       {/* Responsive Header: Desktop & Inner Pages Creamish Brown AstroTime Navigation */}
       <header
         className={`${
-          isHome ? "hidden md:block" : "block"
+          isCustomMobileHeader ? "hidden md:block" : "block"
         } sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b-2 border-[#DECBB3] shadow-xs`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">

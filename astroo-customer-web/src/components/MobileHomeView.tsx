@@ -462,6 +462,95 @@ export default function MobileHomeView({
         </div>
       </section>
 
+      {/* 5b. Trust Highlights (Private & Confidential, Verified Astrologers, Secure Payments) */}
+      <section className="px-4 py-6">
+        <div className="grid grid-cols-3 gap-3 text-center">
+          {/* Private & Confidential */}
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="w-16 h-16 rounded-full bg-[#FBF6EE] border border-[#DECBB3] shadow-2xs flex items-center justify-center">
+              <svg
+                viewBox="0 0 36 36"
+                className="w-8 h-8"
+                fill="none"
+                stroke="#3B2618"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9.5 11.5a11 11 0 0 1 18.5 3.5" />
+                <path d="M26.5 24.5A11 11 0 0 1 8 21" />
+                <circle cx="8.5" cy="14" r="1.3" fill="#3B2618" />
+                <circle cx="27.5" cy="22" r="1.3" fill="#3B2618" />
+                <rect x="13" y="16.5" width="10" height="8" rx="1.8" />
+                <path d="M15 16.5v-2a3 3 0 0 1 6 0v2" />
+                <circle cx="18" cy="20.5" r="0.9" fill="#3B2618" />
+              </svg>
+            </div>
+            <span className="text-xs font-bold text-[#3B2618] leading-snug">
+              Private &amp;
+              <br />
+              Confidential
+            </span>
+          </div>
+
+          {/* Verified Astrologers */}
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="w-16 h-16 rounded-full bg-[#FBF6EE] border border-[#DECBB3] shadow-2xs flex items-center justify-center">
+              <svg
+                viewBox="0 0 36 36"
+                className="w-8 h-8"
+                fill="none"
+                stroke="#3B2618"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="8" y="9" width="14" height="17" rx="2" />
+                <circle cx="15" cy="14.5" r="2.2" />
+                <path d="M11.5 20.5c.8-1.6 2-2.2 3.5-2.2s2.7.6 3.5 2.2" />
+                <path d="M11.5 23h6" />
+                <circle cx="24" cy="22.5" r="5" fill="#FBF6EE" />
+                <path d="M21.8 22.5l1.5 1.5 2.9-3" />
+              </svg>
+            </div>
+            <span className="text-xs font-bold text-[#3B2618] leading-snug">
+              Verified
+              <br />
+              Astrologers
+            </span>
+          </div>
+
+          {/* Secure Payments */}
+          <div className="flex flex-col items-center gap-2.5">
+            <div className="w-16 h-16 rounded-full bg-[#FBF6EE] border border-[#DECBB3] shadow-2xs flex items-center justify-center">
+              <svg
+                viewBox="0 0 36 36"
+                className="w-8 h-8"
+                fill="none"
+                stroke="#3B2618"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19.5 8.5 24 10.2v3.6c0 2.5-1.8 4.4-4.5 5.4-2.7-1-4.5-2.9-4.5-5.4v-3.6l4.5-1.7Z" />
+                <path d="M19.5 12v4" />
+                <path d="M20.8 12.8c-.4-.3-2.1-.4-2.3.5-.2.8 2.4.7 2.2 1.6-.2.9-1.9.8-2.4.5" />
+                <path d="M8.5 21.5h3v5h-3z" />
+                <path d="M11.5 22.5h4.5c1.5 0 2.5.8 3.5 1.5h4c1.2 0 2 .8 2 1.8l-7 1.7-4.5-1h-2.5" />
+              </svg>
+            </div>
+            <span className="text-xs font-bold text-[#3B2618] leading-snug">
+              Secure
+              <br />
+              Payments
+            </span>
+          </div>
+        </div>
+      </section>
+
       {/* 6. Floating Dual CTA Pills ("Chat with Astrologer" & "Call with Astrologer") */}
       <div className="fixed bottom-[70px] left-0 right-0 z-30 px-3 pointer-events-none md:hidden">
         <div className="max-w-md mx-auto flex items-center gap-2.5">
