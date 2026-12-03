@@ -30,11 +30,40 @@ export default function LoadingSplash() {
   return (
     <div
       aria-label="Loading AstroTime"
-      className={`fixed inset-0 z-[100] bg-[#F4E7CD] overflow-hidden transition-opacity duration-500 select-none ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden transition-opacity duration-500 select-none ${
         phase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
+      style={{
+        background:
+          'radial-gradient(circle at 50% 48%, #FBF4E4 0%, #F6E9CE 52%, #EEDAB6 100%)',
+      }}
     >
-      {/* Full-Screen Animated Krishna & AstroTime Video */}
+      {/* Mobile subtle mandala ambiance behind feathered video */}
+      <svg
+        viewBox="0 0 200 200"
+        className="pointer-events-none absolute -top-12 -left-12 w-56 h-56 opacity-20 text-[#9A5B25] md:hidden"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1"
+      >
+        <circle cx="100" cy="100" r="88" strokeDasharray="4 4" />
+        <circle cx="100" cy="100" r="68" />
+        <circle cx="100" cy="100" r="46" strokeDasharray="3 3" />
+        {Array.from({ length: 12 }).map((_, i) => (
+          <ellipse
+            key={i}
+            cx="100"
+            cy="52"
+            rx="12"
+            ry="32"
+            transform={`rotate(${i * 30} 100 100)`}
+          />
+        ))}
+      </svg>
+
+      {/* Responsive Animated Krishna & AstroTime Video:
+          - Phone (< md): object-contain + feathered vertical mask so full "ASTRO TIME" & feather never crop horizontally
+          - Desktop/Tablet (>= md): object-cover fills the whole wide screen seamlessly */}
       <video
         src="/videos/astrotime_loading.mp4"
         autoPlay
@@ -43,7 +72,7 @@ export default function LoadingSplash() {
         preload="auto"
         onEnded={handleVideoEnded}
         onError={handleVideoEnded}
-        className="absolute inset-0 w-full h-full object-cover"
+        className="splash-video-responsive"
       />
 
       {/* Enter Button at Top-Right */}
