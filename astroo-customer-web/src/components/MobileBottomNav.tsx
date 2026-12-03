@@ -30,7 +30,7 @@ function BottomNavInner() {
   const searchParams = useSearchParams();
   const channel = searchParams.get("channel");
 
-  // Hide on Admin, Astrologer, Auth, and active Chat/Call rooms
+  // Hide on Admin, Astrologer, Auth, Support, Settings, and active Chat/Call rooms
   if (
     !pathname ||
     pathname.startsWith("/admin") ||
@@ -39,7 +39,9 @@ function BottomNavInner() {
     pathname.startsWith("/chat/") ||
     pathname.startsWith("/call/") ||
     pathname === "/login" ||
-    pathname === "/register"
+    pathname === "/register" ||
+    pathname === "/support" ||
+    pathname === "/settings"
   ) {
     return null;
   }

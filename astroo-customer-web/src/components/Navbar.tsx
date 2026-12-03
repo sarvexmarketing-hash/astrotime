@@ -16,9 +16,6 @@ import {
   ChevronRight,
   ShieldCheck,
   Wallet,
-  Headphones,
-  Mail,
-  MessageCircle,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -28,7 +25,6 @@ export default function Navbar() {
   const [walletBalance, setWalletBalance] = useState<number>(0);
   const [walletOpen, setWalletOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [supportOpen, setSupportOpen] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -60,7 +56,11 @@ export default function Navbar() {
   }
 
   const isHome = pathname === "/";
-  const isCustomMobileHeader = isHome || pathname === "/pooja";
+  const isCustomMobileHeader =
+    isHome ||
+    pathname === "/pooja" ||
+    pathname === "/support" ||
+    pathname === "/settings";
   const firstName =
     (
       user?.fullName ||
@@ -80,6 +80,8 @@ export default function Navbar() {
     { label: "Calculators", icon: "🧮", href: "/kundli" },
     { label: "Panchang", icon: "📅", href: "/muhurat" },
     { label: "My Sessions", icon: "📜", href: "/history" },
+    { label: "Help & Support", icon: "🎧", href: "/support" },
+    { label: "Settings", icon: "⚙️", href: "/settings" },
     { label: "Become an Astrologer", icon: "✨", href: "/astrologer/register" },
     { label: "Astrologer Portal", icon: "🔮", href: "/astrologer/login" },
   ];
@@ -100,36 +102,36 @@ export default function Navbar() {
       {/* Phone Home Top Bar (< 768px on Home): Creamish Brown matching mobile reference */}
       {isHome && (
         <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/70 md:hidden">
-          <div className="px-4 h-14 flex items-center justify-between gap-2">
+          <div className="px-3 h-16 flex items-center justify-between gap-1.5">
             {/* Left: Profile + Menu Badge + Greeting */}
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
                 aria-label="Open Menu"
-                className="relative w-9 h-9 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center shrink-0 cursor-pointer"
+                className="relative w-11 h-11 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
               >
-                <User className="w-5 h-5 text-[#5A3E2B]" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FBF6EE] border border-[#DECBB3] flex items-center justify-center">
-                  <Menu className="w-2.5 h-2.5 text-[#3B2618]" />
+                <User className="w-6 h-6 text-[#5A3E2B]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-[#FBF6EE] border border-[#DECBB3] flex items-center justify-center shadow-2xs">
+                  <Menu className="w-3 h-3 text-[#3B2618]" />
                 </span>
               </button>
-              <span className="text-sm font-extrabold text-[#3B2618] truncate">
+              <span className="text-[15px] font-extrabold text-[#3B2618] truncate max-w-[96px]">
                 Hi {firstName}
               </span>
             </div>
 
             {/* Right: Add Cash +, Language A⇄अ, Help & Support */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setWalletOpen(true)}
-                className="h-8 px-2.5 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#3B2618]/40 flex items-center gap-1.5 text-[11px] font-bold text-[#3B2618] cursor-pointer transition-colors"
+                className="h-10 px-3 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#3B2618]/40 flex items-center gap-1.5 text-xs font-bold text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
                 title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
               >
-                <Wallet className="w-3.5 h-3.5 text-[#3B2618]" />
+                <Wallet className="w-4 h-4 text-[#3B2618]" />
                 <span>Add Cash</span>
-                <span className="w-4 h-4 rounded-full bg-[#3B2618] text-[#FBF6EE] flex items-center justify-center text-xs font-extrabold leading-none">
+                <span className="w-5 h-5 rounded-full bg-[#3B2618] text-[#FBF6EE] flex items-center justify-center text-sm font-extrabold leading-none">
                   +
                 </span>
               </button>
@@ -138,20 +140,20 @@ export default function Navbar() {
                 type="button"
                 aria-label="Change Language"
                 title="Change Language (EN / HI)"
-                className="w-8 h-8 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors"
+                className="w-10 h-10 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors"
               >
                 {/* Stacked A / अ with curved swap arrows matching reference */}
                 <svg
                   viewBox="0 0 28 28"
-                  className="w-6 h-6"
+                  className="w-7 h-7"
                   fill="none"
                   aria-hidden="true"
                 >
                   <text
-                    x="4"
+                    x="3.5"
                     y="13"
                     fill="#3B2618"
-                    fontSize="10"
+                    fontSize="10.5"
                     fontWeight="800"
                     fontFamily="system-ui, sans-serif"
                   >
@@ -159,9 +161,9 @@ export default function Navbar() {
                   </text>
                   <text
                     x="13"
-                    y="23"
+                    y="23.5"
                     fill="#3B2618"
-                    fontSize="10.5"
+                    fontSize="11"
                     fontWeight="700"
                     fontFamily="system-ui, sans-serif"
                   >
@@ -170,43 +172,42 @@ export default function Navbar() {
                   <path
                     d="M14.5 7.5c3.5 0 5.5 1.8 6 5"
                     stroke="#3B2618"
-                    strokeWidth="1.4"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                   />
                   <path
                     d="M19 11.2l1.6 1.6 1.4-1.8"
                     stroke="#3B2618"
-                    strokeWidth="1.4"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M11.5 21.5c-3.5 0-5.5-1.8-6-5"
                     stroke="#3B2618"
-                    strokeWidth="1.4"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                   />
                   <path
                     d="M4 17.8l1.4-1.8 1.6 1.6"
                     stroke="#3B2618"
-                    strokeWidth="1.4"
+                    strokeWidth="1.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                 </svg>
               </button>
 
-              {/* Help & Support Agent Circle (replaces AstroTime logo on mobile home top bar) */}
-              <button
-                type="button"
-                onClick={() => setSupportOpen(true)}
+              {/* Help & Support Agent Circle -> opens /support */}
+              <Link
+                href="/support"
                 aria-label="Help & Support"
                 title="24x7 Help & Support"
-                className="w-9 h-9 rounded-full overflow-hidden border border-[#DECBB3] bg-[#FEF08A] flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:brightness-95 transition-all"
+                className="w-11 h-11 rounded-full overflow-hidden border border-[#DECBB3] bg-[#FEF08A] flex items-center justify-center shrink-0 shadow-2xs hover:brightness-95 transition-all"
               >
                 <svg
                   viewBox="0 0 36 36"
-                  className="w-8 h-8"
+                  className="w-10 h-10"
                   aria-hidden="true"
                 >
                   <circle cx="18" cy="18" r="18" fill="#FEF08A" />
@@ -252,7 +253,7 @@ export default function Navbar() {
                   />
                   <circle cx="20.4" cy="21.2" r="0.9" fill="#1E3A8A" />
                 </svg>
-              </button>
+              </Link>
             </div>
           </div>
         </header>
@@ -521,74 +522,6 @@ export default function Navbar() {
           onClose={() => setWalletOpen(false)}
           onSuccess={(newBal) => setWalletBalance(newBal)}
         />
-      )}
-
-      {/* Help & Support Modal */}
-      {supportOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="bg-[#FBF6EE] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#DECBB3]">
-            <div className="flex items-center justify-between border-b border-[#DECBB3]/60 pb-2.5">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-[#FEF08A] border border-[#EAB308] flex items-center justify-center">
-                  <Headphones className="w-4 h-4 text-[#3B2618]" />
-                </div>
-                <div>
-                  <h3 className="text-sm font-extrabold text-[#3B2618]">
-                    24×7 Help &amp; Support
-                  </h3>
-                  <p className="text-[11px] text-[#7A5E4B]">
-                    AstroTime Seeker Care
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSupportOpen(false)}
-                className="p-1.5 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] cursor-pointer"
-                aria-label="Close Support"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="space-y-2 text-xs">
-              <Link
-                href="/astrologers?channel=chat"
-                onClick={() => setSupportOpen(false)}
-                className="flex items-center justify-between p-3 rounded-2xl bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#DECBB3] font-bold text-[#3B2618]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <MessageCircle className="w-4 h-4 text-[#9A5B25]" />
-                  <span>Chat with AstroTime Guide</span>
-                </span>
-                <ChevronRight className="w-4 h-4 text-[#7A5E4B]" />
-              </Link>
-
-              <Link
-                href="/bookings"
-                onClick={() => setSupportOpen(false)}
-                className="flex items-center justify-between p-3 rounded-2xl bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#DECBB3] font-bold text-[#3B2618]"
-              >
-                <span className="flex items-center gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#9A5B25]" />
-                  <span>Orders, Pooja &amp; Session Help</span>
-                </span>
-                <ChevronRight className="w-4 h-4 text-[#7A5E4B]" />
-              </Link>
-
-              <a
-                href="mailto:astrotime.official999@gmail.com"
-                className="flex items-center justify-between p-3 rounded-2xl bg-[#F5ECE0] border border-[#DECBB3] font-semibold text-[#5A3E2B]"
-              >
-                <span className="flex items-center gap-2.5 min-w-0">
-                  <Mail className="w-4 h-4 text-[#9A5B25] shrink-0" />
-                  <span className="truncate">astrotime.official999@gmail.com</span>
-                </span>
-                <ChevronRight className="w-4 h-4 text-[#7A5E4B] shrink-0" />
-              </a>
-            </div>
-          </div>
-        </div>
       )}
     </>
   );
