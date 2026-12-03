@@ -34,36 +34,16 @@ export default function LoadingSplash() {
         phase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
       style={{
-        background:
-          'radial-gradient(circle at 50% 48%, #FBF4E4 0%, #F6E9CE 52%, #EEDAB6 100%)',
+        backgroundColor: '#EED6AE',
+        backgroundImage: [
+          // Center warm luminous aura matching video core (#FFF5D8 -> #FEF1C8)
+          'radial-gradient(ellipse 70% 42% at 50% 49%, rgba(255,246,214,0.98) 0%, rgba(253,239,200,0.88) 44%, rgba(243,217,168,0.35) 75%, rgba(235,204,154,0) 100%)',
+          // Horizontal creamish-gold vignette matching video side corners (#E8CE9F .. #FAF0D7)
+          'linear-gradient(to right, #E8CE9E 0%, #F3DFBA 24%, #FCF0D4 50%, #F3DFBA 76%, #E8CE9E 100%)',
+        ].join(', '),
       }}
     >
-      {/* Mobile subtle mandala ambiance behind feathered video */}
-      <svg
-        viewBox="0 0 200 200"
-        className="pointer-events-none absolute -top-12 -left-12 w-56 h-56 opacity-20 text-[#9A5B25] md:hidden"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
-      >
-        <circle cx="100" cy="100" r="88" strokeDasharray="4 4" />
-        <circle cx="100" cy="100" r="68" />
-        <circle cx="100" cy="100" r="46" strokeDasharray="3 3" />
-        {Array.from({ length: 12 }).map((_, i) => (
-          <ellipse
-            key={i}
-            cx="100"
-            cy="52"
-            rx="12"
-            ry="32"
-            transform={`rotate(${i * 30} 100 100)`}
-          />
-        ))}
-      </svg>
-
-      {/* Responsive Animated Krishna & AstroTime Video:
-          - Phone (< md): object-contain + feathered vertical mask so full "ASTRO TIME" & feather never crop horizontally
-          - Desktop/Tablet (>= md): object-cover fills the whole wide screen seamlessly */}
+      {/* Responsive Animated Krishna & AstroTime Video */}
       <video
         src="/videos/astrotime_loading.mp4"
         autoPlay
