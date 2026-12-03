@@ -16,6 +16,9 @@ import {
   ChevronRight,
   ShieldCheck,
   Wallet,
+  Headphones,
+  Mail,
+  MessageCircle,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -25,6 +28,7 @@ export default function Navbar() {
   const [walletBalance, setWalletBalance] = useState<number>(0);
   const [walletOpen, setWalletOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -115,17 +119,17 @@ export default function Navbar() {
               </span>
             </div>
 
-            {/* Right: Add Cash +, Language A/अ, AstroTime Logo / Notifications */}
+            {/* Right: Add Cash +, Language A⇄अ, Help & Support */}
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => setWalletOpen(true)}
-                className="h-8 px-2.5 rounded-full bg-[#F5ECE0] hover:bg-[#EFE3D3] border border-[#3B2618]/35 flex items-center gap-1.5 text-[11px] font-bold text-[#3B2618] cursor-pointer transition-colors"
+                className="h-8 px-2.5 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#3B2618]/40 flex items-center gap-1.5 text-[11px] font-bold text-[#3B2618] cursor-pointer transition-colors"
                 title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
               >
                 <Wallet className="w-3.5 h-3.5 text-[#3B2618]" />
                 <span>Add Cash</span>
-                <span className="w-4 h-4 rounded-full bg-[#3B2618] text-[#F7C93E] flex items-center justify-center text-xs font-extrabold leading-none">
+                <span className="w-4 h-4 rounded-full bg-[#3B2618] text-[#FBF6EE] flex items-center justify-center text-xs font-extrabold leading-none">
                   +
                 </span>
               </button>
@@ -134,22 +138,121 @@ export default function Navbar() {
                 type="button"
                 aria-label="Change Language"
                 title="Change Language (EN / HI)"
-                className="w-8 h-8 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] text-[11px] font-extrabold cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors"
               >
-                A/अ
+                {/* Stacked A / अ with curved swap arrows matching reference */}
+                <svg
+                  viewBox="0 0 28 28"
+                  className="w-6 h-6"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <text
+                    x="4"
+                    y="13"
+                    fill="#3B2618"
+                    fontSize="10"
+                    fontWeight="800"
+                    fontFamily="system-ui, sans-serif"
+                  >
+                    A
+                  </text>
+                  <text
+                    x="13"
+                    y="23"
+                    fill="#3B2618"
+                    fontSize="10.5"
+                    fontWeight="700"
+                    fontFamily="system-ui, sans-serif"
+                  >
+                    अ
+                  </text>
+                  <path
+                    d="M14.5 7.5c3.5 0 5.5 1.8 6 5"
+                    stroke="#3B2618"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M19 11.2l1.6 1.6 1.4-1.8"
+                    stroke="#3B2618"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M11.5 21.5c-3.5 0-5.5-1.8-6-5"
+                    stroke="#3B2618"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M4 17.8l1.4-1.8 1.6 1.6"
+                    stroke="#3B2618"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </button>
 
-              <Link
-                href="/notifications"
-                title="AstroTime Notifications & Support"
-                className="w-9 h-9 rounded-full overflow-hidden border border-[#EAB308] bg-[#FFE814] flex items-center justify-center shrink-0 shadow-2xs"
+              {/* Help & Support Agent Circle (replaces AstroTime logo on mobile home top bar) */}
+              <button
+                type="button"
+                onClick={() => setSupportOpen(true)}
+                aria-label="Help & Support"
+                title="24x7 Help & Support"
+                className="w-9 h-9 rounded-full overflow-hidden border border-[#DECBB3] bg-[#FEF08A] flex items-center justify-center shrink-0 shadow-2xs cursor-pointer hover:brightness-95 transition-all"
               >
-                <img
-                  src="/images/app_logo.png"
-                  alt="AstroTime Logo"
-                  className="w-full h-full object-cover scale-105"
-                />
-              </Link>
+                <svg
+                  viewBox="0 0 36 36"
+                  className="w-8 h-8"
+                  aria-hidden="true"
+                >
+                  <circle cx="18" cy="18" r="18" fill="#FEF08A" />
+                  {/* Blue collar shirt */}
+                  <path
+                    d="M8.5 34c1.2-5.4 4.8-8 9.5-8s8.3 2.6 9.5 8H8.5Z"
+                    fill="#2563EB"
+                  />
+                  <path d="M15 26l3 3.5L21 26" fill="#F8FAFC" />
+                  {/* Neck & Face */}
+                  <rect x="16" y="21.5" width="4" height="4.5" rx="1.5" fill="#F1C29B" />
+                  <circle cx="18" cy="16.5" r="5.6" fill="#F5CBA7" />
+                  {/* Hair */}
+                  <path
+                    d="M12.2 15.5c.2-3.6 2.6-5.8 5.8-5.8s5.6 2.2 5.8 5.8c-.9-1.8-2.4-2.6-5.8-2.6s-4.9.8-5.8 2.6Z"
+                    fill="#3B2618"
+                  />
+                  {/* Eyes & smile */}
+                  <circle cx="16" cy="16.4" r="0.7" fill="#3B2618" />
+                  <circle cx="20" cy="16.4" r="0.7" fill="#3B2618" />
+                  <path
+                    d="M16.4 19c.9.8 2.3.8 3.2 0"
+                    stroke="#9A5B25"
+                    strokeWidth="1"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  {/* Headset headband, earcups & mic */}
+                  <path
+                    d="M11.6 16.5a6.4 6.4 0 0 1 12.8 0"
+                    stroke="#1E3A8A"
+                    strokeWidth="1.8"
+                    fill="none"
+                  />
+                  <rect x="10.4" y="15" width="2.2" height="4.4" rx="1" fill="#1E3A8A" />
+                  <rect x="23.4" y="15" width="2.2" height="4.4" rx="1" fill="#1E3A8A" />
+                  <path
+                    d="M24 19.2c-.3 1.4-1.5 2-3.3 2"
+                    stroke="#1E3A8A"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <circle cx="20.4" cy="21.2" r="0.9" fill="#1E3A8A" />
+                </svg>
+              </button>
             </div>
           </div>
         </header>
@@ -418,6 +521,74 @@ export default function Navbar() {
           onClose={() => setWalletOpen(false)}
           onSuccess={(newBal) => setWalletBalance(newBal)}
         />
+      )}
+
+      {/* Help & Support Modal */}
+      {supportOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div className="bg-[#FBF6EE] rounded-3xl max-w-sm w-full p-5 space-y-4 shadow-2xl border border-[#DECBB3]">
+            <div className="flex items-center justify-between border-b border-[#DECBB3]/60 pb-2.5">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-full bg-[#FEF08A] border border-[#EAB308] flex items-center justify-center">
+                  <Headphones className="w-4 h-4 text-[#3B2618]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-extrabold text-[#3B2618]">
+                    24×7 Help &amp; Support
+                  </h3>
+                  <p className="text-[11px] text-[#7A5E4B]">
+                    AstroTime Seeker Care
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSupportOpen(false)}
+                className="p-1.5 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] cursor-pointer"
+                aria-label="Close Support"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="space-y-2 text-xs">
+              <Link
+                href="/astrologers?channel=chat"
+                onClick={() => setSupportOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#DECBB3] font-bold text-[#3B2618]"
+              >
+                <span className="flex items-center gap-2.5">
+                  <MessageCircle className="w-4 h-4 text-[#9A5B25]" />
+                  <span>Chat with AstroTime Guide</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#7A5E4B]" />
+              </Link>
+
+              <Link
+                href="/bookings"
+                onClick={() => setSupportOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#DECBB3] font-bold text-[#3B2618]"
+              >
+                <span className="flex items-center gap-2.5">
+                  <ShieldCheck className="w-4 h-4 text-[#9A5B25]" />
+                  <span>Orders, Pooja &amp; Session Help</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#7A5E4B]" />
+              </Link>
+
+              <a
+                href="mailto:astrotime.official999@gmail.com"
+                className="flex items-center justify-between p-3 rounded-2xl bg-[#F5ECE0] border border-[#DECBB3] font-semibold text-[#5A3E2B]"
+              >
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Mail className="w-4 h-4 text-[#9A5B25] shrink-0" />
+                  <span className="truncate">astrotime.official999@gmail.com</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-[#7A5E4B] shrink-0" />
+              </a>
+            </div>
+          </div>
+        </div>
       )}
     </>
   );
