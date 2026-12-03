@@ -78,6 +78,11 @@ export default function ShopPage() {
   const [orderSuccess, setOrderSuccess] = useState<string | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get("category");
+    if (cat && CATEGORIES.includes(cat)) {
+      setSelectedCategory(cat);
+    }
     loadProducts();
   }, []);
 

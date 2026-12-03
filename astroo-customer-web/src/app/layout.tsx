@@ -6,6 +6,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import GlobalIncomingCall from '../components/GlobalIncomingCall';
 import LoadingSplash from '../components/LoadingSplash';
+import MobileBottomNav from '../components/MobileBottomNav';
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://astrotime.in'),
@@ -64,10 +65,11 @@ export default function RootLayout({
         <AuthProvider>
           <SocketProvider>
             <Navbar />
-            <main className="flex-1 w-full">
+            <main className="flex-1 w-full pb-16 md:pb-0">
               {children}
             </main>
             <Footer />
+            <MobileBottomNav />
             <GlobalIncomingCall />
           </SocketProvider>
         </AuthProvider>

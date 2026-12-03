@@ -15,6 +15,7 @@ import {
   ArrowLeft,
   ChevronRight,
   ShieldCheck,
+  Wallet,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -52,6 +53,14 @@ export default function Navbar() {
   }
 
   const isHome = pathname === "/";
+  const firstName =
+    (
+      user?.fullName ||
+      (user as any)?.full_name ||
+      (user?.email ? deriveNameFromEmail(user.email) : "Seeker")
+    )
+      .trim()
+      .split(/\s+/)[0] || "Seeker";
 
   const drawerMenuItems = [
     { label: "Book a Pooja", icon: "🕉️", href: "/pooja" },
@@ -62,7 +71,7 @@ export default function Navbar() {
     { label: "Free Services", icon: "⭐", href: "/kundli" },
     { label: "Calculators", icon: "🧮", href: "/kundli" },
     { label: "Panchang", icon: "📅", href: "/muhurat" },
-    { label: "Blog", icon: "📖", href: "/#blog" },
+    { label: "My Sessions", icon: "📜", href: "/history" },
     { label: "Become an Astrologer", icon: "✨", href: "/astrologer/register" },
     { label: "Astrologer Portal", icon: "🔮", href: "/astrologer/login" },
   ];
@@ -80,8 +89,74 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Responsive Header: Creamish Brown AstroTime Navigation */}
-      <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b-2 border-[#DECBB3] shadow-xs">
+      {/* Phone Home Top Bar (< 768px on Home): Creamish Brown matching mobile reference */}
+      {isHome && (
+        <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/70 md:hidden">
+          <div className="px-4 h-14 flex items-center justify-between gap-2">
+            {/* Left: Profile + Menu Badge + Greeting */}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                aria-label="Open Menu"
+                className="relative w-9 h-9 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center shrink-0 cursor-pointer"
+              >
+                <User className="w-5 h-5 text-[#5A3E2B]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FBF6EE] border border-[#DECBB3] flex items-center justify-center">
+                  <Menu className="w-2.5 h-2.5 text-[#3B2618]" />
+                </span>
+              </button>
+              <span className="text-sm font-extrabold text-[#3B2618] truncate">
+                Hi {firstName}
+              </span>
+            </div>
+
+            {/* Right: Add Cash +, Language A/अ, AstroTime Logo / Notifications */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setWalletOpen(true)}
+                className="h-8 px-2.5 rounded-full bg-[#F5ECE0] hover:bg-[#EFE3D3] border border-[#3B2618]/35 flex items-center gap-1.5 text-[11px] font-bold text-[#3B2618] cursor-pointer transition-colors"
+                title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
+              >
+                <Wallet className="w-3.5 h-3.5 text-[#3B2618]" />
+                <span>Add Cash</span>
+                <span className="w-4 h-4 rounded-full bg-[#3B2618] text-[#F7C93E] flex items-center justify-center text-xs font-extrabold leading-none">
+                  +
+                </span>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Change Language"
+                title="Change Language (EN / HI)"
+                className="w-8 h-8 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] text-[11px] font-extrabold cursor-pointer transition-colors"
+              >
+                A/अ
+              </button>
+
+              <Link
+                href="/notifications"
+                title="AstroTime Notifications & Support"
+                className="w-9 h-9 rounded-full overflow-hidden border border-[#EAB308] bg-[#FFE814] flex items-center justify-center shrink-0 shadow-2xs"
+              >
+                <img
+                  src="/images/app_logo.png"
+                  alt="AstroTime Logo"
+                  className="w-full h-full object-cover scale-105"
+                />
+              </Link>
+            </div>
+          </div>
+        </header>
+      )}
+
+      {/* Responsive Header: Desktop & Inner Pages Creamish Brown AstroTime Navigation */}
+      <header
+        className={`${
+          isHome ? "hidden md:block" : "block"
+        } sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b-2 border-[#DECBB3] shadow-xs`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           {/* Left: Menu / Back + Logo + Brand */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

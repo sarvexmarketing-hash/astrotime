@@ -194,3 +194,11 @@ body {
 .animate-progress-fill {
   animation: progressFill 3.1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

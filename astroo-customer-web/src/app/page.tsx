@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Astrologer } from "@/lib/types";
 import { astrologersService } from "@/services/astrologers";
 import { astrologyService } from "@/services/astrology";
+import MobileHomeView from "@/components/MobileHomeView";
 import {
   CheckCircle,
   Star,
@@ -194,8 +195,18 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] relative">
-      {/* Main Container: Mobile friendly + Full Laptop/Desktop Grid */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 space-y-6 sm:space-y-8">
+      {/* Mobile Phone App Layout (< 768px) */}
+      <MobileHomeView
+        astrologers={astrologers}
+        zodiacSigns={ZODIAC_SIGNS}
+        selectedSign={selectedSign}
+        onSelectSign={setSelectedSign}
+        horoscopePrediction={horoscopePrediction}
+        horoscopeLoading={horoscopeLoading}
+      />
+
+      {/* Desktop / Tablet Layout (>= 768px) */}
+      <div className="hidden md:block relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 space-y-6 sm:space-y-8">
         
         {/* ===================================================================== */}
         {/* 1. ASTROTIME EDITORIAL HERO BENTO                                     */}
@@ -1009,9 +1020,9 @@ export default function HomePage() {
       </div>
 
       {/* ========================================================================= */}
-      {/* 10. COMPACT CORNER FLOATING ACTION WIDGET                                 */}
+      {/* 10. COMPACT CORNER FLOATING ACTION WIDGET (Desktop only)                  */}
       {/* ========================================================================= */}
-      <div className="fixed bottom-4 right-4 z-40">
+      <div className="hidden md:block fixed bottom-4 right-4 z-40">
         <div className="p-2.5 sm:p-3 bg-[#3B2618] text-[#FBF6EE] rounded-2xl border border-[#854D1E] shadow-2xl flex items-center gap-3">
           <div className="w-9 h-9 rounded-full overflow-hidden border border-[#F7C93E] flex-shrink-0 bg-[#FFE814]">
             <img
