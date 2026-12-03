@@ -92,8 +92,7 @@ const WEBSITE_REMEDY_FEATURES: RemedyFeatureCard[] = [
     title: "Pooja",
     subtitle: "Verified Pandit Rituals",
     ribbon: "TRENDING",
-    image:
-      "https://images.unsplash.com/photo-1609358905581-e5382c4731bd?w=600&auto=format&fit=crop&q=80",
+    image: "/images/pooja_remedy_card.jpg",
     action: "scroll_pooja",
   },
   {

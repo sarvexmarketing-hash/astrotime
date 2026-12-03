@@ -162,12 +162,30 @@ function AstrologersListContent() {
   const [astrologers, setAstrologers] = useState<Astrologer[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [activeChannel, setActiveChannel] = useState<"chat" | "call" | "all">(
-    initialChannel === "call" ? "call" : "chat"
+    initialChannel === "call" ? "call" : initialChannel === "all" ? "all" : "chat"
   );
   const [selectedCategory, setSelectedCategory] = useState(
     isPalmView ? "Palmistry" : (initialSpecialization || "All")
   );
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+
+  // Keep activeChannel and searchQuery synced when navigating via Bottom Nav (?channel=chat|call)
+  useEffect(() => {
+    const ch = searchParams.get("channel");
+    if (ch === "call") setActiveChannel("call");
+    else if (ch === "all") setActiveChannel("all");
+    else if (ch === "chat") setActiveChannel("chat");
+
+    const q = searchParams.get("q");
+    if (q !== null) setSearchQuery(q);
+  }, [searchParams]);
+
+  const switchChannel = (mode: "chat" | "call" | "all") => {
+    setActiveChannel(mode);
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("channel", mode);
+    router.replace(`/astrologers?${params.toString()}`, { scroll: false });
+  };
   const [onlyOnline, setOnlyOnline] = useState(false);
   const [sortBy, setSortBy] = useState<"rating" | "experience" | "price_asc" | "price_desc">("rating");
   const [walletBalance, setWalletBalance] = useState<number>(0);
@@ -430,7 +448,7 @@ function AstrologersListContent() {
             {/* Mode Switcher Tabs */}
             <div className="flex bg-[#FBF6EE]/80 backdrop-blur-sm p-1 rounded-2xl border border-[#DECBB3] shadow-xs self-start md:self-auto">
               <button
-                onClick={() => setActiveChannel("chat")}
+                onClick={() => switchChannel("chat")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeChannel === "chat"
                     ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
@@ -441,7 +459,7 @@ function AstrologersListContent() {
                 <span>Chat</span>
               </button>
               <button
-                onClick={() => setActiveChannel("call")}
+                onClick={() => switchChannel("call")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeChannel === "call"
                     ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
@@ -452,7 +470,7 @@ function AstrologersListContent() {
                 <span>Call</span>
               </button>
               <button
-                onClick={() => setActiveChannel("all")}
+                onClick={() => switchChannel("all")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   activeChannel === "all"
                     ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
@@ -856,38 +874,6 @@ function AstrologersListContent() {
           </div>
         )}
       </main>
-
-      {/* ── Floating Offer Banner (First Chat Offer) ── */}
-      <div className="fixed bottom-4 left-4 right-4 max-w-xl mx-auto z-20">
-        <div className="bg-[#3B2618] text-[#FBF6EE] p-3.5 sm:p-4 rounded-2xl shadow-xl border border-[#C49A6C]/50 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#FEF08A] text-[#4A2C18] flex items-center justify-center text-xl shrink-0 font-bold">
-              🎁
-            </div>
-            <div className="min-w-0">
-              <h4 className="text-xs sm:text-sm font-bold text-amber-300 truncate">
-                First Chat Offer: 5 Mins Free
-              </h4>
-              <p className="text-[11px] text-zinc-300 truncate">
-                Consult with top verified astrologers with 100% moneyback guarantee
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={() => {
-              const onlineMaster =
-                filteredAstrologers.find((a) => a.is_online && a.id !== user?.id) ||
-                filteredAstrologers.find((a) => a.id !== user?.id) ||
-                filteredAstrologers[0];
-              if (onlineMaster) handleStartChat(onlineMaster);
-            }}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-black text-xs font-black shrink-0 transition-transform active:scale-95 shadow-md cursor-pointer"
-          >
-            Chat Now
-          </button>
-        </div>
-      </div>
 
       {/* ── Insufficient Balance Dialog ── */}
       {insufficientDialog.show && (
