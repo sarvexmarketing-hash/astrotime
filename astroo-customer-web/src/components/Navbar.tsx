@@ -126,7 +126,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setWalletOpen(true)}
-                className="h-10 px-3 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#3B2618]/40 flex items-center gap-1.5 text-xs font-bold text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
+                className="h-10 px-3 rounded-full bg-[#EAD9C3] hover:bg-[#DECBB3] border border-[#9A5B25]/50 flex items-center gap-1.5 text-xs font-bold text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
                 title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
               >
                 <Wallet className="w-4 h-4 text-[#3B2618]" />

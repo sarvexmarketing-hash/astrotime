@@ -28,7 +28,6 @@ import {
   ChevronRight,
   TrendingUp,
   UserCheck,
-  Zap,
   ArrowLeft,
 } from "lucide-react";
 
@@ -136,12 +135,11 @@ const CATEGORIES = [
   "All",
   "Vedic",
   "Palmistry",
-  "Kundli",
+  "Numerology",
   "Tarot",
   "Love & Relationship",
   "Career & Wealth",
   "Marriage",
-  "Numerology",
   "Vastu",
 ];
 
@@ -179,13 +177,6 @@ function AstrologersListContent() {
     const q = searchParams.get("q");
     if (q !== null) setSearchQuery(q);
   }, [searchParams]);
-
-  const switchChannel = (mode: "chat" | "call" | "all") => {
-    setActiveChannel(mode);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("channel", mode);
-    router.replace(`/astrologers?${params.toString()}`, { scroll: false });
-  };
   const [onlyOnline, setOnlyOnline] = useState(false);
   const [sortBy, setSortBy] = useState<"rating" | "experience" | "price_asc" | "price_desc">("rating");
   const [walletBalance, setWalletBalance] = useState<number>(0);
@@ -444,43 +435,6 @@ function AstrologersListContent() {
                   : "Connect instantly with top certified Vedic Astrologers, Kundli Readers & Tarot Masters for 1-on-1 private live chat guidance."}
               </p>
             </div>
-
-            {/* Mode Switcher Tabs */}
-            <div className="flex bg-[#FBF6EE]/80 backdrop-blur-sm p-1 rounded-2xl border border-[#DECBB3] shadow-xs self-start md:self-auto">
-              <button
-                onClick={() => switchChannel("chat")}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeChannel === "chat"
-                    ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
-                    : "text-[#7A5E4B] hover:text-[#3B2618]"
-                }`}
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>Chat</span>
-              </button>
-              <button
-                onClick={() => switchChannel("call")}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeChannel === "call"
-                    ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
-                    : "text-[#7A5E4B] hover:text-[#3B2618]"
-                }`}
-              >
-                <Phone className="w-3.5 h-3.5" />
-                <span>Call</span>
-              </button>
-              <button
-                onClick={() => switchChannel("all")}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  activeChannel === "all"
-                    ? "bg-[#FEF08A] text-[#4A2C18] shadow-2xs border border-[#F7C93E]"
-                    : "text-[#7A5E4B] hover:text-[#3B2618]"
-                }`}
-              >
-                <Zap className="w-3.5 h-3.5" />
-                <span>All Masters</span>
-              </button>
-            </div>
           </div>
 
           {/* Search Bar & Quick Filters */}
@@ -490,7 +444,7 @@ function AstrologersListContent() {
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A5E4B]" />
               <input
                 type="text"
-                placeholder="Search by name, skill (Vedic, Tarot, Kundli), or language..."
+                placeholder="Search by name, skill (Vedic, Tarot, Numerology), or language..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-9 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-2xl text-xs sm:text-sm text-[#3B2618] placeholder-[#71717A] focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A] transition-all shadow-2xs"
@@ -532,13 +486,13 @@ function AstrologersListContent() {
             </div>
           </div>
 
-          {/* Category Chips Carousel */}
-          <div className="flex gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none">
+          {/* Category Chips (2-line wrapped layout, no horizontal scroll) */}
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
                   selectedCategory === cat
                     ? "bg-[#FEF08A] text-[#4A2C18] border border-[#F7C93E] shadow-2xs"
                     : "bg-[#FBF6EE] text-[#7A5E4B] border border-[#DECBB3] hover:bg-[#EAD9C3]"
@@ -813,61 +767,69 @@ function AstrologersListContent() {
                   </div>
                 </div>
 
-                {/* Direct Action Buttons: Chat & Call */}
-                <div className="mt-3.5 pt-3 border-t border-[#DECBB3]/60 grid grid-cols-2 gap-2">
-                  {/* Chat Button (Always prominent) */}
-                  <button
-                    onClick={() => handleStartChat(astro)}
-                    disabled={user?.id === astro.id || astro.is_chat_enabled === false}
-                    className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl transition-all font-bold text-xs shadow-2xs cursor-pointer active:scale-98 disabled:opacity-50 ${
-                      user?.id === astro.id
-                        ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
-                        : astro.is_chat_enabled === false
-                        ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
-                        : astro.is_busy
-                        ? "bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300"
-                        : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
-                    }`}
-                  >
-                    <MessageSquare className="w-3.5 h-3.5 text-[#3B2618]" />
-                    <span>
-                      {user?.id === astro.id
-                        ? "Your Profile"
-                        : astro.is_chat_enabled === false
-                        ? "Chat Disabled"
-                        : astro.is_busy
-                        ? "Wait in Queue (Chat)"
-                        : astro.is_online
-                        ? "Chat"
-                        : "Request Chat"}
-                    </span>
-                  </button>
+                {/* Direct Action Button: Call-only in Call mode, Chat-only in Chat mode */}
+                <div
+                  className={`mt-3.5 pt-3 border-t border-[#DECBB3]/60 grid gap-2 ${
+                    activeChannel === "all" ? "grid-cols-2" : "grid-cols-1"
+                  }`}
+                >
+                  {/* Chat Button */}
+                  {activeChannel !== "call" && (
+                    <button
+                      onClick={() => handleStartChat(astro)}
+                      disabled={user?.id === astro.id || astro.is_chat_enabled === false}
+                      className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl transition-all font-bold text-xs shadow-2xs cursor-pointer active:scale-98 disabled:opacity-50 ${
+                        user?.id === astro.id
+                          ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
+                          : astro.is_chat_enabled === false
+                          ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
+                          : astro.is_busy
+                          ? "bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300"
+                          : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
+                      }`}
+                    >
+                      <MessageSquare className="w-3.5 h-3.5 text-[#3B2618]" />
+                      <span>
+                        {user?.id === astro.id
+                          ? "Your Profile"
+                          : astro.is_chat_enabled === false
+                          ? "Chat Disabled"
+                          : astro.is_busy
+                          ? "Wait in Queue (Chat)"
+                          : astro.is_online
+                          ? "Chat"
+                          : "Request Chat"}
+                      </span>
+                    </button>
+                  )}
 
                   {/* Call Button */}
-                  <button
-                    onClick={() => handleStartCall(astro)}
-                    disabled={user?.id === astro.id || astro.is_call_enabled === false}
-                    className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl transition-all font-bold text-xs shadow-2xs cursor-pointer active:scale-98 disabled:opacity-50 ${
-                      user?.id === astro.id
-                        ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
-                        : astro.is_call_enabled === false
-                        ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
-                        : astro.is_busy
-                        ? "bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"
-                        : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
-                    }`}
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#3B2618]" />
-                    <span>
-                      {user?.id === astro.id
-                        ? "Your Profile"
-                        : astro.is_call_enabled === false
-                        ? "Call Disabled"
-                        : astro.is_busy
-                        ? "Wait in Queue (Call)"
-                        : "Call"}
-                    </span>
-                  </button>
+                  {activeChannel !== "chat" && (
+                    <button
+                      onClick={() => handleStartCall(astro)}
+                      disabled={user?.id === astro.id || astro.is_call_enabled === false}
+                      className={`flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl transition-all font-bold text-xs shadow-2xs cursor-pointer active:scale-98 disabled:opacity-50 ${
+                        user?.id === astro.id
+                          ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
+                          : astro.is_call_enabled === false
+                          ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
+                          : astro.is_busy
+                          ? "bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"
+                          : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
+                      }`}
+                    >
+                      <Phone className="w-3.5 h-3.5 text-[#3B2618]" />
+                      <span>
+                        {user?.id === astro.id
+                          ? "Your Profile"
+                          : astro.is_call_enabled === false
+                          ? "Call Disabled"
+                          : astro.is_busy
+                          ? "Wait in Queue (Call)"
+                          : "Call"}
+                      </span>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}

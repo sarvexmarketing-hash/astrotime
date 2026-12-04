@@ -70,7 +70,7 @@ function FreeKundliSvg() {
   );
 }
 
-function GemstonesSvg() {
+function MuhurthamSvg() {
   return (
     <svg
       viewBox="0 0 36 36"
@@ -82,35 +82,13 @@ function GemstonesSvg() {
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {/* Sparkling Faceted Gemstone */}
-      <path d="M12 12h12l5 6-11 12L7 18l5-6Z" />
-      <path d="M7 18h22" />
-      <path d="M12 12l2.5 6L18 30l3.5-12L24 12" />
-      <path d="M18 6v3" />
-      <path d="M10 8l2 2" />
-      <path d="M26 8l-2 2" />
-    </svg>
-  );
-}
-
-function KundliMatchingSvg() {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      className="w-7 h-7"
-      fill="none"
-      stroke="#3B2618"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Interlocking Matching Rings */}
-      <circle cx="14" cy="20" r="6.5" />
-      <circle cx="22" cy="20" r="6.5" />
-      <path d="M11 10l3 3.5" />
-      <path d="M25 10l-3 3.5" />
-      <path d="M18 8v3" />
+      {/* Panchang Calendar + Auspicious Muhurtham Clock */}
+      <rect x="6.5" y="9" width="23" height="20.5" rx="3" />
+      <path d="M6.5 14.5h23" />
+      <path d="M12 6.5v4.5" />
+      <path d="M24 6.5v4.5" />
+      <circle cx="18" cy="22" r="4.5" />
+      <path d="M18 19.6V22l1.8 1.2" />
     </svg>
   );
 }
@@ -249,9 +227,9 @@ export default function MobileHomeView({
         </form>
       </div>
 
-      {/* 2. Quick Service Circles (Matching logos — NO Free Chat, NO Blogs) */}
-      <section className="px-3 pt-4 pb-2">
-        <div className="grid grid-cols-4 gap-2">
+      {/* 2. Quick Service Circles (Daily Horoscope, Free Kundli, Muhurtham — NO Gemstones, Free Chat, or Blogs) */}
+      <section className="px-4 pt-4 pb-2">
+        <div className="grid grid-cols-3 gap-3 max-w-[330px] mx-auto">
           <button
             type="button"
             onClick={() => setShowHoroscopeSheet(true)}
@@ -282,28 +260,14 @@ export default function MobileHomeView({
           </Link>
 
           <Link
-            href="/shop"
-            className="flex flex-col items-center gap-1.5 group"
-          >
-            <div className="w-14 h-14 rounded-full bg-[#F7C93E] border-2 border-[#EAB308] shadow-xs flex items-center justify-center group-active:scale-95 transition-transform">
-              <GemstonesSvg />
-            </div>
-            <span className="text-[11px] font-semibold text-[#5A3E2B] text-center leading-tight">
-              Gemstones
-            </span>
-          </Link>
-
-          <Link
             href="/muhurat"
             className="flex flex-col items-center gap-1.5 group"
           >
             <div className="w-14 h-14 rounded-full bg-[#F7C93E] border-2 border-[#EAB308] shadow-xs flex items-center justify-center group-active:scale-95 transition-transform">
-              <KundliMatchingSvg />
+              <MuhurthamSvg />
             </div>
             <span className="text-[11px] font-semibold text-[#5A3E2B] text-center leading-tight">
-              Kundli
-              <br />
-              Matching
+              Muhurtham
             </span>
           </Link>
         </div>
