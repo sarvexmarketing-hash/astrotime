@@ -81,22 +81,19 @@ export default function SettingsPage() {
 
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-12">
-      {/* Top App Bar matching Image 2 */}
-      <header className="sticky top-0 z-30 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/80">
-        <div className="max-w-lg mx-auto px-4 h-14 flex items-center gap-3">
+      <div className="max-w-lg mx-auto px-4 pt-3 space-y-5">
+        {/* Sub-page Back Bar below Unified Global Navbar */}
+        <div className="flex items-center gap-2 pb-1 border-b border-[#DECBB3]/60">
           <button
             type="button"
             onClick={() => router.back()}
             aria-label="Go Back"
             className="p-1.5 -ml-1.5 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] cursor-pointer"
           >
-            <ChevronLeft className="w-6 h-6" />
+            <ChevronLeft className="w-5 h-5" />
           </button>
           <h1 className="text-lg font-extrabold text-[#3B2618]">Settings</h1>
         </div>
-      </header>
-
-      <div className="max-w-lg mx-auto px-4 pt-4 space-y-5">
         {/* 1. Chat & Live Events Toggles */}
         <section className="rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] divide-y divide-[#DECBB3]/60 shadow-2xs overflow-hidden">
           <div className="px-4 py-3.5 flex items-center justify-between gap-3">

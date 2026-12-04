@@ -50,17 +50,17 @@ export default function Navbar() {
     };
   }, [user]);
 
-  // Completely hide customer header on /admin and /astrologer routes
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/astrologer")) {
+  // Completely hide customer header ONLY on /admin* and /astrologer* portals (not /astrologers)
+  if (
+    pathname === "/admin" ||
+    pathname?.startsWith("/admin/") ||
+    pathname === "/astrologer" ||
+    pathname?.startsWith("/astrologer/")
+  ) {
     return null;
   }
 
   const isHome = pathname === "/";
-  const isCustomMobileHeader =
-    isHome ||
-    pathname === "/pooja" ||
-    pathname === "/support" ||
-    pathname === "/settings";
   const firstName =
     (
       user?.fullName ||
@@ -99,9 +99,8 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Phone Home Top Bar (< 768px on Home): Creamish Brown matching mobile reference */}
-      {isHome && (
-        <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/70 md:hidden">
+      {/* Unified Mobile Top Navbar (< 768px): Same across all customer pages */}
+      <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/70 md:hidden">
           <div className="px-3 h-16 flex items-center justify-between gap-1.5">
             {/* Left: Profile + Menu Badge + Greeting */}
             <div className="flex items-center gap-2 min-w-0">
@@ -257,14 +256,9 @@ export default function Navbar() {
             </div>
           </div>
         </header>
-      )}
 
-      {/* Responsive Header: Desktop & Inner Pages Creamish Brown AstroTime Navigation */}
-      <header
-        className={`${
-          isCustomMobileHeader ? "hidden md:block" : "block"
-        } sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b-2 border-[#DECBB3] shadow-xs`}
-      >
+      {/* Responsive Header: Desktop & Tablet Creamish Brown AstroTime Navigation */}
+      <header className="hidden md:block sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b-2 border-[#DECBB3] shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           {/* Left: Menu / Back + Logo + Brand */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

@@ -6,8 +6,14 @@ import { usePathname } from "next/navigation";
 export default function Footer() {
   const pathname = usePathname();
 
-  // Hide on homepage (which has its own 1:1 FooterSection) and on admin/astrologer portals
-  if (pathname === "/" || pathname?.startsWith("/admin") || pathname?.startsWith("/astrologer")) {
+  // Hide on homepage (which has its own 1:1 FooterSection) and on admin/astrologer portals (not /astrologers)
+  if (
+    pathname === "/" ||
+    pathname === "/admin" ||
+    pathname?.startsWith("/admin/") ||
+    pathname === "/astrologer" ||
+    pathname?.startsWith("/astrologer/")
+  ) {
     return null;
   }
 

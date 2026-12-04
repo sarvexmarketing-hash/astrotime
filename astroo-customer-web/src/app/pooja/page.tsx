@@ -9,15 +9,12 @@ import { PoojaService as PoojaItem } from "@/lib/types";
 import { SEED_POOJA_AND_SHOP } from "@/lib/mock-store";
 import {
   Search,
-  Calendar,
   X,
   CheckCircle,
   Loader2,
   Clock,
   Sparkles,
   History,
-  Menu,
-  User,
   ArrowRight,
   Star,
 } from "lucide-react";
@@ -361,77 +358,31 @@ export default function PoojaPage() {
 
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-28">
-      {/* Mobile Remedies Header (Matches AstroRemedy reference in Creamish Brown) */}
-      <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/80 md:hidden">
-        <div className="px-4 h-14 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <button
-              type="button"
-              onClick={() =>
-                window.dispatchEvent(new CustomEvent("astro_open_drawer"))
-              }
-              aria-label="Open Menu"
-              className="relative w-9 h-9 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center shrink-0 cursor-pointer"
-            >
-              <User className="w-5 h-5 text-[#5A3E2B]" />
-              <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FBF6EE] border border-[#DECBB3] flex items-center justify-center">
-                <Menu className="w-2.5 h-2.5 text-[#3B2618]" />
-              </span>
-            </button>
-            <h1 className="text-base font-extrabold text-[#3B2618] truncate">
-              AstroRemedy
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <Link
-              href="/bookings"
-              className="h-8 px-3 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#EAB308] flex items-center gap-1.5 text-xs font-bold text-[#3B2618] shadow-2xs"
-            >
-              <History className="w-3.5 h-3.5 text-[#9A5B25]" />
-              <span>Orders</span>
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setIsSearchActive(!isSearchActive)}
-              aria-label="Search Remedies"
-              className="w-8 h-8 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] cursor-pointer"
-            >
-              {isSearchActive ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Search className="w-5 h-5" />
-              )}
-            </button>
-          </div>
-        </div>
-      </header>
-
       <div className="max-w-3xl mx-auto px-4 pt-3 space-y-4">
-        {/* Desktop Header Row */}
-        <div className="hidden md:flex items-center justify-between py-2 border-b border-[#DECBB3]">
+        {/* Top Title + Orders & Search Row (Mobile & Desktop unified under global top navbar) */}
+        <div className="flex items-center justify-between py-1.5 border-b border-[#DECBB3]">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#3B2618]">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-[#3B2618]">
               AstroRemedy &amp; Sacred Pooja
             </h1>
-            <p className="text-xs text-[#7A5E4B]">
+            <p className="hidden md:block text-xs text-[#7A5E4B]">
               Authentic Vedic Poojas, Muhurtam Pooja, Gemstones &amp; All Cosmic
               Tools
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/bookings"
-              className="px-4 py-2 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#EAB308] flex items-center gap-1.5 text-xs font-bold text-[#3B2618]"
+              className="h-8 sm:h-9 px-3 sm:px-4 rounded-full bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#EAB308] flex items-center gap-1.5 text-xs font-bold text-[#3B2618] shadow-2xs"
             >
-              <History className="w-4 h-4 text-[#9A5B25]" />
-              <span>Orders &amp; Bookings</span>
+              <History className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#9A5B25]" />
+              <span>Orders</span>
             </Link>
             <button
               type="button"
               onClick={() => setIsSearchActive(!isSearchActive)}
-              className="p-2 rounded-full bg-[#FBF6EE] border border-[#DECBB3] hover:bg-[#EFE3D3] text-[#3B2618] cursor-pointer"
+              aria-label="Search Remedies"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FBF6EE] border border-[#DECBB3] hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] cursor-pointer"
             >
               {isSearchActive ? (
                 <X className="w-4 h-4" />

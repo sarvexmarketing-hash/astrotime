@@ -25,6 +25,28 @@ function RemediesHandsIcon({ active }: { active: boolean }) {
   );
 }
 
+function MuhurthamNavIcon({ active }: { active: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-5 h-5"
+      fill="none"
+      stroke={active ? "#3B2618" : "#7A5E4B"}
+      strokeWidth={active ? 2.1 : 1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+      <path d="M3.5 9.5h17" />
+      <path d="M8 3v3.5" />
+      <path d="M16 3v3.5" />
+      <circle cx="12" cy="14.8" r="3.2" />
+      <path d="M12 13.2v1.6l1.2.8" />
+    </svg>
+  );
+}
+
 function BottomNavInner() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -50,8 +72,9 @@ function BottomNavInner() {
   const isCall = pathname === "/astrologers" && channel === "call";
   const isChat = pathname === "/astrologers" && channel !== "call";
   const isRemedies = pathname === "/pooja" || pathname === "/shop";
+  const isMuhurtham = pathname === "/muhurat";
 
-  // Exact sequence requested: Home, Call, Chat, Remedies
+  // Exact sequence requested: Home, Call, Chat, Remedies, Muhurtham
   const tabs = [
     {
       key: "home",
@@ -99,12 +122,19 @@ function BottomNavInner() {
       active: isRemedies,
       renderIcon: (active: boolean) => <RemediesHandsIcon active={active} />,
     },
+    {
+      key: "muhurtham",
+      label: "Muhurtham",
+      href: "/muhurat",
+      active: isMuhurtham,
+      renderIcon: (active: boolean) => <MuhurthamNavIcon active={active} />,
+    },
   ];
 
   return (
     <nav
       aria-label="Mobile Bottom Navigation"
-      className="fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#FBF6EE]/95 backdrop-blur-md border-t-2 border-[#DECBB3] grid grid-cols-4 items-center md:hidden shadow-[0_-4px_16px_rgba(59,38,24,0.06)]"
+      className="fixed bottom-0 left-0 right-0 z-40 h-16 bg-[#FBF6EE]/95 backdrop-blur-md border-t-2 border-[#DECBB3] grid grid-cols-5 items-center md:hidden shadow-[0_-4px_16px_rgba(59,38,24,0.06)]"
     >
       {tabs.map((tab) => (
         <Link
@@ -115,14 +145,14 @@ function BottomNavInner() {
           }`}
         >
           <span
-            className={`px-3 py-1 rounded-full transition-colors ${
+            className={`px-2.5 py-1 rounded-full transition-colors ${
               tab.active ? "bg-[#F7C93E]/35" : ""
             }`}
           >
             {tab.renderIcon(tab.active)}
           </span>
           <span
-            className={`text-[11px] leading-tight ${
+            className={`text-[10px] sm:text-[11px] leading-tight ${
               tab.active ? "font-extrabold text-[#3B2618]" : "font-semibold text-[#7A5E4B]"
             }`}
           >

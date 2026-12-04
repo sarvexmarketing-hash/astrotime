@@ -11,7 +11,11 @@ export default function ClassicLoadingSplash() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<'visible' | 'fading' | 'hidden'>('visible');
 
-  const isPortalRoute = pathname?.startsWith('/admin') || pathname?.startsWith('/astrologer');
+  const isPortalRoute =
+    pathname === '/admin' ||
+    pathname?.startsWith('/admin/') ||
+    pathname === '/astrologer' ||
+    pathname?.startsWith('/astrologer/');
 
   useEffect(() => {
     const fadeTimer = setTimeout(() => setPhase('fading'), 3300);

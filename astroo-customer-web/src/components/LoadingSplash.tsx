@@ -7,7 +7,11 @@ export default function LoadingSplash() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<'visible' | 'fading' | 'hidden'>('visible');
 
-  const isPortalRoute = pathname?.startsWith('/admin') || pathname?.startsWith('/astrologer');
+  const isPortalRoute =
+    pathname === '/admin' ||
+    pathname?.startsWith('/admin/') ||
+    pathname === '/astrologer' ||
+    pathname?.startsWith('/astrologer/');
 
   useEffect(() => {
     if (isPortalRoute) return;
