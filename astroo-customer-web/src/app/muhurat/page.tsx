@@ -1,31 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
-import { astrologyService } from "@/services/astrology";
-import {
-  ArrowLeft,
-  Search,
-  Sparkles,
-  Calendar,
-  Clock,
-  Heart,
-  Home,
-  Baby,
-  Car,
-  Briefcase,
-  GraduationCap,
-  Plane,
-  Sun,
-  Loader2,
-  CheckCircle,
-} from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 
 export default function MuhuratPage() {
   const router = useRouter();
-  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split("T")[0]);
-  const [muhuratData, setMuhuratData] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
   // Categories from mobile app (MuhuratScreen.kt line 82)
   const categories = [
@@ -38,22 +18,6 @@ export default function MuhuratPage() {
     { id: "travel", title: "Yatra & Long Travel", icon: "✈️", desc: "Auspicious departure timing avoiding Disha Shool." },
     { id: "religious", title: "Religious Ceremonies", icon: "🕉️", desc: "Havan, Yagna, Satyanarayan Katha, and spiritual observances." },
   ];
-
-  useEffect(() => {
-    loadMuhurat(selectedDate);
-  }, [selectedDate]);
-
-  const loadMuhurat = async (date: string) => {
-    try {
-      setIsLoading(true);
-      const data = await astrologyService.calculateMuhurat({ date });
-      setMuhuratData(data);
-    } catch (err) {
-      console.error("Failed to calculate muhurat:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
@@ -83,46 +47,6 @@ export default function MuhuratPage() {
           <p className="text-xs sm:text-sm text-[#7A5E4B] leading-relaxed">
             Choose a Muhurat to discover the most favorable date and time for your important life events.
           </p>
-        </div>
-
-        {/* Date Selector for Panchang Muhurat */}
-        <div className="p-4 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] shadow-2xs space-y-2">
-          <div className="flex items-center justify-between">
-            <label className="text-xs font-bold text-[#3B2618]">Calculate Daily Shubh Choghadiya</label>
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="px-3 py-1.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl text-xs font-semibold text-[#3B2618] focus:outline-none"
-            />
-          </div>
-
-          {isLoading ? (
-            <div className="py-6 flex justify-center text-xs text-[#7A5E4B] gap-2 items-center">
-              <Loader2 className="w-4 h-4 animate-spin text-[#9A5B25]" />
-              <span>Consulting Vedic Panchang...</span>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-2.5 pt-2">
-              <div className="p-3 rounded-xl bg-[#DCFCE7] border border-emerald-200">
-                <span className="text-[10px] text-[#166534] font-bold block uppercase tracking-wider">
-                  Abhijit Muhurat (Auspicious)
-                </span>
-                <span className="text-sm font-bold text-[#15803D] mt-0.5 block">
-                  {muhuratData?.abhijit_muhurat ? `${muhuratData.abhijit_muhurat.start} – ${muhuratData.abhijit_muhurat.end}` : "11:54 AM – 12:46 PM"}
-                </span>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#FEE2E2] border border-red-200">
-                <span className="text-[10px] text-[#991B1B] font-bold block uppercase tracking-wider">
-                  Rahu Kaal (Avoid)
-                </span>
-                <span className="text-sm font-bold text-[#B91C1C] mt-0.5 block">
-                  {muhuratData?.rahu_kaal ? `${muhuratData.rahu_kaal.start} – ${muhuratData.rahu_kaal.end}` : "04:30 PM – 06:00 PM"}
-                </span>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* Categories List (MuhuratScreen.kt lines 81-89) */}
