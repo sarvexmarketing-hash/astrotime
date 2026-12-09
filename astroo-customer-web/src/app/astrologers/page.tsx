@@ -10,24 +10,17 @@ import { walletService } from "@/services/wallet";
 import { Astrologer } from "@/lib/types";
 import WalletModal from "@/components/WalletModal";
 import {
-  Search,
   Star,
   CheckCircle2,
   MessageSquare,
   Phone,
-  Video,
   Languages,
   Briefcase,
   SlidersHorizontal,
-  Sparkles,
   X,
   Loader2,
-  AlertCircle,
-  Clock,
-  ShieldCheck,
   ChevronRight,
-  TrendingUp,
-  UserCheck,
+  ChevronDown,
   ArrowLeft,
 } from "lucide-react";
 
@@ -165,6 +158,7 @@ function AstrologersListContent() {
   const [selectedCategory, setSelectedCategory] = useState(
     isPalmView ? "Palmistry" : (initialSpecialization || "All")
   );
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
 
   // Keep activeChannel and searchQuery synced when navigating via Bottom Nav (?channel=chat|call)
@@ -401,106 +395,69 @@ function AstrologersListContent() {
 
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-28">
-      {/* ── Top Hero / Mode Banner ── */}
-      <section className="bg-gradient-to-b from-[#EAD9C3] via-[#EFE3D3] to-[#F5ECE0] border-b border-[#DECBB3] pt-6 pb-6 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto space-y-4">
-          {/* Header Title */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF6EE] hover:bg-[#FEF08A] text-[#3B2618] text-xs font-bold border border-[#DECBB3] shadow-2xs transition-all cursor-pointer"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#9A5B25]" />
-                  <span>Back to Home</span>
-                </Link>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF08A] text-[#4A2C18] text-xs font-bold border border-[#F7C93E]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#9A5B25]" />
-                  <span>Verified Vedic Practitioners</span>
-                </div>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#3B2618] tracking-tight">
-                {isMuhuratView
-                  ? "Book Auspicious Muhurtham Astrologer"
-                  : activeChannel === "call"
-                  ? "Call an Astrologer"
-                  : "Chat with Astrologer"}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#7A5E4B] max-w-2xl mt-1">
-                {isMuhuratView
-                  ? "Consult certified Vedic Astrologers authorized by AstroTime to calculate accurate Shubh Muhurat for Vivah, Griha Pravesh, Namkaran & business inaugurations."
-                  : activeChannel === "call"
-                  ? "Talk directly to India's top certified Vedic Pandits, Tarot masters & Numerologists via crystal-clear voice calling."
-                  : "Connect instantly with top certified Vedic Astrologers, Kundli Readers & Tarot Masters for 1-on-1 private live chat guidance."}
-              </p>
-            </div>
-          </div>
+      {/* ── Minimal Top Bar: Only Back to Home + Vertical Scrollable Filters ── */}
+      <section className="bg-[#EFE3D3]/70 border-b border-[#DECBB3] py-3 px-4 sm:px-6 relative z-30">
+        <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FBF6EE] hover:bg-[#FEF08A] text-[#3B2618] text-xs font-extrabold border border-[#DECBB3] shadow-2xs transition-all cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#9A5B25]" />
+            <span>Back to Home</span>
+          </Link>
 
-          {/* Search Bar & Quick Filters */}
-          <div className="pt-2 flex flex-col sm:flex-row gap-3">
-            {/* Search Input */}
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A5E4B]" />
-              <input
-                type="text"
-                placeholder="Search by name, skill (Vedic, Tarot, Numerology), or language..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-2xl text-xs sm:text-sm text-[#3B2618] placeholder-[#71717A] focus:outline-none focus:border-[#F7C93E] focus:ring-2 focus:ring-[#FEF08A] transition-all shadow-2xs"
+          {/* Filters Dropdown (Top-to-Bottom Vertical Scroll for All, Vedic, Palmistry, Numerology, etc.) */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((prev) => !prev)}
+              aria-expanded={filtersOpen}
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] text-xs font-extrabold shadow-2xs cursor-pointer transition-colors"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <span>
+                Filters{selectedCategory !== "All" ? `: ${selectedCategory}` : ""}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${
+                  filtersOpen ? "rotate-180" : ""
+                }`}
               />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A5E4B] hover:text-[#3B2618]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
+            </button>
 
-            {/* Online Toggle & Sorting Dropdown */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setOnlyOnline(!onlyOnline)}
-                className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-2xs ${
-                  onlyOnline
-                    ? "bg-[#DCFCE7] text-[#15803D] border-[#86EFAC]"
-                    : "bg-[#FBF6EE] text-[#7A5E4B] border-[#DECBB3] hover:bg-[#EFE3D3]"
-                }`}
-              >
-                <span className={`w-2 h-2 rounded-full ${onlyOnline ? "bg-[#16A34A] animate-pulse" : "bg-zinc-400"}`} />
-                <span>Online Only</span>
-              </button>
-
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-[#FBF6EE] border border-[#DECBB3] text-[#3B2618] text-xs font-bold py-2.5 px-3 rounded-2xl focus:outline-none focus:border-[#F7C93E] cursor-pointer shadow-2xs"
-              >
-                <option value="rating">⭐ Top Rated</option>
-                <option value="experience">💼 Experience: High to Low</option>
-                <option value="price_asc">💰 Price: Low to High</option>
-                <option value="price_desc">💰 Price: High to Low</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Category Chips (2-line wrapped layout, no horizontal scroll) */}
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? "bg-[#FEF08A] text-[#4A2C18] border border-[#F7C93E] shadow-2xs"
-                    : "bg-[#FBF6EE] text-[#7A5E4B] border border-[#DECBB3] hover:bg-[#EAD9C3]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {filtersOpen && (
+              <>
+                <div
+                  className="fixed inset-0 z-20"
+                  onClick={() => setFiltersOpen(false)}
+                />
+                <div className="absolute right-0 mt-2 w-52 max-h-56 overflow-y-auto rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xl z-30 flex flex-col divide-y divide-[#DECBB3]/60">
+                  {CATEGORIES.map((cat) => {
+                    const active = selectedCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCategory(cat);
+                          setFiltersOpen(false);
+                        }}
+                        className={`w-full px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer flex items-center justify-between ${
+                          active
+                            ? "bg-[#FEF08A] text-[#3B2618]"
+                            : "text-[#5A3E2B] hover:bg-[#EFE3D3]"
+                        }`}
+                      >
+                        <span>{cat}</span>
+                        {active && (
+                          <span className="w-2 h-2 rounded-full bg-[#9A5B25]" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -636,8 +593,8 @@ function AstrologersListContent() {
                               ? "bg-purple-600 text-white"
                               : "bg-amber-600 text-white"
                             : astro.is_online
-                            ? "bg-emerald-500 text-white"
-                            : "bg-zinc-400 text-white"
+                            ? "bg-emerald-600 text-white"
+                            : "bg-[#DC2626] text-white"
                         }`}
                       >
                         <span
@@ -773,7 +730,7 @@ function AstrologersListContent() {
                     activeChannel === "all" ? "grid-cols-2" : "grid-cols-1"
                   }`}
                 >
-                  {/* Chat Button */}
+                  {/* Chat Button (Green when online, Red when offline) */}
                   {activeChannel !== "call" && (
                     <button
                       onClick={() => handleStartChat(astro)}
@@ -783,12 +740,18 @@ function AstrologersListContent() {
                           ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
                           : astro.is_chat_enabled === false
                           ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
-                          : astro.is_busy
-                          ? "bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-300"
-                          : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
+                          : astro.is_online
+                          ? "bg-[#16A34A] hover:bg-[#15803D] text-white border border-[#15803D]"
+                          : "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-[#B91C1C]"
                       }`}
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-[#3B2618]" />
+                      <MessageSquare
+                        className={`w-3.5 h-3.5 ${
+                          user?.id === astro.id || astro.is_chat_enabled === false
+                            ? "text-[#7A5E4B]"
+                            : "text-white"
+                        }`}
+                      />
                       <span>
                         {user?.id === astro.id
                           ? "Your Profile"
@@ -798,12 +761,12 @@ function AstrologersListContent() {
                           ? "Wait in Queue (Chat)"
                           : astro.is_online
                           ? "Chat"
-                          : "Request Chat"}
+                          : "Offline (Request Chat)"}
                       </span>
                     </button>
                   )}
 
-                  {/* Call Button */}
+                  {/* Call Button (Green when online, Red when offline) */}
                   {activeChannel !== "chat" && (
                     <button
                       onClick={() => handleStartCall(astro)}
@@ -813,12 +776,18 @@ function AstrologersListContent() {
                           ? "bg-[#EAD9C3] text-[#7A5E4B] border border-[#DECBB3]"
                           : astro.is_call_enabled === false
                           ? "bg-[#EAD9C3] text-[#9C806C] border border-[#DECBB3] cursor-not-allowed"
-                          : astro.is_busy
-                          ? "bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300"
-                          : "bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308]"
+                          : astro.is_online
+                          ? "bg-[#16A34A] hover:bg-[#15803D] text-white border border-[#15803D]"
+                          : "bg-[#DC2626] hover:bg-[#B91C1C] text-white border border-[#B91C1C]"
                       }`}
                     >
-                      <Phone className="w-3.5 h-3.5 text-[#3B2618]" />
+                      <Phone
+                        className={`w-3.5 h-3.5 ${
+                          user?.id === astro.id || astro.is_call_enabled === false
+                            ? "text-[#7A5E4B]"
+                            : "text-white"
+                        }`}
+                      />
                       <span>
                         {user?.id === astro.id
                           ? "Your Profile"
@@ -826,7 +795,9 @@ function AstrologersListContent() {
                           ? "Call Disabled"
                           : astro.is_busy
                           ? "Wait in Queue (Call)"
-                          : "Call"}
+                          : astro.is_online
+                          ? "Call"
+                          : "Offline (Call)"}
                       </span>
                     </button>
                   )}

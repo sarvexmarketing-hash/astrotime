@@ -3,27 +3,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { Home, Phone, MessageCircle } from "lucide-react";
-
-function RemediesHandsIcon({ active }: { active: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="w-5 h-5"
-      fill="none"
-      stroke={active ? "#3B2618" : "#7A5E4B"}
-      strokeWidth={active ? 2.1 : 1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Folded Namaste / Remedies Hands matching reference icon */}
-      <path d="M12 3.5c-.8 0-1.4.7-1.7 1.8L8.2 13l-2.1 2.4c-.6.7-.5 1.8.2 2.4l1.4 1.1c.6.5 1.5.4 2-.2L12 16l2.3 2.7c.5.6 1.4.7 2 .2l1.4-1.1c.7-.6.8-1.7.2-2.4L15.8 13l-2.1-7.7c-.3-1.1-.9-1.8-1.7-1.8Z" />
-      <path d="M12 4.5V16" />
-      <path d="M7.5 20.5h9" />
-    </svg>
-  );
-}
+import { Home, Phone, MessageCircle, ShoppingBag } from "lucide-react";
 
 function MuhurthamNavIcon({ active }: { active: boolean }) {
   return (
@@ -71,10 +51,10 @@ function BottomNavInner() {
   const isHome = pathname === "/";
   const isCall = pathname === "/astrologers" && channel === "call";
   const isChat = pathname === "/astrologers" && channel !== "call";
-  const isRemedies = pathname === "/pooja" || pathname === "/shop";
   const isMuhurtham = pathname === "/muhurat";
+  const isStore = pathname === "/pooja" || pathname === "/shop";
 
-  // Exact sequence requested: Home, Call, Chat, Remedies, Muhurtham
+  // Exact sequence requested: Home, Call, Chat, Muhurtham, Store
   const tabs = [
     {
       key: "home",
@@ -116,18 +96,25 @@ function BottomNavInner() {
       ),
     },
     {
-      key: "remedies",
-      label: "Remedies",
-      href: "/pooja",
-      active: isRemedies,
-      renderIcon: (active: boolean) => <RemediesHandsIcon active={active} />,
-    },
-    {
       key: "muhurtham",
       label: "Muhurtham",
       href: "/muhurat",
       active: isMuhurtham,
       renderIcon: (active: boolean) => <MuhurthamNavIcon active={active} />,
+    },
+    {
+      key: "store",
+      label: "Store",
+      href: "/pooja",
+      active: isStore,
+      renderIcon: (active: boolean) => (
+        <ShoppingBag
+          className={`w-5 h-5 ${
+            active ? "text-[#3B2618]" : "text-[#7A5E4B]"
+          }`}
+          strokeWidth={active ? 2.2 : 1.8}
+        />
+      ),
     },
   ];
 

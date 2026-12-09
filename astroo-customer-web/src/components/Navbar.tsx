@@ -125,12 +125,12 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setWalletOpen(true)}
-                className="h-10 px-3 rounded-full bg-[#EAD9C3] hover:bg-[#DECBB3] border border-[#9A5B25]/50 flex items-center gap-1.5 text-xs font-bold text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
+                className="h-10 px-3 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center gap-1.5 text-xs font-extrabold text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
                 title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
               >
                 <Wallet className="w-4 h-4 text-[#3B2618]" />
                 <span>Add Cash</span>
-                <span className="w-5 h-5 rounded-full bg-[#3B2618] text-[#FBF6EE] flex items-center justify-center text-sm font-extrabold leading-none">
+                <span className="w-5 h-5 rounded-full bg-[#3B2618] text-[#F7C93E] flex items-center justify-center text-sm font-extrabold leading-none">
                   +
                 </span>
               </button>
@@ -139,7 +139,7 @@ export default function Navbar() {
                 type="button"
                 aria-label="Change Language"
                 title="Change Language (EN / HI)"
-                className="w-10 h-10 rounded-full hover:bg-[#EFE3D3] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors"
+                className="w-10 h-10 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
               >
                 {/* Stacked A / अ with curved swap arrows matching reference */}
                 <svg
