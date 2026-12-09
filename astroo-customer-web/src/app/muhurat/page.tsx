@@ -1,63 +1,158 @@
 "use client";
 
-import React from "react";
+import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Search } from "lucide-react";
+import { poojaService } from "@/services/pooja";
+import { SEED_POOJA_AND_SHOP } from "@/lib/mock-store";
+import { ArrowLeft, Search, X, CheckCircle, Loader2, Calendar } from "lucide-react";
+
+interface MuhuratCategory {
+  id: string;
+  title: string;
+  icon: string;
+  desc: string;
+  dakshina: number;
+}
+
+const CATEGORIES: MuhuratCategory[] = [
+  { id: "marriage", title: "Marriage Muhurtham", icon: "💍", desc: "Vivaha Muhurtham for lifelong marital harmony and prosperity.", dakshina: 1500 },
+  { id: "housewarming", title: "Griha Pravesh", icon: "🏡", desc: "Auspicious timing for entering a new home or house warming rituals.", dakshina: 1500 },
+  { id: "vehicle", title: "Vehicle Purchase", icon: "🚗", desc: "Vahan Kharidi Muhurat for safe journeys and vehicle longevity.", dakshina: 751 },
+  { id: "jobbusiness", title: "Job & Business Opening", icon: "💼", desc: "Shubh Muhurat for new ventures, office opening, or joining job.", dakshina: 1100 },
+  { id: "naming", title: "Namkaran Ceremony", icon: "👶", desc: "Auspicious naming ceremony timing according to Janma Nakshatra.", dakshina: 999 },
+  { id: "education", title: "Vidyaarambh & Study", icon: "🎓", desc: "Commencement of education, admission, or competitive exams.", dakshina: 751 },
+  { id: "travel", title: "Yatra & Long Travel", icon: "✈️", desc: "Auspicious departure timing avoiding Disha Shool.", dakshina: 501 },
+  { id: "religious", title: "Religious Ceremonies", icon: "🕉️", desc: "Havan, Yagna, Satyanarayan Katha, and spiritual observances.", dakshina: 1500 },
+];
 
 export default function MuhuratPage() {
   const router = useRouter();
+  const [searchActive, setSearchActive] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
-  // Categories from mobile app (MuhuratScreen.kt line 82)
-  const categories = [
-    { id: "marriage", title: "Marriage Muhurtham", icon: "💍", desc: "Vivaha Muhurtham for lifelong marital harmony and prosperity." },
-    { id: "housewarming", title: "Griha Pravesh", icon: "🏡", desc: "Auspicious timing for entering a new home or house warming rituals." },
-    { id: "vehicle", title: "Vehicle Purchase", icon: "🚗", desc: "Vahan Kharidi Muhurat for safe journeys and vehicle longevity." },
-    { id: "jobbusiness", title: "Job & Business Opening", icon: "💼", desc: "Shubh Muhurat for new ventures, office opening, or joining job." },
-    { id: "naming", title: "Namkaran Ceremony", icon: "👶", desc: "Auspicious naming ceremony timing according to Janma Nakshatra." },
-    { id: "education", title: "Vidyaarambh & Study", icon: "🎓", desc: "Commencement of education, admission, or competitive exams." },
-    { id: "travel", title: "Yatra & Long Travel", icon: "✈️", desc: "Auspicious departure timing avoiding Disha Shool." },
-    { id: "religious", title: "Religious Ceremonies", icon: "🕉️", desc: "Havan, Yagna, Satyanarayan Katha, and spiritual observances." },
-  ];
+  // Booking Modal State
+  const [selectedCategory, setSelectedCategory] = useState<MuhuratCategory | null>(null);
+  const [devoteeName, setDevoteeName] = useState("");
+  const [bookingDate, setBookingDate] = useState(new Date().toISOString().split("T")[0]);
+  const [bookingTime, setBookingTime] = useState("10:30");
+  const [city, setCity] = useState("");
+  const [gotra, setGotra] = useState("");
+  const [nakshatra, setNakshatra] = useState("");
+  const [sankalp, setSankalp] = useState("");
+  const [isBooking, setIsBooking] = useState(false);
+  const [bookingSuccess, setBookingSuccess] = useState<string | null>(null);
+
+  const filteredCategories = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return CATEGORIES;
+    return CATEGORIES.filter(
+      (c) => c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
+
+  const openBookingModal = (cat: MuhuratCategory) => {
+    setBookingSuccess(null);
+    setSelectedCategory(cat);
+  };
+
+  const handleConfirmBooking = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedCategory) return;
+
+    try {
+      setIsBooking(true);
+      await poojaService.bookService({
+        pooja_service_id: SEED_POOJA_AND_SHOP[0].id,
+        scheduled_date: bookingDate,
+        bookingDate,
+        bookingTime,
+        city: city || "India",
+        gotra: gotra || "Kashyapa",
+        nakshatra: nakshatra || undefined,
+        devotee_names: [devoteeName.trim() || "Seeker"],
+        sankalp: `Muhurtham: ${selectedCategory.title}${
+          sankalp ? ` | ${sankalp}` : ""
+        }`,
+      });
+      setBookingSuccess(
+        `${selectedCategory.title} booked for ${bookingDate} at ${bookingTime}!`
+      );
+    } catch (err: any) {
+      alert(err?.message || "Failed to book Muhurtham.");
+    } finally {
+      setIsBooking(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#F5ECE0] text-[#3B2618] pb-24">
       <div className="max-w-md sm:max-w-xl md:max-w-2xl mx-auto px-4 py-3 space-y-4">
-        {/* Top App Bar (MuhuratScreen.kt lines 33-49) */}
+        {/* Top App Bar */}
         <div className="flex items-center justify-between py-2 border-b border-[#DECBB3]/60">
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={() => router.back()}
-              className="p-2 -ml-2 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
+              className="p-2 -ml-2 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors cursor-pointer"
+              aria-label="Go Back"
             >
               <ArrowLeft className="w-6 h-6" />
             </button>
             <h1 className="text-xl font-bold text-[#3B2618]">Book Muhurtham</h1>
           </div>
 
-          <div className="p-2 text-[#7A5E4B]">
-            <Search className="w-5 h-5" />
+          <div className="flex items-center gap-1">
+            <Link
+              href="/bookings"
+              className="p-2 rounded-full hover:bg-[#EFE3D3] text-[#9A5B25] transition-colors"
+              title="My Bookings"
+            >
+              <Calendar className="w-5 h-5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSearchActive((prev) => !prev)}
+              className="p-2 rounded-full hover:bg-[#EFE3D3] text-[#7A5E4B] transition-colors cursor-pointer"
+              aria-label="Search Muhurtham"
+            >
+              {searchActive ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
+            </button>
           </div>
         </div>
 
-        {/* Headline & Description (MuhuratScreen.kt lines 66-78) */}
+        {/* Collapsible Search */}
+        {searchActive && (
+          <div>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search Marriage, Griha Pravesh, Vehicle, Naming..."
+              className="w-full px-4 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl text-xs sm:text-sm text-[#3B2618] focus:outline-none focus:border-[#9A5B25]"
+            />
+          </div>
+        )}
+
+        {/* Headline & Description */}
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-bold text-[#3B2618]">
             Book Your Auspicious Muhurtham
           </h2>
           <p className="text-xs sm:text-sm text-[#7A5E4B] leading-relaxed">
-            Choose a Muhurat to discover the most favorable date and time for your important life events.
+            Select an auspicious event below to reserve a personalized Vedic Muhurtham consultation and booking.
           </p>
         </div>
 
-        {/* Categories List (MuhuratScreen.kt lines 81-89) */}
+        {/* Categories List */}
         <div className="space-y-3 pt-2">
           <h3 className="text-sm font-bold text-[#3B2618]">Select Auspicious Event Category</h3>
           <div className="space-y-2.5">
-            {categories.map((cat) => (
+            {filteredCategories.map((cat) => (
               <div
                 key={cat.id}
-                onClick={() => router.push(`/astrologers?service=muhurat&channel=chat`)}
-                className="p-4 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] shadow-2xs hover:shadow-xs transition-all cursor-pointer flex items-center justify-between gap-3"
+                onClick={() => openBookingModal(cat)}
+                className="p-4 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] shadow-2xs hover:border-[#EAB308] hover:shadow-xs transition-all cursor-pointer flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-12 h-12 rounded-xl bg-[#FEF08A] border border-[#F7C93E] flex items-center justify-center text-2xl flex-shrink-0">
@@ -69,14 +164,174 @@ export default function MuhuratPage() {
                   </div>
                 </div>
 
-                <button className="px-3 py-1.5 rounded-lg bg-[#FEF08A] text-[#4A2C18] text-xs font-bold flex-shrink-0">
-                  Select
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    openBookingModal(cat);
+                  }}
+                  className="px-3.5 py-1.5 rounded-lg bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] text-[#3B2618] text-xs font-extrabold flex-shrink-0 cursor-pointer transition-colors"
+                >
+                  Book
                 </button>
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      {/* Muhurtham Booking Modal */}
+      {selectedCategory && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+          <div className="bg-[#FBF6EE] rounded-3xl p-5 max-w-md w-full shadow-2xl border border-[#DECBB3] space-y-4 max-h-[88vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#DECBB3]/60 pb-2.5">
+              <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                <span className="w-10 h-10 rounded-xl bg-[#FEF08A] border border-[#F7C93E] flex items-center justify-center text-xl shrink-0">
+                  {selectedCategory.icon}
+                </span>
+                <div className="min-w-0">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A5B25] block">
+                    Muhurtham Booking
+                  </span>
+                  <h3 className="text-base font-extrabold text-[#3B2618] truncate">
+                    {selectedCategory.title}
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory(null)}
+                className="p-1.5 rounded-full hover:bg-[#EFE3D3] cursor-pointer"
+                aria-label="Close Booking Modal"
+              >
+                <X className="w-5 h-5 text-[#5A3E2B]" />
+              </button>
+            </div>
+
+            {bookingSuccess ? (
+              <div className="py-6 text-center space-y-3">
+                <CheckCircle className="w-12 h-12 text-[#16A34A] mx-auto" />
+                <p className="text-sm font-extrabold text-[#166534]">{bookingSuccess}</p>
+                <div className="flex items-center justify-center gap-2 pt-2">
+                  <Link
+                    href="/bookings"
+                    className="px-4 py-2 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] text-xs font-extrabold text-[#3B2618]"
+                  >
+                    View Bookings ➔
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory(null)}
+                    className="px-4 py-2 rounded-xl bg-[#EFE3D3] border border-[#DECBB3] text-xs font-bold text-[#3B2618] cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleConfirmBooking} className="space-y-3 text-xs">
+                <div>
+                  <label className="block font-bold text-[#3B2618] mb-1">Full Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={devoteeName}
+                    onChange={(e) => setDevoteeName(e.target.value)}
+                    placeholder="e.g., Aarav Sharma"
+                    className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block font-bold text-[#3B2618] mb-1">Preferred Date</label>
+                    <input
+                      type="date"
+                      required
+                      value={bookingDate}
+                      onChange={(e) => setBookingDate(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-[#3B2618] mb-1">Preferred Time</label>
+                    <input
+                      type="time"
+                      required
+                      value={bookingTime}
+                      onChange={(e) => setBookingTime(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block font-bold text-[#3B2618] mb-1">City / Place</label>
+                    <input
+                      type="text"
+                      required
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="e.g., Hyderabad"
+                      className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-[#3B2618] mb-1">Gotra</label>
+                    <input
+                      type="text"
+                      value={gotra}
+                      onChange={(e) => setGotra(e.target.value)}
+                      placeholder="e.g., Kashyapa"
+                      className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-bold text-[#3B2618] mb-1">Janma Nakshatra / Rashi (Optional)</label>
+                  <input
+                    type="text"
+                    value={nakshatra}
+                    onChange={(e) => setNakshatra(e.target.value)}
+                    placeholder="e.g., Rohini Nakshatra / Vrishabha Rashi"
+                    className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-bold text-[#3B2618] mb-1">Notes / Sankalp</label>
+                  <textarea
+                    rows={2}
+                    value={sankalp}
+                    onChange={(e) => setSankalp(e.target.value)}
+                    placeholder="Any specific details for the Pandit..."
+                    className="w-full px-3 py-2 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl focus:outline-none focus:border-[#9A5B25] resize-none"
+                  />
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    disabled={isBooking}
+                    className="w-full py-2.5 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] text-[#3B2618] font-extrabold text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    {isBooking ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Confirming Booking...</span>
+                      </>
+                    ) : (
+                      <span>Confirm Muhurtham Booking (₹{selectedCategory.dakshina})</span>
+                    )}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
