@@ -238,7 +238,7 @@ export default function MobileHomeView({
             <div className="w-14 h-14 rounded-full bg-[#F7C93E] border-2 border-[#EAB308] shadow-xs flex items-center justify-center group-active:scale-95 transition-transform">
               <DailyHoroscopeSvg />
             </div>
-            <span className="text-[11px] font-semibold text-[#5A3E2B] text-center leading-tight">
+            <span className="text-xs font-semibold text-[#5A3E2B] text-center leading-tight">
               Daily
               <br />
               Horoscope
@@ -252,7 +252,7 @@ export default function MobileHomeView({
             <div className="w-14 h-14 rounded-full bg-[#F7C93E] border-2 border-[#EAB308] shadow-xs flex items-center justify-center group-active:scale-95 transition-transform">
               <FreeKundliSvg />
             </div>
-            <span className="text-[11px] font-semibold text-[#5A3E2B] text-center leading-tight">
+            <span className="text-xs font-semibold text-[#5A3E2B] text-center leading-tight">
               Free
               <br />
               Kundli
@@ -266,7 +266,7 @@ export default function MobileHomeView({
             <div className="w-14 h-14 rounded-full bg-[#F7C93E] border-2 border-[#EAB308] shadow-xs flex items-center justify-center group-active:scale-95 transition-transform">
               <MuhurthamSvg />
             </div>
-            <span className="text-[11px] font-semibold text-[#5A3E2B] text-center leading-tight">
+            <span className="text-xs font-semibold text-[#5A3E2B] text-center leading-tight">
               Muhurtham
             </span>
           </Link>
@@ -304,10 +304,10 @@ export default function MobileHomeView({
 
           <div className="flex-1 min-w-0 space-y-2">
             <div>
-              <h3 className="text-sm font-extrabold text-[#3B2618] truncate">
+              <h3 className="text-base font-extrabold text-[#3B2618] truncate">
                 {primarySession.astrologer_name || "Pt. Javed Sayed"}
               </h3>
-              <p className="text-[11px] font-medium text-[#7A5E4B]">
+              <p className="text-xs font-medium text-[#7A5E4B]">
                 {sessionDateFormatted}
               </p>
             </div>
@@ -371,10 +371,10 @@ export default function MobileHomeView({
                   )}
                 </div>
 
-                <h3 className="mt-2 text-xs font-extrabold text-[#3B2618] truncate w-full">
+                <h3 className="mt-2 text-sm font-extrabold text-[#3B2618] truncate w-full">
                   {astro.display_name}
                 </h3>
-                <p className="text-[11px] font-medium text-[#7A5E4B] mt-0.5">
+                <p className="text-xs font-medium text-[#7A5E4B] mt-0.5">
                   ₹ {astro.per_minute_rate}/min
                 </p>
 

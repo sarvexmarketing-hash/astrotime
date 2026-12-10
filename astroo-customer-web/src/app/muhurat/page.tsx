@@ -10,20 +10,68 @@ import { ArrowLeft, Search, X, CheckCircle, Loader2, Calendar } from "lucide-rea
 interface MuhuratCategory {
   id: string;
   title: string;
-  icon: string;
+  image: string;
   desc: string;
   dakshina: number;
 }
 
 const CATEGORIES: MuhuratCategory[] = [
-  { id: "marriage", title: "Marriage Muhurtham", icon: "💍", desc: "Vivaha Muhurtham for lifelong marital harmony and prosperity.", dakshina: 1500 },
-  { id: "housewarming", title: "Griha Pravesh", icon: "🏡", desc: "Auspicious timing for entering a new home or house warming rituals.", dakshina: 1500 },
-  { id: "vehicle", title: "Vehicle Purchase", icon: "🚗", desc: "Vahan Kharidi Muhurat for safe journeys and vehicle longevity.", dakshina: 751 },
-  { id: "jobbusiness", title: "Job & Business Opening", icon: "💼", desc: "Shubh Muhurat for new ventures, office opening, or joining job.", dakshina: 1100 },
-  { id: "naming", title: "Namkaran Ceremony", icon: "👶", desc: "Auspicious naming ceremony timing according to Janma Nakshatra.", dakshina: 999 },
-  { id: "education", title: "Vidyaarambh & Study", icon: "🎓", desc: "Commencement of education, admission, or competitive exams.", dakshina: 751 },
-  { id: "travel", title: "Yatra & Long Travel", icon: "✈️", desc: "Auspicious departure timing avoiding Disha Shool.", dakshina: 501 },
-  { id: "religious", title: "Religious Ceremonies", icon: "🕉️", desc: "Havan, Yagna, Satyanarayan Katha, and spiritual observances.", dakshina: 1500 },
+  {
+    id: "marriage",
+    title: "Marriage Muhurtham",
+    image: "/images/muhurat_marriage.jpg",
+    desc: "Vivaha Muhurtham for lifelong marital harmony and prosperity.",
+    dakshina: 1500,
+  },
+  {
+    id: "housewarming",
+    title: "Griha Pravesh",
+    image: "/images/muhurat_grihapravesh.jpg",
+    desc: "Auspicious timing for entering a new home or house warming rituals.",
+    dakshina: 1500,
+  },
+  {
+    id: "vehicle",
+    title: "Vehicle Purchase",
+    image: "/images/muhurat_vehicle.jpg",
+    desc: "Vahan Kharidi Muhurat for safe journeys and vehicle longevity.",
+    dakshina: 751,
+  },
+  {
+    id: "jobbusiness",
+    title: "Job & Business Opening",
+    image: "/images/muhurat_business.jpg",
+    desc: "Shubh Muhurat for new ventures, office opening, or joining job.",
+    dakshina: 1100,
+  },
+  {
+    id: "naming",
+    title: "Namkaran Ceremony",
+    image: "/images/muhurat_namkaran.jpg",
+    desc: "Auspicious naming ceremony timing according to Janma Nakshatra.",
+    dakshina: 999,
+  },
+  {
+    id: "education",
+    title: "Vidyaarambh & Study",
+    image: "/images/muhurat_vidyaarambh.jpg",
+    desc: "Commencement of education, admission, or competitive exams.",
+    dakshina: 751,
+  },
+  {
+    id: "travel",
+    title: "Yatra & Long Travel",
+    image: "/images/muhurat_yatra.jpg",
+    desc: "Auspicious departure timing avoiding Disha Shool.",
+    dakshina: 501,
+  },
+  {
+    id: "religious",
+    title: "Religious Ceremonies",
+    image: "/images/pooja_remedy_card.jpg",
+    desc: "Havan, Yagna, Satyanarayan Katha, and spiritual observances.",
+    dakshina: 1500,
+  },
 ];
 
 export default function MuhuratPage() {
@@ -129,7 +177,7 @@ export default function MuhuratPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Marriage, Griha Pravesh, Vehicle, Naming..."
-              className="w-full px-4 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl text-xs sm:text-sm text-[#3B2618] focus:outline-none focus:border-[#9A5B25]"
+              className="w-full px-4 py-2.5 bg-[#FBF6EE] border border-[#DECBB3] rounded-xl text-sm text-[#3B2618] focus:outline-none focus:border-[#9A5B25]"
             />
           </div>
         )}
@@ -139,28 +187,32 @@ export default function MuhuratPage() {
           <h2 className="text-xl sm:text-2xl font-bold text-[#3B2618]">
             Book Your Auspicious Muhurtham
           </h2>
-          <p className="text-xs sm:text-sm text-[#7A5E4B] leading-relaxed">
+          <p className="text-sm text-[#7A5E4B] leading-relaxed">
             Select an auspicious event below to reserve a personalized Vedic Muhurtham consultation and booking.
           </p>
         </div>
 
         {/* Categories List */}
         <div className="space-y-3 pt-2">
-          <h3 className="text-sm font-bold text-[#3B2618]">Select Auspicious Event Category</h3>
-          <div className="space-y-2.5">
+          <h3 className="text-base font-bold text-[#3B2618]">Select Auspicious Event Category</h3>
+          <div className="space-y-3">
             {filteredCategories.map((cat) => (
               <div
                 key={cat.id}
                 onClick={() => openBookingModal(cat)}
-                className="p-4 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] shadow-2xs hover:border-[#EAB308] hover:shadow-xs transition-all cursor-pointer flex items-center justify-between gap-3"
+                className="p-3.5 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] shadow-2xs hover:border-[#16A34A] hover:shadow-xs transition-all cursor-pointer flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-12 h-12 rounded-xl bg-[#FEF08A] border border-[#F7C93E] flex items-center justify-center text-2xl flex-shrink-0">
-                    {cat.icon}
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-[#DECBB3] bg-[#EFE3D3] flex-shrink-0 shadow-2xs">
+                    <img
+                      src={cat.image}
+                      alt={cat.title}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-[#3B2618] truncate">{cat.title}</h4>
-                    <p className="text-xs text-[#7A5E4B] mt-0.5 leading-tight">{cat.desc}</p>
+                    <h4 className="text-base font-bold text-[#3B2618] truncate">{cat.title}</h4>
+                    <p className="text-xs sm:text-sm text-[#7A5E4B] mt-0.5 leading-snug">{cat.desc}</p>
                   </div>
                 </div>
 
@@ -170,7 +222,7 @@ export default function MuhuratPage() {
                     e.stopPropagation();
                     openBookingModal(cat);
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] text-[#3B2618] text-xs font-extrabold flex-shrink-0 cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] border border-[#15803D] text-white text-xs sm:text-sm font-extrabold flex-shrink-0 cursor-pointer transition-colors shadow-2xs"
                 >
                   Book
                 </button>
@@ -185,12 +237,16 @@ export default function MuhuratPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
           <div className="bg-[#FBF6EE] rounded-3xl p-5 max-w-md w-full shadow-2xl border border-[#DECBB3] space-y-4 max-h-[88vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-[#DECBB3]/60 pb-2.5">
-              <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                <span className="w-10 h-10 rounded-xl bg-[#FEF08A] border border-[#F7C93E] flex items-center justify-center text-xl shrink-0">
-                  {selectedCategory.icon}
-                </span>
+              <div className="flex items-center gap-3 min-w-0 pr-2">
+                <div className="w-12 h-12 rounded-xl overflow-hidden border border-[#DECBB3] bg-[#EFE3D3] shrink-0">
+                  <img
+                    src={selectedCategory.image}
+                    alt={selectedCategory.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#9A5B25] block">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#9A5B25] block">
                     Muhurtham Booking
                   </span>
                   <h3 className="text-base font-extrabold text-[#3B2618] truncate">
@@ -215,7 +271,7 @@ export default function MuhuratPage() {
                 <div className="flex items-center justify-center gap-2 pt-2">
                   <Link
                     href="/bookings"
-                    className="px-4 py-2 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] text-xs font-extrabold text-[#3B2618]"
+                    className="px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] border border-[#15803D] text-xs font-extrabold text-white"
                   >
                     View Bookings ➔
                   </Link>
@@ -229,7 +285,7 @@ export default function MuhuratPage() {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleConfirmBooking} className="space-y-3 text-xs">
+              <form onSubmit={handleConfirmBooking} className="space-y-3 text-sm">
                 <div>
                   <label className="block font-bold text-[#3B2618] mb-1">Full Name</label>
                   <input
@@ -315,7 +371,7 @@ export default function MuhuratPage() {
                   <button
                     type="submit"
                     disabled={isBooking}
-                    className="w-full py-2.5 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] text-[#3B2618] font-extrabold text-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] border border-[#15803D] text-white font-extrabold text-sm shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isBooking ? (
                       <>

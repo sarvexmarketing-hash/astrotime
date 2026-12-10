@@ -64,6 +64,10 @@
   --chart-5: #d97706;
 }
 
+html {
+  font-size: 17.5px;
+}
+
 body {
   background-color: #F5ECE0;
   color: #3B2618;

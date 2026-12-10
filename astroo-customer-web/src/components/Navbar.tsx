@@ -101,21 +101,21 @@ export default function Navbar() {
     <>
       {/* Unified Mobile Top Navbar (< 768px): Same across all customer pages */}
       <header className="sticky top-0 z-40 bg-[#FBF6EE]/95 backdrop-blur-md border-b border-[#DECBB3]/70 md:hidden">
-          <div className="px-3 h-16 flex items-center justify-between gap-1.5">
+          <div className="px-2.5 h-16 flex items-center justify-between gap-1">
             {/* Left: Profile + Menu Badge + Greeting */}
-            <div className="flex items-center gap-2 min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
               <button
                 type="button"
                 onClick={() => setDrawerOpen(true)}
                 aria-label="Open Menu"
-                className="relative w-11 h-11 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
+                className="relative w-10 h-10 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center shrink-0 cursor-pointer shadow-2xs"
               >
-                <User className="w-6 h-6 text-[#5A3E2B]" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-[18px] h-[18px] rounded-full bg-[#FBF6EE] border border-[#DECBB3] flex items-center justify-center shadow-2xs">
-                  <Menu className="w-3 h-3 text-[#3B2618]" />
+                <User className="w-5 h-5 text-[#5A3E2B]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#FBF6EE] border border-[#DECBB3] flex items-center justify-center shadow-2xs">
+                  <Menu className="w-2.5 h-2.5 text-[#3B2618]" />
                 </span>
               </button>
-              <span className="text-[15px] font-extrabold text-[#3B2618] truncate max-w-[96px]">
+              <span className="text-sm font-extrabold text-[#3B2618] truncate max-w-[82px]">
                 Hi {firstName}
               </span>
             </div>
@@ -125,12 +125,12 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setWalletOpen(true)}
-                className="h-10 px-3 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center gap-1.5 text-xs font-extrabold text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
+                className="h-9 px-2.5 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center gap-1 text-xs font-extrabold text-[#3B2618] cursor-pointer transition-colors shadow-2xs whitespace-nowrap"
                 title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
               >
-                <Wallet className="w-4 h-4 text-[#3B2618]" />
+                <Wallet className="w-3.5 h-3.5 text-[#3B2618] shrink-0" />
                 <span>Add Cash</span>
-                <span className="w-5 h-5 rounded-full bg-[#3B2618] text-[#F7C93E] flex items-center justify-center text-sm font-extrabold leading-none">
+                <span className="w-4 h-4 rounded-full bg-[#3B2618] text-[#F7C93E] flex items-center justify-center text-xs font-extrabold leading-none shrink-0">
                   +
                 </span>
               </button>
@@ -139,7 +139,7 @@ export default function Navbar() {
                 type="button"
                 aria-label="Change Language"
                 title="Change Language (EN / HI)"
-                className="w-10 h-10 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors shadow-2xs"
+                className="w-9 h-9 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors shadow-2xs shrink-0"
               >
                 {/* Stacked A / अ with curved swap arrows matching reference */}
                 <svg
