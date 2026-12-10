@@ -1,0 +1,7 @@
+[run]
+source = app
+concurrency = thread, greenlet
+omit =
+    app/__init__.py
+    .venv/*
+    tests/*
