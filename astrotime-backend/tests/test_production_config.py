@@ -145,7 +145,42 @@ def test_startup_check_fails_safely_without_leaking_secrets(monkeypatch, caplog)
 
     monkeypatch.setenv("DATABASE_URL", "postgresql://pg:SecretPgPass@postgres.railway.internal:5432/railway")
     get_settings.cache_clear()
-    code_ok = run_startup_validation(require_all_databases=True)
+    code_ok = run_startup_validation(require_all_databases=True, check_connectivity=False)
     assert code_ok == 0
     assert "SecretPgPass" not in caplog.text
+    get_settings.cache_clear()
+
+
+def test_localhost_source_identified_and_dotenv_disabled_on_railway(monkeypatch, tmp_path):
+    monkeypatch.setenv("RAILWAY_ENVIRONMENT", "production")
+    monkeypatch.setenv("DATABASE_URL", "postgresql://postgres:SecretPg@localhost:5432/astrotime")
+    monkeypatch.setenv("MONGODB_URI", "mongodb://mongo:SecretMg@mongodb.railway.internal:27017/astrotime")
+    monkeypatch.setenv("REDIS_URL", "redis://default:SecretRd@redis.railway.internal:6379/0")
+
+    with pytest.raises(ValidationError) as exc_info:
+        Settings(APP_ENV="staging")
+    err_msg = str(exc_info.value)
+    assert "source=env:DATABASE_URL" in err_msg
+    assert "host=localhost" in err_msg
+    assert "SecretPg" not in err_msg
+
+    # Test PGHOST=localhost source attribution
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("DATABASE_PRIVATE_URL", raising=False)
+    monkeypatch.setenv("PGHOST", "127.0.0.1")
+    monkeypatch.setenv("PGUSER", "postgres")
+    monkeypatch.setenv("PGDATABASE", "astrotime")
+    with pytest.raises(ValidationError) as pg_exc:
+        Settings(APP_ENV="staging")
+    assert "source=env:PGHOST/PGUSER/PGDATABASE" in str(pg_exc.value)
+    assert "host=127.0.0.1" in str(pg_exc.value)
+
+
+def test_pre_migration_connectivity_check_runs_on_valid_db(monkeypatch, tmp_path):
+    db_file = tmp_path / "preflight.db"
+    monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
+    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{db_file}")
+    get_settings.cache_clear()
+    assert run_startup_validation(require_all_databases=False, check_connectivity=True) == 0
     get_settings.cache_clear()

@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import os
 from functools import lru_cache
-from typing import Any, Literal
+from typing import Any, Literal, Tuple, Type
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from pydantic import Field, field_validator, model_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, PydanticBaseSettingsSource, SettingsConfigDict
 
 _LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "0.0.0.0"})
 _RAILWAY_MARKER_VARS = (
@@ -56,13 +56,26 @@ def redact_url(url: str) -> str:
             host_part = f"[{host_part}]"
         if parsed.port is not None:
             host_part = f"{host_part}:{parsed.port}"
-        if parsed.username is not None:
-            user_part = f"{parsed.username}:***@"
-        else:
-            user_part = ""
+        user_part = f"{parsed.username}:***@" if parsed.username is not None else ""
         return urlunsplit((parsed.scheme, f"{user_part}{host_part}", parsed.path, "", ""))
     except ValueError:
         return "<invalid-url>"
+
+
+def describe_database_env_sources() -> str:
+    """Summarize which PostgreSQL env vars are set and their hosts without exposing credentials."""
+    parts: list[str] = []
+    for var in ("DATABASE_URL", "DATABASE_PRIVATE_URL", "POSTGRES_URL", "POSTGRESQL_URL"):
+        raw = os.getenv(var, "").strip()
+        if raw:
+            parts.append(f"{var}=set(host={_extract_host(raw) or 'unknown'})")
+        else:
+            parts.append(f"{var}=unset")
+    pghost = os.getenv("PGHOST", "").strip()
+    parts.append(f"PGHOST={pghost}" if pghost else "PGHOST=unset")
+    parts.append(f"RAILWAY_ENVIRONMENT={os.getenv('RAILWAY_ENVIRONMENT', '').strip() or 'unset'}")
+    parts.append(f"APP_ENV={os.getenv('APP_ENV', '').strip() or 'unset'}")
+    return ", ".join(parts)
 
 
 def _normalize_postgres_scheme(url: str, driver: Literal["asyncpg", "psycopg2"]) -> str:
@@ -96,13 +109,27 @@ class Settings(BaseSettings):
     """Central configuration for the AstroTime FastAPI backend and worker."""
 
     model_config = SettingsConfigDict(
-        env_file=(".env", ".env.development", ".env.local")
-        if (os.getenv("APP_ENV", "development") == "development" and not is_railway_runtime())
-        else None,
+        env_file=(".env", ".env.development", ".env.local"),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
     )
+
+    @classmethod
+    def settings_customise_sources(
+        cls,
+        settings_cls: Type[BaseSettings],
+        init_settings: PydanticBaseSettingsSource,
+        env_settings: PydanticBaseSettingsSource,
+        dotenv_settings: PydanticBaseSettingsSource,
+        file_secret_settings: PydanticBaseSettingsSource,
+    ) -> Tuple[PydanticBaseSettingsSource, ...]:
+        """Never load .env files when running on Railway or in staging/production/test."""
+        init_kwargs = getattr(init_settings, "init_kwargs", {}) or {}
+        effective_env = str(init_kwargs.get("APP_ENV") or os.getenv("APP_ENV") or "development").strip().lower()
+        if is_railway_runtime() or effective_env != "development":
+            return (init_settings, env_settings, file_secret_settings)
+        return (init_settings, env_settings, dotenv_settings, file_secret_settings)
 
     # Application
     APP_NAME: str = "AstroTime Backend"
@@ -115,6 +142,7 @@ class Settings(BaseSettings):
 
     # PostgreSQL (must be configured explicitly via DATABASE_URL / env file; never hardcoded localhost fallback)
     DATABASE_URL: str = ""
+    DATABASE_URL_SOURCE: str = "unset"
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
 
@@ -173,21 +201,30 @@ class Settings(BaseSettings):
     @model_validator(mode="before")
     @classmethod
     def resolve_railway_service_aliases(cls, data: Any) -> Any:
-        """Resolve standard Railway PostgreSQL, MongoDB, and Redis aliases when primary vars are unset."""
+        """Resolve standard Railway PostgreSQL, MongoDB, and Redis aliases and record URL source."""
         if not isinstance(data, dict):
             return data
         updated = dict(data)
 
-        if not str(updated.get("DATABASE_URL") or "").strip():
+        if str(updated.get("DATABASE_URL") or "").strip():
+            if os.getenv("DATABASE_URL", "").strip() == str(updated.get("DATABASE_URL")).strip():
+                updated.setdefault("DATABASE_URL_SOURCE", "env:DATABASE_URL")
+            elif is_railway_runtime():
+                updated.setdefault("DATABASE_URL_SOURCE", "runtime:DATABASE_URL")
+            else:
+                updated.setdefault("DATABASE_URL_SOURCE", "config_or_dotenv:DATABASE_URL")
+        else:
             for alias in ("DATABASE_PRIVATE_URL", "POSTGRES_URL", "POSTGRESQL_URL"):
                 val = os.getenv(alias, "").strip()
                 if val:
                     updated["DATABASE_URL"] = val
+                    updated["DATABASE_URL_SOURCE"] = f"env:{alias}"
                     break
             else:
                 pg_url = _build_postgres_url_from_pg_env()
                 if pg_url:
                     updated["DATABASE_URL"] = pg_url
+                    updated["DATABASE_URL_SOURCE"] = "env:PGHOST/PGUSER/PGDATABASE"
 
         if not str(updated.get("MONGODB_URI") or "").strip():
             for alias in ("MONGO_URL", "MONGO_PRIVATE_URL", "MONGODB_URL"):
@@ -217,6 +254,8 @@ class Settings(BaseSettings):
     def sync_database_url(self) -> str:
         """Return synchronous psycopg2 URL matching DATABASE_URL for Alembic migrations."""
         url = _normalize_postgres_scheme(self.DATABASE_URL, "psycopg2")
+        if url.startswith("sqlite+aiosqlite://"):
+            return url.replace("sqlite+aiosqlite://", "sqlite://", 1)
         if not url or url.startswith("sqlite"):
             return url
         try:
@@ -261,18 +300,27 @@ class Settings(BaseSettings):
         url = (self.DATABASE_URL or "").strip()
         if not url:
             raise ValueError(
-                "DATABASE_URL is not configured. In Railway, add a PostgreSQL service and link "
-                "DATABASE_URL=${{Postgres.DATABASE_URL}} (or set DATABASE_URL in .env for local development)."
+                "DATABASE_URL is not configured. In Railway, ensure astrotime-postgres is attached and set "
+                "DATABASE_URL=${{astrotime-postgres.DATABASE_URL}} (or ${{Postgres.DATABASE_URL}}) on astrotime-api. "
+                f"Detected env state: [{describe_database_env_sources()}]"
             )
-        allowed_schemes = ("postgresql+asyncpg://", "sqlite") if (self.APP_ENV == "test" and not is_railway_runtime()) else ("postgresql+asyncpg://",)
+        allowed_schemes = (
+            ("postgresql+asyncpg://", "sqlite")
+            if (self.APP_ENV == "test" and not is_railway_runtime())
+            else ("postgresql+asyncpg://",)
+        )
         if not url.startswith(allowed_schemes):
             raise ValueError(
-                f"DATABASE_URL has unsupported scheme '{url.split(':', 1)[0]}'. Expected a PostgreSQL URL."
+                f"DATABASE_URL has unsupported scheme '{url.split(':', 1)[0]}' (source={self.DATABASE_URL_SOURCE}). "
+                "Expected a PostgreSQL URL."
             )
-        if (self.is_deployed_runtime) and is_local_host_url(url):
+        if self.is_deployed_runtime and is_local_host_url(url):
             raise ValueError(
-                "DATABASE_URL points to localhost/loopback in a deployed or staging/production runtime. "
-                "Configure a non-local PostgreSQL service URL via Railway environment variables."
+                f"DATABASE_URL points to localhost/loopback in a deployed or staging/production runtime "
+                f"(source={self.DATABASE_URL_SOURCE}, host={_extract_host(url)}). "
+                "Check Railway Service Variables and Shared Variables so DATABASE_URL is not overridden with localhost; "
+                "set DATABASE_URL=${{astrotime-postgres.DATABASE_URL}}. "
+                f"Detected env state: [{describe_database_env_sources()}]"
             )
         return url
 
@@ -296,7 +344,7 @@ class Settings(BaseSettings):
         if not mongo_uri:
             raise ValueError(
                 "MONGODB_URI is required in deployed/staging/production runtime. "
-                "Link MONGODB_URI=${{MongoDB.MONGO_URL}} in Railway Variables."
+                "Link MONGODB_URI=${{astrotime-mongodb.MONGO_URL}} (or ${{MongoDB.MONGO_URL}}) in Railway Variables."
             )
         if not mongo_uri.startswith(("mongodb://", "mongodb+srv://")):
             raise ValueError("MONGODB_URI must use mongodb:// or mongodb+srv://.")
@@ -307,7 +355,7 @@ class Settings(BaseSettings):
         if not redis_url:
             raise ValueError(
                 "REDIS_URL is required in deployed/staging/production runtime. "
-                "Link REDIS_URL=${{Redis.REDIS_URL}} in Railway Variables."
+                "Link REDIS_URL=${{astrotime-redis.REDIS_URL}} (or ${{Redis.REDIS_URL}}) in Railway Variables."
             )
         if not redis_url.startswith(("redis://", "rediss://")):
             raise ValueError("REDIS_URL must use redis:// or rediss://.")

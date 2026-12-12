@@ -1,10 +1,11 @@
 #!/usr/bin/env sh
 set -eu
 
-python -m app.core.startup_check --require-db
-
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
+  python -m app.core.startup_check --require-db --ping-db
   alembic upgrade head
+else
+  python -m app.core.startup_check --require-db
 fi
 
 exec gunicorn app.main:app \
