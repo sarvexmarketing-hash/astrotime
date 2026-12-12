@@ -2,18 +2,103 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
-from typing import Literal
+from typing import Any, Literal
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit, urlunsplit
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_LOCAL_HOSTS = frozenset({"localhost", "127.0.0.1", "::1", "0.0.0.0"})
+_RAILWAY_MARKER_VARS = (
+    "RAILWAY_ENVIRONMENT",
+    "RAILWAY_ENVIRONMENT_NAME",
+    "RAILWAY_PROJECT_ID",
+    "RAILWAY_SERVICE_ID",
+    "RAILWAY_PUBLIC_DOMAIN",
+    "RAILWAY_PRIVATE_DOMAIN",
+)
+
+
+def is_railway_runtime() -> bool:
+    """Return True when executing inside a Railway deployment container."""
+    return any(bool(os.getenv(var, "").strip()) for var in _RAILWAY_MARKER_VARS)
+
+
+def _extract_host(url: str) -> str:
+    """Extract lowercase hostname from a database/service URL without exposing credentials."""
+    if not url:
+        return ""
+    try:
+        parsed = urlsplit(url)
+        return (parsed.hostname or "").strip().lower()
+    except ValueError:
+        return ""
+
+
+def is_local_host_url(url: str) -> bool:
+    """Return True if URL targets localhost or a loopback address."""
+    host = _extract_host(url)
+    return host in _LOCAL_HOSTS
+
+
+def redact_url(url: str) -> str:
+    """Return a URL string with any password replaced by '***' for safe diagnostics."""
+    if not url:
+        return "<unset>"
+    try:
+        parsed = urlsplit(url)
+        if not parsed.netloc:
+            return f"{parsed.scheme}://<invalid>" if parsed.scheme else "<invalid>"
+        host_part = parsed.hostname or ""
+        if ":" in host_part and not host_part.startswith("["):
+            host_part = f"[{host_part}]"
+        if parsed.port is not None:
+            host_part = f"{host_part}:{parsed.port}"
+        if parsed.username is not None:
+            user_part = f"{parsed.username}:***@"
+        else:
+            user_part = ""
+        return urlunsplit((parsed.scheme, f"{user_part}{host_part}", parsed.path, "", ""))
+    except ValueError:
+        return "<invalid-url>"
+
+
+def _normalize_postgres_scheme(url: str, driver: Literal["asyncpg", "psycopg2"]) -> str:
+    """Normalize PostgreSQL URL scheme for the requested SQLAlchemy driver."""
+    trimmed = url.strip()
+    if not trimmed:
+        return ""
+    target_prefix = f"postgresql+{driver}://"
+    for prefix in ("postgres://", "postgresql://", "postgresql+asyncpg://", "postgresql+psycopg2://"):
+        if trimmed.startswith(prefix):
+            return target_prefix + trimmed[len(prefix):]
+    return trimmed
+
+
+def _build_postgres_url_from_pg_env() -> str:
+    """Construct a PostgreSQL URL from PG* variables when present."""
+    pghost = os.getenv("PGHOST", "").strip()
+    pguser = os.getenv("PGUSER", "").strip()
+    pgpassword = os.getenv("PGPASSWORD", "").strip()
+    pgport = os.getenv("PGPORT", "5432").strip() or "5432"
+    pgdatabase = os.getenv("PGDATABASE", "").strip()
+    if not (pghost and pguser and pgdatabase):
+        return ""
+    auth = quote(pguser, safe="")
+    if pgpassword:
+        auth = f"{auth}:{quote(pgpassword, safe='')}"
+    return f"postgresql://{auth}@{pghost}:{pgport}/{quote(pgdatabase, safe='')}"
 
 
 class Settings(BaseSettings):
     """Central configuration for the AstroTime FastAPI backend and worker."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(".env", ".env.development", ".env.local")
+        if (os.getenv("APP_ENV", "development") == "development" and not is_railway_runtime())
+        else None,
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
@@ -28,17 +113,17 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "http://localhost:3001,http://localhost:3002,http://localhost:3003"
     TRUSTED_HOSTS: str = "localhost,127.0.0.1,*.railway.app,testserver"
 
-    # PostgreSQL
-    DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/astrotime"
+    # PostgreSQL (must be configured explicitly via DATABASE_URL / env file; never hardcoded localhost fallback)
+    DATABASE_URL: str = ""
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
 
-    # MongoDB
-    MONGODB_URI: str = "mongodb://localhost:27017/astrotime"
+    # MongoDB (must be configured explicitly via MONGODB_URI / env file)
+    MONGODB_URI: str = ""
     MONGODB_DB_NAME: str = "astrotime"
 
-    # Redis
-    REDIS_URL: str = "redis://localhost:6379/0"
+    # Redis (must be configured explicitly via REDIS_URL / env file)
+    REDIS_URL: str = ""
 
     # Security & Business Rules
     JWT_SECRET: str = Field(default="dev-only-insecure-secret-change-in-production-32chars")
@@ -85,27 +170,149 @@ class Settings(BaseSettings):
     RATE_LIMIT_AUTH_PER_MINUTE: int = 30
     MAX_REQUEST_BODY_BYTES: int = 2 * 1024 * 1024  # 2 MiB
 
+    @model_validator(mode="before")
+    @classmethod
+    def resolve_railway_service_aliases(cls, data: Any) -> Any:
+        """Resolve standard Railway PostgreSQL, MongoDB, and Redis aliases when primary vars are unset."""
+        if not isinstance(data, dict):
+            return data
+        updated = dict(data)
+
+        if not str(updated.get("DATABASE_URL") or "").strip():
+            for alias in ("DATABASE_PRIVATE_URL", "POSTGRES_URL", "POSTGRESQL_URL"):
+                val = os.getenv(alias, "").strip()
+                if val:
+                    updated["DATABASE_URL"] = val
+                    break
+            else:
+                pg_url = _build_postgres_url_from_pg_env()
+                if pg_url:
+                    updated["DATABASE_URL"] = pg_url
+
+        if not str(updated.get("MONGODB_URI") or "").strip():
+            for alias in ("MONGO_URL", "MONGO_PRIVATE_URL", "MONGODB_URL"):
+                val = os.getenv(alias, "").strip()
+                if val:
+                    updated["MONGODB_URI"] = val
+                    break
+
+        if not str(updated.get("REDIS_URL") or "").strip():
+            for alias in ("REDIS_PRIVATE_URL",):
+                val = os.getenv(alias, "").strip()
+                if val:
+                    updated["REDIS_URL"] = val
+                    break
+
+        return updated
+
     @field_validator("DATABASE_URL", mode="before")
     @classmethod
     def normalize_async_postgres_url(cls, value: str) -> str:
-        """Normalize Railway postgresql:// URLs to postgresql+asyncpg:// for SQLAlchemy async."""
+        """Normalize Railway/standard PostgreSQL URLs to postgresql+asyncpg:// for SQLAlchemy async."""
         if not isinstance(value, str):
             return value
-        if value.startswith("postgres://"):
-            return value.replace("postgres://", "postgresql+asyncpg://", 1)
-        if value.startswith("postgresql://") and "+asyncpg" not in value and "+psycopg2" not in value:
-            return value.replace("postgresql://", "postgresql+asyncpg://", 1)
-        return value
+        return _normalize_postgres_scheme(value, "asyncpg")
 
     @property
     def sync_database_url(self) -> str:
-        """Return synchronous psycopg2 URL for Alembic migrations."""
-        url = self.DATABASE_URL
-        if "+asyncpg" in url:
-            return url.replace("+asyncpg", "+psycopg2", 1)
-        if url.startswith("postgres://"):
-            return url.replace("postgres://", "postgresql+psycopg2://", 1)
+        """Return synchronous psycopg2 URL matching DATABASE_URL for Alembic migrations."""
+        url = _normalize_postgres_scheme(self.DATABASE_URL, "psycopg2")
+        if not url or url.startswith("sqlite"):
+            return url
+        try:
+            parsed = urlsplit(url)
+            q_items = parse_qsl(parsed.query, keep_blank_values=True)
+            normalized_q: list[tuple[str, str]] = []
+            has_sslmode = any(k == "sslmode" for k, _ in q_items)
+            for k, v in q_items:
+                if k == "ssl" and not has_sslmode:
+                    mapped = "require" if v.lower() in ("true", "1", "require") else v
+                    normalized_q.append(("sslmode", mapped))
+                else:
+                    normalized_q.append((k, v))
+            return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(normalized_q), parsed.fragment))
+        except ValueError:
+            return url
+
+    def async_engine_target(self, override_url: str | None = None) -> tuple[str, dict[str, Any]]:
+        """Return (async_url, connect_args) translating libpq sslmode query params safely for asyncpg."""
+        raw = override_url or self.require_database_url()
+        url = _normalize_postgres_scheme(raw, "asyncpg")
+        if url.startswith("sqlite"):
+            return url, {}
+        parsed = urlsplit(url)
+        q_items = parse_qsl(parsed.query, keep_blank_values=True)
+        filtered_q: list[tuple[str, str]] = []
+        connect_args: dict[str, Any] = {}
+        for k, v in q_items:
+            if k == "sslmode":
+                mode = v.strip().lower()
+                if mode in ("require", "verify-ca", "verify-full"):
+                    connect_args["ssl"] = mode
+                elif mode == "disable":
+                    connect_args["ssl"] = False
+            else:
+                filtered_q.append((k, v))
+        clean_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(filtered_q), parsed.fragment))
+        return clean_url, connect_args
+
+    def require_database_url(self) -> str:
+        """Return validated async DATABASE_URL or raise a credential-free configuration error."""
+        url = (self.DATABASE_URL or "").strip()
+        if not url:
+            raise ValueError(
+                "DATABASE_URL is not configured. In Railway, add a PostgreSQL service and link "
+                "DATABASE_URL=${{Postgres.DATABASE_URL}} (or set DATABASE_URL in .env for local development)."
+            )
+        allowed_schemes = ("postgresql+asyncpg://", "sqlite") if (self.APP_ENV == "test" and not is_railway_runtime()) else ("postgresql+asyncpg://",)
+        if not url.startswith(allowed_schemes):
+            raise ValueError(
+                f"DATABASE_URL has unsupported scheme '{url.split(':', 1)[0]}'. Expected a PostgreSQL URL."
+            )
+        if (self.is_deployed_runtime) and is_local_host_url(url):
+            raise ValueError(
+                "DATABASE_URL points to localhost/loopback in a deployed or staging/production runtime. "
+                "Configure a non-local PostgreSQL service URL via Railway environment variables."
+            )
         return url
+
+    def require_sync_database_url(self) -> str:
+        """Return validated psycopg2 URL for Alembic migrations without leaking credentials."""
+        self.require_database_url()
+        return self.sync_database_url
+
+    @property
+    def is_deployed_runtime(self) -> bool:
+        return is_railway_runtime() or self.APP_ENV in ("production", "staging")
+
+    def validate_runtime_databases(self, *, require_all_services: bool | None = None) -> None:
+        """Validate required database configuration without logging or exposing credentials."""
+        strict = self.is_deployed_runtime if require_all_services is None else require_all_services
+        self.require_database_url()
+        if not strict:
+            return
+
+        mongo_uri = (self.MONGODB_URI or "").strip()
+        if not mongo_uri:
+            raise ValueError(
+                "MONGODB_URI is required in deployed/staging/production runtime. "
+                "Link MONGODB_URI=${{MongoDB.MONGO_URL}} in Railway Variables."
+            )
+        if not mongo_uri.startswith(("mongodb://", "mongodb+srv://")):
+            raise ValueError("MONGODB_URI must use mongodb:// or mongodb+srv://.")
+        if is_local_host_url(mongo_uri):
+            raise ValueError("MONGODB_URI cannot point to localhost/loopback in deployed/staging/production runtime.")
+
+        redis_url = (self.REDIS_URL or "").strip()
+        if not redis_url:
+            raise ValueError(
+                "REDIS_URL is required in deployed/staging/production runtime. "
+                "Link REDIS_URL=${{Redis.REDIS_URL}} in Railway Variables."
+            )
+        if not redis_url.startswith(("redis://", "rediss://")):
+            raise ValueError("REDIS_URL must use redis:// or rediss://.")
+        if is_local_host_url(redis_url):
+            raise ValueError("REDIS_URL cannot point to localhost/loopback in deployed/staging/production runtime.")
 
     @property
     def cors_origin_list(self) -> list[str]:
@@ -117,7 +324,10 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_production_safety(self) -> "Settings":
-        """Fail fast if production runs with unsafe defaults, missing secrets, or test mode."""
+        """Fail fast if deployed/production runs with unsafe defaults, missing secrets, or localhost DBs."""
+        if self.is_deployed_runtime:
+            self.validate_runtime_databases(require_all_services=True)
+
         if self.APP_ENV == "production":
             if self.DEBUG:
                 raise ValueError("DEBUG must be false in production.")

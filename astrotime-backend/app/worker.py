@@ -78,6 +78,7 @@ async def reconcile_active_calls_once() -> int:
 async def run_worker() -> None:
     settings = get_settings()
     configure_logging("DEBUG" if settings.DEBUG else "INFO")
+    settings.validate_runtime_databases(require_all_services=True)
     init_postgres()
     init_mongodb()
     init_redis()

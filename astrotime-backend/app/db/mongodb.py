@@ -23,8 +23,14 @@ def init_mongodb(uri: Optional[str] = None, db_name: Optional[str] = None, clien
     if client is not None:
         _mongo_client = client
     else:
+        resolved_uri = (uri or settings.MONGODB_URI or "").strip()
+        if not resolved_uri:
+            raise ValueError(
+                "MONGODB_URI is not configured. Link MONGODB_URI=${{MongoDB.MONGO_URL}} in Railway Variables "
+                "or set MONGODB_URI in your local .env file."
+            )
         _mongo_client = AsyncIOMotorClient(
-            uri or settings.MONGODB_URI,
+            resolved_uri,
             serverSelectionTimeoutMS=5000,
             connectTimeoutMS=5000,
             maxPoolSize=50,

@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import logging
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from app.core.config import get_settings
+from app.core.config import get_settings, redact_url
 from app.models.postgres import Base
 
 config = context.config
@@ -19,7 +20,12 @@ target_metadata = Base.metadata
 
 
 def get_sync_url() -> str:
-    return get_settings().sync_database_url
+    settings = get_settings()
+    url = settings.require_sync_database_url()
+    logging.getLogger("alembic.runtime.migration").info(
+        "Resolved Alembic PostgreSQL target: %s", redact_url(url)
+    )
+    return url
 
 
 def run_migrations_offline() -> None:

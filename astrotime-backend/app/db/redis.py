@@ -22,8 +22,14 @@ def init_redis(redis_url: Optional[str] = None, client: Optional[Any] = None) ->
         _redis_client = client
         return _redis_client
     settings = get_settings()
+    resolved_url = (redis_url or settings.REDIS_URL or "").strip()
+    if not resolved_url:
+        raise ValueError(
+            "REDIS_URL is not configured. Link REDIS_URL=${{Redis.REDIS_URL}} in Railway Variables "
+            "or set REDIS_URL in your local .env file."
+        )
     _redis_client = aioredis.from_url(
-        redis_url or settings.REDIS_URL,
+        resolved_url,
         encoding="utf-8",
         decode_responses=True,
         socket_connect_timeout=5,

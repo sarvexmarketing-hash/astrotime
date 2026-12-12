@@ -28,8 +28,10 @@ def init_postgres(database_url: Optional[str] = None) -> AsyncEngine:
     """Initialize the async SQLAlchemy engine and session factory."""
     global _engine, _session_factory
     settings = get_settings()
-    url = database_url or settings.DATABASE_URL
+    url, connect_args = settings.async_engine_target(database_url)
     kwargs: dict = {"pool_pre_ping": True, "echo": settings.DEBUG}
+    if connect_args:
+        kwargs["connect_args"] = connect_args
     if settings.APP_ENV == "test":
         kwargs["poolclass"] = NullPool
     elif not url.startswith("sqlite"):

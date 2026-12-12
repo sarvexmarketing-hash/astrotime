@@ -34,6 +34,7 @@ async def lifespan(_app: FastAPI):
     configure_logging("DEBUG" if settings.DEBUG else "INFO")
     managed = pg_db_mod._engine is None
     if managed:
+        settings.validate_runtime_databases(require_all_services=settings.is_deployed_runtime)
         init_postgres()
     if mongo_db_mod._mongo_client is None:
         init_mongodb()

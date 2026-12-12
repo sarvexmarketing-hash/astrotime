@@ -1,6 +1,8 @@
 #!/usr/bin/env sh
 set -eu
 
+python -m app.core.startup_check --require-db
+
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
   alembic upgrade head
 fi
