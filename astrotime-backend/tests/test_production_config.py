@@ -177,10 +177,35 @@ def test_localhost_source_identified_and_dotenv_disabled_on_railway(monkeypatch,
 
 
 def test_pre_migration_connectivity_check_runs_on_valid_db(monkeypatch, tmp_path):
+    from sqlalchemy import create_engine, text
+    from app.core.startup_check import inspect_postgres_schema
+
     db_file = tmp_path / "preflight.db"
     monkeypatch.setenv("APP_ENV", "test")
     monkeypatch.delenv("RAILWAY_ENVIRONMENT", raising=False)
     monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{db_file}")
     get_settings.cache_clear()
+
+    # 1. Empty database passes preflight cleanly
+    info_empty = inspect_postgres_schema(f"sqlite:///{db_file}")
+    assert info_empty["table_count"] == 0
+    assert info_empty["alembic_revisions"] == []
+    assert run_startup_validation(require_all_databases=False, check_connectivity=True) == 0
+
+    # 2. Existing table WITHOUT alembic_version aborts safely to avoid duplicate table creation
+    eng = create_engine(f"sqlite:///{db_file}")
+    with eng.begin() as conn:
+        conn.execute(text("CREATE TABLE users (id TEXT PRIMARY KEY)"))
+    eng.dispose()
+    assert run_startup_validation(require_all_databases=False, check_connectivity=True) == 1
+
+    # 3. With alembic_version present, preflight inspects revision cleanly and passes
+    eng = create_engine(f"sqlite:///{db_file}")
+    with eng.begin() as conn:
+        conn.execute(text("CREATE TABLE alembic_version (version_num VARCHAR(32) NOT NULL PRIMARY KEY)"))
+        conn.execute(text("INSERT INTO alembic_version (version_num) VALUES ('20261210_0001')"))
+    eng.dispose()
+    info_versioned = inspect_postgres_schema(f"sqlite:///{db_file}")
+    assert info_versioned["alembic_revisions"] == ["20261210_0001"]
     assert run_startup_validation(require_all_databases=False, check_connectivity=True) == 0
     get_settings.cache_clear()
