@@ -59,7 +59,7 @@ const CATEGORIES = [
 ]
 
 const SAMPLE_IMAGES = [
-  { name: "Green Aventurine / Jade", url: "https://images.unsplash.com/photo-1611591475152-473523dd66c8?w=600&auto=format&fit=crop&q=80" },
+  { name: "Green Aventurine / Jade", url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&auto=format&fit=crop&q=80" },
   { name: "Pyrite / Gold Beads", url: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&auto=format&fit=crop&q=80" },
   { name: "Rudraksha Beads", url: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=600&auto=format&fit=crop&q=80" },
   { name: "Yellow Citrine Quartz", url: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&auto=format&fit=crop&q=80" },

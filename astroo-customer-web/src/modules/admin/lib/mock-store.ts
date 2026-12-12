@@ -216,6 +216,29 @@ function saveState(state: AdminDemoState): void {
   }
 }
 
+async function forwardCustomerAdminBridge(cleanUrl: string, options: RequestInit = {}): Promise<any | null> {
+  if (typeof window === 'undefined') return null;
+  const base = process.env.NEXT_PUBLIC_API_URL
+    ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '')
+    : (['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'http://localhost:5005' : null);
+  if (!base) return null;
+  try {
+    const res = await fetch(`${base}${cleanUrl}`, {
+      method: options.method || 'GET',
+      headers: { 'Content-Type': 'application/json', ...((options.headers as Record<string, string>) || {}) },
+      body: options.body,
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
+    }
+    return payload;
+  } catch (err: any) {
+    if (err instanceof TypeError) return null;
+    throw err;
+  }
+}
+
 export async function handleMockRequest(endpoint: string, options: RequestInit = {}): Promise<any> {
   const method = (options.method || 'GET').toUpperCase();
   const cleanUrl = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
@@ -281,6 +304,8 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   // ── ADMIN ASTROLOGERS ───────────────────────────────────────────────────
   if (pathPart === '/admin/astrologers' && method === 'GET') {
+    const bridged = await forwardCustomerAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     return { success: true, data: state.astrologers };
   }
 
@@ -301,9 +326,31 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   }
 
   if (pathPart.match(/^\/admin\/astrologers\/[^/]+\/verify$/) && method === 'PUT') {
+    const bridged = await forwardCustomerAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const id = pathPart.split('/')[3];
+    const rawStatus = String(body.status || '').toLowerCase();
+    const isRejected = rawStatus === 'rejected';
+    const isSuspended = rawStatus === 'suspended';
+    const isApproved = !isRejected && !isSuspended && (rawStatus === 'approved' || rawStatus === 'verified' || body.isVerified !== false);
+    const nextAstroStatus = isApproved ? 'approved' : isRejected ? 'rejected' : isSuspended ? 'suspended' : 'pending';
+    const nextAppStatus = isApproved ? 'APPROVED' : (isRejected || isSuspended) ? 'REJECTED' : 'UNDER_REVIEW';
     state.astrologers = state.astrologers.map((a) =>
-      a.id === id ? { ...a, ...body, is_verified: true, verification_status: 'approved' } : a
+      a.id === id
+        ? {
+            ...a,
+            ...body,
+            is_verified: isApproved,
+            verification_status: nextAstroStatus,
+            is_online: isApproved,
+            rejection_reason: body.reason || null,
+          }
+        : a
+    );
+    state.applications = state.applications.map((app) =>
+      app.astrologer_id === id || app.id === id
+        ? { ...app, status: nextAppStatus, rejection_reason: body.reason || null }
+        : app
     );
     saveState(state);
     return { success: true, data: state.astrologers.find((a) => a.id === id) };
@@ -341,6 +388,8 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   // ── ASTROLOGER APPLICATIONS ─────────────────────────────────────────────
   if (pathPart === '/astrologer-applications/admin' && method === 'GET') {
+    const bridged = await forwardCustomerAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const status = (params.get('status') || 'all').toLowerCase();
     const search = (params.get('search') || '').toLowerCase();
     let list = [...state.applications];
@@ -373,22 +422,52 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   }
 
   if (pathPart.match(/^\/astrologer-applications\/admin\/[^/]+$/) && method === 'GET') {
+    const bridged = await forwardCustomerAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const id = pathPart.split('/')[3];
     const app = state.applications.find((a) => a.id === id) || state.applications[0];
     return { success: true, data: app };
   }
 
   if (pathPart.match(/^\/astrologer-applications\/admin\/[^/]+\/(approve|reject|under-review)$/) && method === 'POST') {
+    const bridged = await forwardCustomerAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const parts = pathPart.split('/');
     const id = parts[3];
     const action = parts[4];
     const nextStatus = action === 'approve' ? 'APPROVED' : action === 'reject' ? 'REJECTED' : 'UNDER_REVIEW';
-    state.applications = state.applications.map((a) => (a.id === id ? { ...a, status: nextStatus } : a));
+    const targetApp = state.applications.find((a) => a.id === id || a.application_id === id);
+    state.applications = state.applications.map((a) =>
+      a.id === id || a.application_id === id
+        ? {
+            ...a,
+            status: nextStatus,
+            rejection_reason: action === 'reject' ? (body.rejectionReason || body.reason || 'Rejected by Admin') : null,
+          }
+        : a
+    );
+    const astroId = targetApp?.astrologer_id;
+    state.astrologers = state.astrologers.map((astro) => {
+      if (astro.id === astroId || astro.application_id === id || astro.email === targetApp?.email) {
+        return {
+          ...astro,
+          is_verified: action === 'approve',
+          verification_status: action === 'approve' ? 'approved' : action === 'reject' ? 'rejected' : 'under_review',
+          is_online: action === 'approve',
+          per_minute_rate: body.chatRate ?? astro.per_minute_rate,
+          call_per_minute_rate: body.callRate ?? astro.call_per_minute_rate,
+          rejection_reason: action === 'reject' ? (body.rejectionReason || body.reason || 'Rejected by Admin') : null,
+        };
+      }
+      return astro;
+    });
     saveState(state);
-    return { success: true, data: state.applications.find((a) => a.id === id) };
+    return { success: true, data: state.applications.find((a) => a.id === id || a.application_id === id) };
   }
 
   if (pathPart.match(/^\/astrologer-applications\/admin\/[^/]+$/) && method === 'PUT') {
+    const bridged = await forwardCustomerAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const id = pathPart.split('/')[3];
     state.applications = state.applications.map((a) => (a.id === id ? { ...a, ...body } : a));
     saveState(state);

@@ -762,7 +762,7 @@ export default function HomePage() {
             >
               <div className="aspect-square w-full rounded-xl overflow-hidden bg-amber-50 mb-2.5">
                 <img
-                  src="https://images.unsplash.com/photo-1611591475152-473523dd66c8?w=400&auto=format&fit=crop&q=80"
+                  src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&auto=format&fit=crop&q=80"
                   alt="Emerald Panna"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />

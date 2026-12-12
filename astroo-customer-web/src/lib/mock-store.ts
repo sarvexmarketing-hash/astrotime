@@ -465,51 +465,259 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   const state = loadState();
 
-  // ── AUTH ────────────────────────────────────────────────────────────────
+  // ── SHARED BRIDGE OR SAME-ORIGIN CUSTOMER AUTH HELPERS ──────────────────
+  const getCustomerApiBase = (): string | null => {
+    if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '');
+    if (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      return process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+    }
+    return null;
+  };
+
+  const callCustomerBridge = async (path: string, init: RequestInit): Promise<{ handled: boolean; data?: any }> => {
+    const base = getCustomerApiBase();
+    if (!base) return { handled: false };
+    try {
+      const res = await fetch(`${base}${path}`, init);
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
+      }
+      return { handled: true, data: payload };
+    } catch (err: any) {
+      if (err instanceof TypeError) return { handled: false };
+      throw err;
+    }
+  };
+
+  const CUSTOMER_ACCOUNTS_KEY = 'astrotime_customer_accounts_v1';
+  const CUSTOMER_SESSIONS_KEY = 'astrotime_customer_sessions_v1';
+  const loadCustomerAccounts = (): any[] => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = localStorage.getItem(CUSTOMER_ACCOUNTS_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch {}
+    const seeded = [{ ...DEFAULT_USER, password: 'Astro@123' }];
+    localStorage.setItem(CUSTOMER_ACCOUNTS_KEY, JSON.stringify(seeded));
+    return seeded;
+  };
+
+  // ── AUTH (Backed by Shared Local Bridge & Firebase Sessions) ────────────
   if (pathPart === '/auth/login' && method === 'POST') {
-    const email = body.email || state.user.email || 'seeker@astrotime.app';
-    const phone = body.phone || state.user.phone || '+919876543210';
-    state.user = {
-      ...state.user,
-      email,
-      phone,
-      fullName: state.user.fullName || email.split('@')[0],
-      full_name: state.user.full_name || email.split('@')[0],
-    };
+    const bridged = await callCustomerBridge('/customer/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data?.user) {
+        state.user = bridged.data.data.user;
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const email = String(body.email || '').trim().toLowerCase();
+    const phone = String(body.phone || '').trim();
+    const password = String(body.password || '');
+    const accounts = loadCustomerAccounts();
+    const acc = accounts.find((u) => (email && String(u.email || '').toLowerCase() === email) || (phone && u.phone === phone));
+    if (!acc) throw new Error('No account found. Please sign up first.');
+    if (acc.password && acc.password !== password) throw new Error('Invalid email or password.');
+
+    const tok = `cust_local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const sessions = JSON.parse(localStorage.getItem(CUSTOMER_SESSIONS_KEY) || '{}');
+    sessions[tok] = acc.id;
+    localStorage.setItem(CUSTOMER_SESSIONS_KEY, JSON.stringify(sessions));
+    const { password: _pw, ...pubUser } = acc;
+    state.user = pubUser as User;
     saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_customer' } };
+    return { success: true, data: { user: state.user, accessToken: tok } };
   }
 
   if (pathPart === '/auth/register' && method === 'POST') {
-    state.user = {
-      ...state.user,
+    const bridged = await callCustomerBridge('/customer/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data?.user) {
+        state.user = bridged.data.data.user;
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const email = body.email ? String(body.email).trim().toLowerCase() : null;
+    const phone = body.phone ? String(body.phone).trim() : null;
+    const fullName = String(body.fullName || 'Seeker').trim();
+    const password = String(body.password || '');
+    if (password.length < 6) throw new Error('Password must be at least 6 characters long.');
+    const accounts = loadCustomerAccounts();
+    if (email && accounts.some((u) => String(u.email || '').toLowerCase() === email)) {
+      throw new Error('An account with this email already exists. Please log in.');
+    }
+    const newUser: any = {
       id: `seeker-${Date.now()}`,
-      email: body.email || null,
-      phone: body.phone || null,
-      fullName: body.fullName || 'Seeker',
-      full_name: body.fullName || 'Seeker',
+      email,
+      phone,
       role: body.role || 'customer',
+      fullName,
+      full_name: fullName,
+      avatarUrl: '',
+      isVerified: true,
+      password,
     };
+    accounts.push(newUser);
+    localStorage.setItem(CUSTOMER_ACCOUNTS_KEY, JSON.stringify(accounts));
+    const tok = `cust_local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const sessions = JSON.parse(localStorage.getItem(CUSTOMER_SESSIONS_KEY) || '{}');
+    sessions[tok] = newUser.id;
+    localStorage.setItem(CUSTOMER_SESSIONS_KEY, JSON.stringify(sessions));
+    const { password: _pw, ...pubUser } = newUser;
+    state.user = pubUser as User;
     saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_customer' } };
+    return { success: true, data: { user: state.user, accessToken: tok } };
   }
 
   if ((pathPart === '/auth/google' || pathPart === '/auth/firebase') && method === 'POST') {
+    const bridged = await callCustomerBridge('/customer/auth/firebase', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idToken: body.idToken,
+        email: body.email,
+        fullName: body.fullName,
+        phone: body.phone,
+        avatarUrl: body.avatarUrl,
+      }),
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data?.user) {
+        state.user = bridged.data.data.user;
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const email = body.email ? String(body.email).trim().toLowerCase() : state.user?.email || null;
+    const fullName = String(body.fullName || (email ? email.split('@')[0] : 'AstroTime Seeker')).trim();
+    const accounts = loadCustomerAccounts();
+    let acc = email ? accounts.find((u) => String(u.email || '').toLowerCase() === email) : null;
+    if (!acc) {
+      acc = {
+        id: `seeker-${Date.now()}`,
+        email,
+        phone: body.phone || null,
+        role: 'customer',
+        fullName,
+        full_name: fullName,
+        avatarUrl: body.avatarUrl || '',
+        isVerified: true,
+      };
+      accounts.push(acc);
+      localStorage.setItem(CUSTOMER_ACCOUNTS_KEY, JSON.stringify(accounts));
+    }
+    const tok = `cust_local_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    const sessions = JSON.parse(localStorage.getItem(CUSTOMER_SESSIONS_KEY) || '{}');
+    sessions[tok] = acc.id;
+    localStorage.setItem(CUSTOMER_SESSIONS_KEY, JSON.stringify(sessions));
+    const { password: _pw, ...pubUser } = acc;
+    state.user = pubUser as User;
     saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_customer' } };
+    return { success: true, data: { user: state.user, accessToken: tok } };
   }
 
   if (pathPart === '/auth/me' && method === 'GET') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    const bridged = await callCustomerBridge('/customer/auth/me', {
+      method: 'GET',
+      headers: authHeader ? { Authorization: authHeader } : {},
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data) {
+        state.user = bridged.data.data;
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const tok = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (!tok) throw new Error('Not authenticated');
+    const sessions = JSON.parse(localStorage.getItem(CUSTOMER_SESSIONS_KEY) || '{}');
+    const uid = sessions[tok];
+    const acc = loadCustomerAccounts().find((u) => u.id === uid);
+    if (!acc) throw new Error('Session expired');
+    const { password: _pw, ...pubUser } = acc;
+    state.user = pubUser as User;
     return { success: true, data: state.user };
   }
 
   if (pathPart === '/auth/logout' && method === 'POST') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    await callCustomerBridge('/customer/auth/logout', {
+      method: 'POST',
+      headers: authHeader ? { Authorization: authHeader } : {},
+    }).catch(() => null);
+    const tok = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (tok && typeof window !== 'undefined') {
+      const sessions = JSON.parse(localStorage.getItem(CUSTOMER_SESSIONS_KEY) || '{}');
+      delete sessions[tok];
+      localStorage.setItem(CUSTOMER_SESSIONS_KEY, JSON.stringify(sessions));
+    }
     return { success: true, data: null };
   }
 
   // ── ASTROLOGERS ─────────────────────────────────────────────────────────
   if (pathPart === '/astrologers' && method === 'GET') {
     let list = [...SEED_ASTROLOGERS];
+    const apiBase = getCustomerApiBase();
+    if (apiBase) {
+      try {
+        const res = await fetch(`${apiBase}/astrologers`);
+        const bridged = await res.json().catch(() => null);
+        if (res.ok && bridged?.success && Array.isArray(bridged.data)) {
+          const seen = new Set<string>();
+          const merged: any[] = [];
+          for (const b of bridged.data) {
+            seen.add(b.id);
+            const seedMatch = SEED_ASTROLOGERS.find((s) => s.id === b.id);
+            merged.push(seedMatch ? { ...seedMatch, ...b } : b);
+          }
+          for (const s of SEED_ASTROLOGERS) {
+            if (!seen.has(s.id)) merged.push(s);
+          }
+          list = merged;
+        }
+      } catch {
+        // Bridge unreachable, keep seed list
+      }
+    } else if (typeof window !== 'undefined') {
+      try {
+        const adminRaw = localStorage.getItem('astrotime_admin_standalone_v1');
+        if (adminRaw) {
+          const parsed = JSON.parse(adminRaw);
+          if (Array.isArray(parsed?.astrologers)) {
+            const approved = parsed.astrologers.filter((a: any) => a.is_verified);
+            const seen = new Set<string>();
+            const merged: any[] = [];
+            for (const b of approved) {
+              seen.add(b.id);
+              const seedMatch = SEED_ASTROLOGERS.find((s) => s.id === b.id);
+              merged.push(seedMatch ? { ...seedMatch, ...b } : b);
+            }
+            for (const s of SEED_ASTROLOGERS) {
+              if (!seen.has(s.id)) merged.push(s);
+            }
+            list = merged;
+          }
+        }
+      } catch {}
+    }
     const search = (params.get('search') || '').toLowerCase();
     const spec = (params.get('specialization') || '').toLowerCase();
     const lang = (params.get('language') || '').toLowerCase();
@@ -552,8 +760,20 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
         },
       };
     }
-    const found = SEED_ASTROLOGERS.find((a) => a.id === id) || SEED_ASTROLOGERS[0];
-    return { success: true, data: found };
+    let found = SEED_ASTROLOGERS.find((a) => a.id === id);
+    const apiBase = getCustomerApiBase();
+    if (!found && apiBase) {
+      try {
+        const res = await fetch(`${apiBase}/astrologers`);
+        const bridged = await res.json().catch(() => null);
+        if (res.ok && bridged?.success && Array.isArray(bridged.data)) {
+          found = bridged.data.find((a: any) => a.id === id);
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return { success: true, data: found || SEED_ASTROLOGERS[0] };
   }
 
   // ── WALLET ──────────────────────────────────────────────────────────────
@@ -631,6 +851,44 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   if (pathPart === '/pooja/my-bookings' && method === 'GET') {
     return { success: true, data: state.poojaBookings };
+  }
+
+  // ── CONSULTATIONS & CHAT (Shared Real-Time Bridge) ─────────────────────
+  if (
+    typeof window !== 'undefined' &&
+    (pathPart.startsWith('/consultations') || pathPart.startsWith('/chat/'))
+  ) {
+    const bridgeBase = process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+    try {
+      let forwardBody = options.body;
+      if (pathPart === '/consultations' && method === 'POST') {
+        const astroId = body.astrologerId || body.astrologer_id || SEED_ASTROLOGERS[0].id;
+        const astro = SEED_ASTROLOGERS.find((a) => a.id === astroId) || SEED_ASTROLOGERS[0];
+        forwardBody = JSON.stringify({
+          ...body,
+          astrologerId: astro.id,
+          astrologerName: astro.display_name,
+          ratePerMinute: astro.per_minute_rate,
+          customerId: state.user.id,
+          customerName: state.user.fullName || state.user.full_name || 'Seeker',
+        });
+      }
+      const resp = await fetch(`${bridgeBase}${cleanUrl}`, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Actor-Role': 'customer',
+          'X-Actor-Id': state.user.id,
+          'X-Actor-Name': state.user.fullName || 'Seeker',
+        },
+        body: method === 'GET' || method === 'HEAD' ? undefined : forwardBody,
+      });
+      if (resp.ok) {
+        return await resp.json();
+      }
+    } catch {
+      // Fall back to local mock store below if local chat bridge is offline
+    }
   }
 
   // ── CONSULTATIONS & CHAT ────────────────────────────────────────────────

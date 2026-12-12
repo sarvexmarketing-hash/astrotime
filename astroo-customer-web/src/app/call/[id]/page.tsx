@@ -136,7 +136,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
         setCallState("Connected");
       }, 3000);
     } catch (err) {
-      console.error("WebRTC initiation failed:", err);
+      console.warn("WebRTC media unavailable, continuing in fallback call mode:", err);
       setCallState("Connected"); // Fallback to timer mode
     }
   };

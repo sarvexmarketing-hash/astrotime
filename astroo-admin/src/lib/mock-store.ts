@@ -216,6 +216,28 @@ function saveState(state: AdminDemoState): void {
   }
 }
 
+const BRIDGE_URL = 'http://localhost:5005';
+
+async function forwardAdminBridge(cleanUrl: string, options: RequestInit = {}): Promise<any | null> {
+  try {
+    const res = await fetch(`${BRIDGE_URL}${cleanUrl}`, {
+      method: options.method || 'GET',
+      headers: { 'Content-Type': 'application/json', ...(options.headers as Record<string, string> || {}) },
+      body: options.body,
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
+    }
+    return payload;
+  } catch (err: any) {
+    if (err instanceof TypeError) {
+      return null; // Bridge unreachable, fallback to local state
+    }
+    throw err;
+  }
+}
+
 export async function handleMockRequest(endpoint: string, options: RequestInit = {}): Promise<any> {
   const method = (options.method || 'GET').toUpperCase();
   const cleanUrl = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
@@ -279,8 +301,10 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: state.users.find((u) => u.id === id) };
   }
 
-  // ── ADMIN ASTROLOGERS ───────────────────────────────────────────────────
+  // ── ADMIN ASTROLOGERS (Synced with Shared Local Bridge) ─────────────────
   if (pathPart === '/admin/astrologers' && method === 'GET') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     return { success: true, data: state.astrologers };
   }
 
@@ -301,12 +325,23 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   }
 
   if (pathPart.match(/^\/admin\/astrologers\/[^/]+\/verify$/) && method === 'PUT') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const id = pathPart.split('/')[3];
     state.astrologers = state.astrologers.map((a) =>
       a.id === id ? { ...a, ...body, is_verified: true, verification_status: 'approved' } : a
     );
     saveState(state);
     return { success: true, data: state.astrologers.find((a) => a.id === id) };
+  }
+
+  if (pathPart.match(/^\/admin\/astrologers\/[^/]+$/) && method === 'DELETE') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
+    const id = pathPart.split('/')[3];
+    state.astrologers = state.astrologers.filter((a) => a.id !== id);
+    saveState(state);
+    return { success: true, data: null };
   }
 
   if (pathPart.match(/^\/admin\/astrologers\/[^/]+\/payout$/) && method === 'POST') {
@@ -325,6 +360,12 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: { paid: amt } };
   }
 
+  if (pathPart === '/admin/astrologers/clear-test-data' && method === 'POST') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
+    return { success: true, data: { cleared: 0 } };
+  }
+
   if (pathPart.match(/^\/admin\/astrologers\/[^/]+$/) && method === 'PUT') {
     const id = pathPart.split('/')[3];
     state.astrologers = state.astrologers.map((a) => (a.id === id ? { ...a, ...body } : a));
@@ -332,15 +373,10 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: state.astrologers.find((a) => a.id === id) };
   }
 
-  if (pathPart.match(/^\/admin\/astrologers\/[^/]+$/) && method === 'DELETE') {
-    const id = pathPart.split('/')[3];
-    state.astrologers = state.astrologers.filter((a) => a.id !== id);
-    saveState(state);
-    return { success: true, data: null };
-  }
-
-  // ── ASTROLOGER APPLICATIONS ─────────────────────────────────────────────
+  // ── ASTROLOGER APPLICATIONS (Synced with Shared Local Bridge) ───────────
   if (pathPart === '/astrologer-applications/admin' && method === 'GET') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const status = (params.get('status') || 'all').toLowerCase();
     const search = (params.get('search') || '').toLowerCase();
     let list = [...state.applications];
@@ -373,12 +409,16 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   }
 
   if (pathPart.match(/^\/astrologer-applications\/admin\/[^/]+$/) && method === 'GET') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const id = pathPart.split('/')[3];
     const app = state.applications.find((a) => a.id === id) || state.applications[0];
     return { success: true, data: app };
   }
 
   if (pathPart.match(/^\/astrologer-applications\/admin\/[^/]+\/(approve|reject|under-review)$/) && method === 'POST') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const parts = pathPart.split('/');
     const id = parts[3];
     const action = parts[4];
@@ -389,6 +429,8 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   }
 
   if (pathPart.match(/^\/astrologer-applications\/admin\/[^/]+$/) && method === 'PUT') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const id = pathPart.split('/')[3];
     state.applications = state.applications.map((a) => (a.id === id ? { ...a, ...body } : a));
     saveState(state);

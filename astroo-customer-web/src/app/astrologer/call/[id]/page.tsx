@@ -107,7 +107,7 @@ function AstrologerCallContent({ params }: { params: Promise<{ id: string }> }) 
           console.warn('Astrologer MediaRecorder init notice:', recErr);
         }
       }).catch((err) => {
-        console.error('WebRTC astrologer init error:', err);
+        console.warn('WebRTC astrologer media unavailable, continuing in fallback mode:', err);
       });
     });
 

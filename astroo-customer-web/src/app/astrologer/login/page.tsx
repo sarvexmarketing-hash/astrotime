@@ -19,8 +19,8 @@ function AstrologerLoginScreenContent() {
 
   // Form states
   const [phoneInput, setPhoneInput] = useState("");
-  const [emailInput, setEmailInput] = useState("astrologer.javed@astrotime.it.com");
-  const [passwordInput, setPasswordInput] = useState("Astro@123");
+  const [emailInput, setEmailInput] = useState("");
+  const [passwordInput, setPasswordInput] = useState("");
   const [otpInput, setOtpInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
@@ -32,17 +32,16 @@ function AstrologerLoginScreenContent() {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (!emailInput.trim() || !passwordInput) {
-      setErrorMessage("Please enter your email/phone and password.");
+    const trimmedEmail = emailInput.trim().toLowerCase();
+    if (!trimmedEmail || !trimmedEmail.includes("@") || !passwordInput) {
+      setErrorMessage("Please enter your registered email address and password.");
       return;
     }
 
     try {
       setIsLoading(true);
-      const isPhone = /^\+?[0-9]{10,13}$/.test(emailInput.trim());
       await login({
-        email: isPhone ? undefined : emailInput.trim(),
-        phone: isPhone ? emailInput.trim() : undefined,
+        email: trimmedEmail,
         password: passwordInput,
       });
 
@@ -56,44 +55,14 @@ function AstrologerLoginScreenContent() {
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMessage(null);
-
-    const cleanPhone = phoneInput.replace(/\D/g, "");
-    if (cleanPhone.length < 10) {
-      setErrorMessage("Please enter a valid 10-digit mobile number.");
-      return;
-    }
-
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsOtpStep(true);
-    }, 600);
+    setErrorMessage("Please sign in using your registered Email Address and Password after Admin verification.");
+    setIsPhoneMode(false);
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrorMessage(null);
-
-    if (otpInput.length < 4) {
-      setErrorMessage("Please enter the complete verification code.");
-      return;
-    }
-
-    try {
-      setIsLoading(true);
-      // Backend direct login / OTP
-      await login({
-        phone: `+91${phoneInput.replace(/\D/g, "")}`,
-        password: "Password123!", // test fallback or OTP token
-      });
-      router.replace(redirectUrl);
-    } catch (err: any) {
-      // If default pass didn't work, direct mock session or show error
-      setErrorMessage(err.message || "OTP verification failed. Please check the code.");
-    } finally {
-      setIsLoading(false);
-    }
+    setErrorMessage("Please sign in using your registered Email Address and Password after Admin verification.");
+    setIsPhoneMode(false);
   };
 
   return (
@@ -253,11 +222,11 @@ function AstrologerLoginScreenContent() {
           <form onSubmit={handlePasswordLogin} className="w-full mt-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold text-[#3B2618] mb-1.5">
-                Email Address or Phone
+                Registered Email Address
               </label>
               <input
-                type="text"
-                placeholder="Enter registered email or phone"
+                type="email"
+                placeholder="astrologer@example.com"
                 value={emailInput}
                 onChange={(e) => setEmailInput(e.target.value)}
                 className="w-full h-12 px-4 rounded-xl border border-[#DECBB3] bg-[#FBF6EE] text-sm text-[#3B2618] placeholder-[#9C806C] focus:outline-none focus:border-[#F7C93E] focus:ring-1 focus:ring-[#F7C93E]"

@@ -365,14 +365,23 @@ export default function Navbar() {
                 </span>
               </Link>
             ) : (
-              <Link
-                href="/login"
-                className="h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#DECBB3] flex items-center gap-1.5 text-[#3B2618] text-xs font-bold transition-colors shadow-2xs"
-                title="Sign In"
-              >
-                <User className="w-4 h-4 text-[#3B2618]" />
-                <span className="hidden sm:inline">Sign In</span>
-              </Link>
+              <div className="flex items-center gap-1.5">
+                <Link
+                  href="/login"
+                  className="h-9 sm:h-10 px-3 sm:px-3.5 rounded-full bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#DECBB3] flex items-center gap-1.5 text-[#3B2618] text-xs font-bold transition-colors shadow-2xs"
+                  title="Log In"
+                >
+                  <User className="w-4 h-4 text-[#3B2618]" />
+                  <span>Log In</span>
+                </Link>
+                <Link
+                  href="/register"
+                  className="hidden sm:flex h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#DECBB3] items-center gap-1.5 text-[#3B2618] text-xs font-bold transition-colors shadow-2xs"
+                  title="Sign Up"
+                >
+                  <span>Sign Up</span>
+                </Link>
+              </div>
             )}
 
             {/* Desktop More Menu (Drawer trigger on desktop) */}
@@ -452,13 +461,22 @@ export default function Navbar() {
                   </span>
                 </div>
               ) : (
-                <Link
-                  href="/login"
-                  onClick={() => setDrawerOpen(false)}
-                  className="block w-full py-2.5 px-4 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-center text-xs font-bold text-[#3B2618] shadow-2xs transition-colors"
-                >
-                  Sign In / Profile
-                </Link>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    href="/login"
+                    onClick={() => setDrawerOpen(false)}
+                    className="block py-2.5 px-3 rounded-full bg-[#EFE3D3] hover:bg-[#EAD9C3] border border-[#DECBB3] text-center text-xs font-bold text-[#3B2618] shadow-2xs transition-colors"
+                  >
+                    Log In
+                  </Link>
+                  <Link
+                    href="/register"
+                    onClick={() => setDrawerOpen(false)}
+                    className="block py-2.5 px-3 rounded-full bg-[#FDE047] hover:bg-[#FACC15] text-center text-xs font-bold text-[#3B2618] shadow-2xs transition-colors"
+                  >
+                    Sign Up
+                  </Link>
+                </div>
               )}
             </div>
 

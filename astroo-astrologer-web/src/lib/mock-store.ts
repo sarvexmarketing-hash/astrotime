@@ -229,35 +229,59 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   const state = loadState();
 
-  // ── AUTH ────────────────────────────────────────────────────────────────
+  // ── AUTH (Backed by Shared Local Bridge — requires Admin verification + Email/Password) ──
   if (pathPart === '/auth/login' && method === 'POST') {
-    state.user = {
-      ...state.user,
-      email: body.email || state.user.email,
-      phone: body.phone || state.user.phone,
-    };
-    saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_astrologer' } };
+    const res = await fetch('http://localhost:5005/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.message || 'Invalid email or password.');
+    }
+    if (payload?.data?.user) {
+      state.user = payload.data.user;
+      if (payload.data.user.astrologerProfile) {
+        state.profile = { ...state.profile, ...payload.data.user.astrologerProfile };
+      }
+      saveState(state);
+    }
+    return payload;
   }
 
   if (pathPart === '/auth/register' && method === 'POST') {
-    state.user = {
-      ...state.user,
-      email: body.email || state.user.email,
-      phone: body.phone || state.user.phone,
-      fullName: body.fullName || state.user.fullName,
-      full_name: body.fullName || state.user.full_name,
-      role: 'astrologer',
-    };
-    saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_astrologer' } };
+    throw new Error('Astrologers must submit a verification application first and wait for Admin approval before signing in.');
   }
 
   if (pathPart === '/auth/me' && method === 'GET') {
-    return { success: true, data: { ...state.user, astrologerProfile: state.profile } };
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    const res = await fetch('http://localhost:5005/auth/me', {
+      method: 'GET',
+      headers: authHeader ? { Authorization: authHeader } : {},
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.message || 'Not authenticated');
+    }
+    if (payload?.data) {
+      state.user = payload.data;
+      if (payload.data.astrologerProfile) {
+        state.profile = { ...state.profile, ...payload.data.astrologerProfile };
+      }
+      saveState(state);
+    }
+    return payload;
   }
 
   if (pathPart === '/auth/logout' && method === 'POST') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    await fetch('http://localhost:5005/auth/logout', {
+      method: 'POST',
+      headers: authHeader ? { Authorization: authHeader } : {},
+    }).catch(() => null);
     return { success: true, data: null };
   }
 
@@ -293,32 +317,59 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: state.profile };
   }
 
-  // ── APPLICATIONS ────────────────────────────────────────────────────────
+  // ── APPLICATIONS (Submitted to Admin Portal via Shared Bridge as SUBMITTED) ──
   if (pathPart === '/astrologer-applications' && method === 'POST') {
-    const appId = `APP-${Date.now()}`;
-    const appRes = {
-      id: appId,
-      applicationId: appId,
-      status: 'APPROVED' as const,
-      submittedAt: new Date().toISOString(),
-      fullName: body.fullName || 'Astrologer Partner',
-      displayName: body.displayName || body.fullName || 'Astrologer Partner',
-      email: body.email || 'partner@astrotime.app',
-      phone: body.phone || '+919800000001',
-      accessToken: 'demo_local_token_astrologer',
-      user: { ...state.user, fullName: body.fullName || state.user.fullName },
-    };
-    state.applications[appId] = appRes;
-    saveState(state);
-    return { success: true, data: appRes };
+    const res = await fetch('http://localhost:5005/astrologer-applications', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.message || 'Failed to submit verification application.');
+    }
+    if (payload?.data?.applicationId) {
+      state.applications[payload.data.applicationId] = payload.data;
+      saveState(state);
+    }
+    return payload;
   }
 
   if (pathPart.startsWith('/astrologer-applications/status/') && method === 'GET') {
     const appId = pathPart.replace('/astrologer-applications/status/', '');
-    return {
-      success: true,
-      data: state.applications[appId] || { applicationId: appId, status: 'APPROVED' },
-    };
+    const res = await fetch(`http://localhost:5005/astrologer-applications/status/${encodeURIComponent(appId)}`, {
+      method: 'GET',
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.message || 'Application not found');
+    }
+    return payload;
+  }
+
+  // ── CONSULTATIONS & CHAT (Shared Real-Time Bridge) ─────────────────────
+  if (
+    typeof window !== 'undefined' &&
+    (pathPart.startsWith('/consultations') || pathPart.startsWith('/chat/'))
+  ) {
+    const bridgeBase = process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+    try {
+      const resp = await fetch(`${bridgeBase}${cleanUrl}`, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Actor-Role': 'astrologer',
+          'X-Actor-Id': state.user.id,
+          'X-Actor-Name': state.user.fullName || state.profile.display_name || 'Astrologer',
+        },
+        body: method === 'GET' || method === 'HEAD' ? undefined : options.body,
+      });
+      if (resp.ok) {
+        return await resp.json();
+      }
+    } catch {
+      // Fall back to local mock store below if local chat bridge is offline
+    }
   }
 
   // ── CONSULTATIONS & CHAT ────────────────────────────────────────────────

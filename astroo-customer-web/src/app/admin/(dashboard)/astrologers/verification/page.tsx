@@ -560,6 +560,26 @@ export default function AstrologerVerificationPage() {
 
                   {/* Actions */}
                   <TableCell className="text-right">
+                    <div className="flex items-center justify-end gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() => handleOpenDetails(app)}
+                        className="h-8 text-xs font-medium cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5 mr-1" />
+                        View
+                      </Button>
+                      {app.status !== 'APPROVED' && (
+                        <Button
+                          size="sm"
+                          onClick={() => handleOpenApprove(app)}
+                          className="h-8 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
+                          Approve
+                        </Button>
+                      )}
                     <DropdownMenu>
                       <DropdownMenuTrigger className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-[#EAD9C3] h-8 w-8 p-0 cursor-pointer">
                         <MoreHorizontal className="h-4 w-4" />
@@ -599,6 +619,7 @@ export default function AstrologerVerificationPage() {
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
+                    </div>
                   </TableCell>
                 </TableRow>
               ))

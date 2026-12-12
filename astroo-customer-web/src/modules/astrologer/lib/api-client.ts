@@ -14,9 +14,7 @@ export function getToken(): string | null {
   if (local) return local;
   const match = document.cookie.match(/(^|;)\s*(?:astro_astrologer_token|astro_access_token)\s*=\s*([^;]+)/);
   if (match) return decodeURIComponent(match[2]);
-  const demoToken = 'demo_local_token_astrologer';
-  setToken(demoToken);
-  return demoToken;
+  return null;
 }
 
 export function setToken(token: string): void {
@@ -40,7 +38,14 @@ export function clearToken(): void {
 }
 
 async function request<T = any>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  return handleMockRequest(endpoint, options) as Promise<T>;
+  const token = getToken();
+  const headers: Record<string, string> = {
+    ...(options.headers as Record<string, string> || {}),
+  };
+  if (token && !headers.Authorization) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return handleMockRequest(endpoint, { ...options, headers }) as Promise<T>;
 }
 
 export const api = {

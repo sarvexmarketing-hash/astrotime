@@ -7,6 +7,11 @@ import { useAuth } from '../../context/AuthContext';
 import {
   setupRecaptcha,
   sendPhoneOtpFirebaseWeb,
+  signInWithEmailFirebase,
+  signInWithGoogleFirebase,
+  isFirebaseConfigured,
+  isFirebaseFallbackError,
+  getFriendlyFirebaseError,
 } from '../../lib/firebase';
 import { ConfirmationResult, RecaptchaVerifier } from 'firebase/auth';
 import {
@@ -65,9 +70,9 @@ function LoginContent() {
   const [isOtpSent, setIsOtpSent] = useState(false);
   const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
 
-  // Email / Password states (pre-filled for seamless standalone demo login)
-  const [email, setEmail] = useState('seeker@astrotime.app');
-  const [password, setPassword] = useState('Astro@123');
+  // Email / Password states
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   // Loading & Error states
@@ -193,9 +198,28 @@ function LoginContent() {
   }, [redirectUrl]);
 
   // ── Handle Sign In with Google ────────────────────────────────────
-  const handleGoogleSignIn = () => {
+  const handleGoogleSignIn = async () => {
     setError(null);
     setIsGoogleLoading(true);
+
+    if (isFirebaseConfigured()) {
+      try {
+        const cred = await signInWithGoogleFirebase();
+        const idToken = await cred.user.getIdToken();
+        await firebaseAuth(idToken);
+        setSuccessMessage('Successfully signed in with Google!');
+        setIsGoogleLoading(false);
+        setTimeout(() => router.push(redirectUrl), 400);
+        return;
+      } catch (fbErr: any) {
+        if (!isFirebaseFallbackError(fbErr)) {
+          setIsGoogleLoading(false);
+          setError(getFriendlyFirebaseError(fbErr));
+          return;
+        }
+        console.warn('Firebase Google popup fallback to GIS:', fbErr);
+      }
+    }
 
     // If pre-initialized, fire synchronously within user click event to bypass browser popup blockers
     if (tokenClientRef.current) {
@@ -353,10 +377,27 @@ function LoginContent() {
 
     try {
       setIsLoading(true);
-      await login({
-        email: email.trim(),
-        password,
-      });
+      const cleanEmail = email.trim().toLowerCase();
+
+      if (isFirebaseConfigured()) {
+        try {
+          const fbRes = await signInWithEmailFirebase(cleanEmail, password);
+          await firebaseAuth(fbRes.idToken);
+        } catch (fbErr: any) {
+          if (!isFirebaseFallbackError(fbErr)) {
+            throw new Error(getFriendlyFirebaseError(fbErr));
+          }
+          await login({
+            email: cleanEmail,
+            password,
+          });
+        }
+      } else {
+        await login({
+          email: cleanEmail,
+          password,
+        });
+      }
 
       setSuccessMessage('Logged in successfully!');
       setTimeout(() => {

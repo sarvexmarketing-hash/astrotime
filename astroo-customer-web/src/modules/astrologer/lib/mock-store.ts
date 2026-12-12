@@ -229,35 +229,221 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   const state = loadState();
 
+  // ── SHARED BRIDGE OR SAME-ORIGIN ADMIN STORE HELPERS ────────────────────
+  const ADMIN_STORAGE_KEY = 'astrotime_admin_standalone_v1';
+  const SESSIONS_KEY = 'astrotime_astrologer_sessions_v1';
+
+  const getApiBase = (): string | null => {
+    if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '');
+    if (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      return process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+    }
+    return null;
+  };
+
+  const callBridgeIfAvailable = async (path: string, init: RequestInit): Promise<{ handled: boolean; data?: any }> => {
+    const base = getApiBase();
+    if (!base) return { handled: false };
+    try {
+      const res = await fetch(`${base}${path}`, init);
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
+      }
+      return { handled: true, data: payload };
+    } catch (err: any) {
+      if (err instanceof TypeError) return { handled: false };
+      throw err;
+    }
+  };
+
+  const loadSharedAdminStore = (): { astrologers: any[]; applications: any[]; [k: string]: any } => {
+    if (typeof window === 'undefined') return { astrologers: [], applications: [] };
+    try {
+      const raw = localStorage.getItem(ADMIN_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        parsed.astrologers = Array.isArray(parsed.astrologers) ? parsed.astrologers : [];
+        parsed.applications = Array.isArray(parsed.applications) ? parsed.applications : [];
+        return parsed;
+      }
+    } catch {
+      // ignore
+    }
+    const seeded = {
+      users: [],
+      astrologers: [
+        {
+          id: state.profile.id,
+          display_name: state.profile.display_name,
+          full_name: state.user.fullName,
+          email: state.user.email,
+          phone: state.user.phone,
+          bio: state.profile.bio,
+          experience_years: state.profile.experience_years,
+          per_minute_rate: state.profile.per_minute_rate,
+          call_per_minute_rate: state.profile.call_per_minute_rate,
+          is_verified: true,
+          verification_status: 'approved',
+          is_online: true,
+          is_chat_enabled: true,
+          is_call_enabled: true,
+          is_muhurat_eligible: true,
+          languages: state.profile.languages,
+          specializations: state.profile.specializations,
+          password: state.user.email === 'astrologer.javed@astrotime.it.com' ? 'Astro@123' : 'Astro@123',
+          created_at: new Date().toISOString(),
+        },
+      ],
+      applications: [],
+      poojaServices: [],
+      consultations: [],
+      notifications: [],
+    };
+    localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(seeded));
+    return seeded;
+  };
+
+  const saveSharedAdminStore = (adminState: any) => {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(adminState));
+    }
+  };
+
   // ── AUTH ────────────────────────────────────────────────────────────────
   if (pathPart === '/auth/login' && method === 'POST') {
-    state.user = {
+    const bridged = await callBridgeIfAvailable('/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data?.user) {
+        state.user = bridged.data.data.user;
+        if (bridged.data.data.user.astrologerProfile) {
+          state.profile = { ...state.profile, ...bridged.data.data.user.astrologerProfile };
+        }
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const email = String(body.email || '').trim().toLowerCase();
+    const password = String(body.password || '');
+    if (!email || !password) {
+      throw new Error('Please enter your registered email address and password.');
+    }
+    const shared = loadSharedAdminStore();
+    const matched = shared.astrologers.find(
+      (a) => String(a.email || '').trim().toLowerCase() === email
+    );
+    if (!matched) {
+      throw new Error('No astrologer account found with this email. Please apply for verification first.');
+    }
+    const expectedPass = matched.password || 'Astro@123';
+    if (password !== expectedPass) {
+      throw new Error('Invalid email or password.');
+    }
+    const verStatus = String(matched.verification_status || 'pending').toLowerCase();
+    if (verStatus === 'rejected') {
+      throw new Error(`Your verification application was rejected by Admin${matched.rejection_reason ? ': ' + matched.rejection_reason : '.'}`);
+    }
+    if (verStatus === 'suspended') {
+      throw new Error('Your astrologer account has been suspended by Admin.');
+    }
+    if (!matched.is_verified || (verStatus !== 'approved' && verStatus !== 'verified')) {
+      throw new Error('Your verification application is pending Admin approval. Please wait until Admin accepts your application in the Admin Portal.');
+    }
+
+    const token = `astro_local_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+    const sessions = JSON.parse(localStorage.getItem(SESSIONS_KEY) || '{}');
+    sessions[token] = matched.id;
+    localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+
+    const loggedUser: User = {
       ...state.user,
-      email: body.email || state.user.email,
-      phone: body.phone || state.user.phone,
+      id: matched.id,
+      email: matched.email,
+      phone: matched.phone || '',
+      fullName: matched.full_name || matched.display_name,
+      full_name: matched.full_name || matched.display_name,
+      avatarUrl: matched.avatar_url || '',
+      isVerified: true,
+      is_verified: true,
+      verification_status: 'approved',
+      astrologerProfile: {
+        ...state.profile,
+        id: matched.id,
+        display_name: matched.display_name || matched.full_name,
+        bio: matched.bio || '',
+        experience_years: matched.experience_years || 0,
+        per_minute_rate: matched.per_minute_rate || 20,
+        call_per_minute_rate: matched.call_per_minute_rate || 25,
+        is_verified: true,
+        verification_status: 'approved',
+        languages: matched.languages || [],
+        specializations: matched.specializations || [],
+      },
+      astrologerApplication: {
+        id: matched.application_id || matched.id,
+        application_id: matched.application_id || matched.id,
+        status: 'APPROVED',
+        submitted_at: matched.created_at || new Date().toISOString(),
+      },
     };
+    state.user = loggedUser;
+    state.profile = loggedUser.astrologerProfile!;
     saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_astrologer' } };
+    return { success: true, data: { user: loggedUser, accessToken: token } };
   }
 
   if (pathPart === '/auth/register' && method === 'POST') {
-    state.user = {
-      ...state.user,
-      email: body.email || state.user.email,
-      phone: body.phone || state.user.phone,
-      fullName: body.fullName || state.user.fullName,
-      full_name: body.fullName || state.user.full_name,
-      role: 'astrologer',
-    };
-    saveState(state);
-    return { success: true, data: { user: state.user, accessToken: 'demo_local_token_astrologer' } };
+    throw new Error('Astrologers must submit a verification application first and wait for Admin approval before signing in.');
   }
 
   if (pathPart === '/auth/me' && method === 'GET') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    const bridged = await callBridgeIfAvailable('/auth/me', {
+      method: 'GET',
+      headers: authHeader ? { Authorization: authHeader } : {},
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data) {
+        state.user = bridged.data.data;
+        if (bridged.data.data.astrologerProfile) {
+          state.profile = { ...state.profile, ...bridged.data.data.astrologerProfile };
+        }
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (!token) throw new Error('Not authenticated');
+    const sessions = JSON.parse(localStorage.getItem(SESSIONS_KEY) || '{}');
+    const astroId = sessions[token];
+    const shared = loadSharedAdminStore();
+    const matched = shared.astrologers.find((a) => a.id === astroId);
+    if (!matched || !matched.is_verified) {
+      throw new Error('Session expired or astrologer not approved');
+    }
     return { success: true, data: { ...state.user, astrologerProfile: state.profile } };
   }
 
   if (pathPart === '/auth/logout' && method === 'POST') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    await callBridgeIfAvailable('/auth/logout', {
+      method: 'POST',
+      headers: authHeader ? { Authorization: authHeader } : {},
+    }).catch(() => null);
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (token && typeof window !== 'undefined') {
+      const sessions = JSON.parse(localStorage.getItem(SESSIONS_KEY) || '{}');
+      delete sessions[token];
+      localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+    }
     return { success: true, data: null };
   }
 
@@ -293,20 +479,122 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: state.profile };
   }
 
-  // ── APPLICATIONS ────────────────────────────────────────────────────────
+  // ── APPLICATIONS (Submitted to Admin Portal as SUBMITTED) ───────────────
   if (pathPart === '/astrologer-applications' && method === 'POST') {
+    const bridged = await callBridgeIfAvailable('/astrologer-applications', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (bridged.handled) {
+      if (bridged.data?.data?.applicationId) {
+        state.applications[bridged.data.data.applicationId] = bridged.data.data;
+        saveState(state);
+      }
+      return bridged.data;
+    }
+
+    const email = String(body.email || '').trim().toLowerCase();
+    const password = String(body.password || '');
+    if (!email || !email.includes('@')) throw new Error('A valid email address is required.');
+    if (password.length < 6) throw new Error('Password must be at least 6 characters long.');
+
+    const shared = loadSharedAdminStore();
+    const existing = shared.astrologers.find((a) => String(a.email || '').trim().toLowerCase() === email);
+    if (existing) {
+      const st = String(existing.verification_status || '').toLowerCase();
+      if (st === 'approved' || st === 'verified' || existing.is_verified) {
+        throw new Error('An approved astrologer account with this email already exists. Please log in.');
+      }
+      if (st === 'pending' || st === 'submitted' || st === 'under_review') {
+        throw new Error('An application with this email is already pending Admin verification.');
+      }
+    }
+
     const appId = `APP-${Date.now()}`;
+    const astroId = existing?.id || `astro-${Date.now()}`;
+    const now = new Date().toISOString();
+    const fullName = String(body.fullName || 'Astrologer Partner').trim();
+    const displayName = String(body.displayName || fullName).trim();
+
+    const newAstro = {
+      id: astroId,
+      user_id: astroId,
+      application_id: appId,
+      display_name: displayName,
+      full_name: fullName,
+      email,
+      phone: String(body.phone || ''),
+      bio: String(body.bio || ''),
+      experience_years: Number(body.yearsOfExperience) || 0,
+      per_minute_rate: 20,
+      call_per_minute_rate: 25,
+      is_verified: false,
+      verification_status: 'pending',
+      is_online: false,
+      is_chat_enabled: true,
+      is_call_enabled: true,
+      is_muhurat_eligible: Array.isArray(body.skills) && body.skills.includes('Muhurtham'),
+      rating: 5.0,
+      total_reviews: 0,
+      total_consultations: 0,
+      languages: body.languages || [],
+      specializations: body.skills || [],
+      avatar_url: body.profilePhoto || '',
+      aadhaar_number: body.aadhaarNumber || '',
+      pan_number: body.panNumber || '',
+      bank_name: body.bankName || '',
+      account_holder_name: body.accountHolderName || '',
+      account_number: body.accountNumber || '',
+      ifsc_code: body.ifscCode || '',
+      upi_id: body.upiId || '',
+      application_documents: body.documents || [],
+      application_document_names: body.documentNames || [],
+      application_certificates: body.certificates || [],
+      application_certificate_names: body.certificateNames || [],
+      password,
+      created_at: now,
+    };
+
+    const newApp = {
+      id: appId,
+      application_id: appId,
+      astrologer_id: astroId,
+      full_name: fullName,
+      display_name: displayName,
+      email,
+      phone: String(body.phone || ''),
+      skills: body.skills || [],
+      languages: body.languages || [],
+      years_of_experience: Number(body.yearsOfExperience) || 0,
+      bio: String(body.bio || ''),
+      location: String(body.location || ''),
+      status: 'SUBMITTED',
+      submitted_at: now,
+      documents: body.documents || [],
+      document_names: body.documentNames || [],
+      certificates: body.certificates || [],
+      certificate_names: body.certificateNames || [],
+      aadhaar_number: body.aadhaarNumber || '',
+      pan_number: body.panNumber || '',
+      bank_name: body.bankName || '',
+      account_holder_name: body.accountHolderName || '',
+      account_number: body.accountNumber || '',
+      ifsc_code: body.ifscCode || '',
+      upi_id: body.upiId || '',
+      avatar_url: body.profilePhoto || '',
+    };
+
+    shared.astrologers = [newAstro, ...shared.astrologers.filter((a) => a.id !== astroId)];
+    shared.applications = [newApp, ...shared.applications.filter((a) => a.id !== appId)];
+    saveSharedAdminStore(shared);
+
     const appRes = {
       id: appId,
       applicationId: appId,
-      status: 'APPROVED' as const,
-      submittedAt: new Date().toISOString(),
-      fullName: body.fullName || 'Astrologer Partner',
-      displayName: body.displayName || body.fullName || 'Astrologer Partner',
-      email: body.email || 'partner@astrotime.app',
-      phone: body.phone || '+919800000001',
-      accessToken: 'demo_local_token_astrologer',
-      user: { ...state.user, fullName: body.fullName || state.user.fullName },
+      status: 'SUBMITTED' as const,
+      submittedAt: now,
+      astrologerId: astroId,
     };
     state.applications[appId] = appRes;
     saveState(state);
@@ -315,10 +603,41 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   if (pathPart.startsWith('/astrologer-applications/status/') && method === 'GET') {
     const appId = pathPart.replace('/astrologer-applications/status/', '');
+    const bridged = await callBridgeIfAvailable(`/astrologer-applications/status/${encodeURIComponent(appId)}`, {
+      method: 'GET',
+    });
+    if (bridged.handled) return bridged.data;
+    const shared = loadSharedAdminStore();
+    const found = shared.applications.find((a) => a.id === appId || a.application_id === appId);
     return {
       success: true,
-      data: state.applications[appId] || { applicationId: appId, status: 'APPROVED' },
+      data: found ? { applicationId: appId, status: found.status, rejectionReason: found.rejection_reason } : (state.applications[appId] || { applicationId: appId, status: 'SUBMITTED' }),
     };
+  }
+
+  // ── CONSULTATIONS & CHAT (Shared Real-Time Bridge) ─────────────────────
+  if (
+    typeof window !== 'undefined' &&
+    (pathPart.startsWith('/consultations') || pathPart.startsWith('/chat/'))
+  ) {
+    const bridgeBase = process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+    try {
+      const resp = await fetch(`${bridgeBase}${cleanUrl}`, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Actor-Role': 'astrologer',
+          'X-Actor-Id': state.user.id,
+          'X-Actor-Name': state.user.fullName || state.profile.display_name || 'Astrologer',
+        },
+        body: method === 'GET' || method === 'HEAD' ? undefined : options.body,
+      });
+      if (resp.ok) {
+        return await resp.json();
+      }
+    } catch {
+      // Fall back to local mock store below if local chat bridge is offline
+    }
   }
 
   // ── CONSULTATIONS & CHAT ────────────────────────────────────────────────

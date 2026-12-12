@@ -3,6 +3,9 @@ import {
   getAuth,
   signInWithPhoneNumber,
   signInWithPopup,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
   GoogleAuthProvider,
   RecaptchaVerifier,
   ConfirmationResult,
@@ -31,6 +34,71 @@ if (typeof window !== "undefined" && firebaseConfig.apiKey) {
 }
 
 export { app, auth };
+
+export function isFirebaseConfigured(): boolean {
+  return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+}
+
+export function isFirebaseFallbackError(err: any): boolean {
+  const code = String(err?.code || err?.message || "");
+  return (
+    code.includes("auth/operation-not-allowed") ||
+    code.includes("PASSWORD_LOGIN_DISABLED") ||
+    code.includes("auth/configuration-not-found") ||
+    code.includes("auth/unauthorized-domain") ||
+    code.includes("not initialized")
+  );
+}
+
+export function getFriendlyFirebaseError(err: any): string {
+  const code = String(err?.code || "");
+  if (code === "auth/email-already-in-use") return "An account with this email already exists. Please log in.";
+  if (code === "auth/wrong-password" || code === "auth/invalid-credential") return "Invalid email or password.";
+  if (code === "auth/user-not-found") return "No account found with this email. Please sign up first.";
+  if (code === "auth/weak-password") return "Password must be at least 6 characters long.";
+  if (code === "auth/invalid-email") return "Please enter a valid email address.";
+  if (code === "auth/too-many-requests") return "Too many attempts. Please try again in a few minutes.";
+  if (code === "auth/popup-closed-by-user") return "Sign-in popup was closed before completing.";
+  return err?.message || "Authentication failed. Please try again.";
+}
+
+export async function signUpWithEmailFirebase(
+  email: string,
+  password: string,
+  fullName?: string
+): Promise<{ idToken: string; uid: string; email: string; displayName: string }> {
+  if (!auth) {
+    throw new Error("Firebase Auth is not initialized.");
+  }
+  const cred = await createUserWithEmailAndPassword(auth, email, password);
+  if (fullName && cred.user) {
+    await updateProfile(cred.user, { displayName: fullName }).catch(() => null);
+  }
+  const idToken = await cred.user.getIdToken(true);
+  return {
+    idToken,
+    uid: cred.user.uid,
+    email: cred.user.email || email,
+    displayName: fullName || cred.user.displayName || email.split("@")[0],
+  };
+}
+
+export async function signInWithEmailFirebase(
+  email: string,
+  password: string
+): Promise<{ idToken: string; uid: string; email: string; displayName: string }> {
+  if (!auth) {
+    throw new Error("Firebase Auth is not initialized.");
+  }
+  const cred = await signInWithEmailAndPassword(auth, email, password);
+  const idToken = await cred.user.getIdToken();
+  return {
+    idToken,
+    uid: cred.user.uid,
+    email: cred.user.email || email,
+    displayName: cred.user.displayName || email.split("@")[0],
+  };
+}
 
 /**
  * Initialize invisible or visible reCAPTCHA verifier for Phone Auth.

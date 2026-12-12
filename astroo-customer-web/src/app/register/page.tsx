@@ -4,13 +4,20 @@ import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
-import { Sparkles, Phone, Mail, User, Lock, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react';
+import {
+  signUpWithEmailFirebase,
+  signInWithGoogleFirebase,
+  isFirebaseConfigured,
+  isFirebaseFallbackError,
+  getFriendlyFirebaseError,
+} from '../../lib/firebase';
+import { Sparkles, Phone, Mail, User, Lock, Eye, EyeOff, Loader2, AlertCircle, ShieldCheck } from 'lucide-react';
 
 function RegisterContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectUrl = searchParams.get('redirect') || '/';
-  const { register } = useAuth();
+  const { register, firebaseAuth } = useAuth();
 
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -20,6 +27,24 @@ function RegisterContent() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const handleGoogleSignUp = async () => {
+    setError(null);
+    try {
+      setIsLoading(true);
+      if (!isFirebaseConfigured()) {
+        throw new Error('Google sign-up requires Firebase configuration. Please use Email/Phone sign-up below.');
+      }
+      const cred = await signInWithGoogleFirebase();
+      const idToken = await cred.user.getIdToken();
+      await firebaseAuth(idToken);
+      router.push(redirectUrl);
+    } catch (err: any) {
+      setError(getFriendlyFirebaseError(err));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -28,7 +53,7 @@ function RegisterContent() {
       setError('Please enter your full name');
       return;
     }
-    if (!phone && !email) {
+    if (!phone.trim() && !email.trim()) {
       setError('Please provide either phone number or email address');
       return;
     }
@@ -39,12 +64,32 @@ function RegisterContent() {
 
     try {
       setIsLoading(true);
-      await register({
-        fullName: fullName.trim(),
-        phone: phone.trim() ? phone.trim() : undefined,
-        email: email.trim() ? email.trim() : undefined,
-        password,
-      });
+      const cleanEmail = email.trim().toLowerCase();
+      const cleanPhone = phone.trim() ? (phone.trim().startsWith('+') ? phone.trim() : `+91${phone.replace(/\D/g, '')}`) : undefined;
+
+      if (cleanEmail && isFirebaseConfigured()) {
+        try {
+          const fbRes = await signUpWithEmailFirebase(cleanEmail, password, fullName.trim());
+          await firebaseAuth(fbRes.idToken);
+        } catch (fbErr: any) {
+          if (!isFirebaseFallbackError(fbErr)) {
+            throw new Error(getFriendlyFirebaseError(fbErr));
+          }
+          await register({
+            fullName: fullName.trim(),
+            phone: cleanPhone,
+            email: cleanEmail,
+            password,
+          });
+        }
+      } else {
+        await register({
+          fullName: fullName.trim(),
+          phone: cleanPhone,
+          email: cleanEmail || undefined,
+          password,
+        });
+      }
 
       router.push(redirectUrl);
     } catch (err: any) {
@@ -75,6 +120,22 @@ function RegisterContent() {
             <span>{error}</span>
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={handleGoogleSignUp}
+          disabled={isLoading}
+          className="w-full py-3 px-4 rounded-2xl border-2 border-[#DECBB3] hover:border-[#F7C93E] bg-[#FBF6EE] hover:bg-[#EFE3D3] text-[#3B2618] font-bold text-xs sm:text-sm shadow-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+        >
+          <Sparkles className="h-4 w-4 text-[#9A5B25]" />
+          <span>Sign Up with Google (Firebase)</span>
+        </button>
+
+        <div className="relative flex items-center">
+          <div className="flex-grow border-t border-[#DECBB3]/60"></div>
+          <span className="flex-shrink mx-3 text-[11px] font-bold text-[#9C806C] uppercase tracking-wider">Or register with details</span>
+          <div className="flex-grow border-t border-[#DECBB3]/60"></div>
+        </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -148,7 +209,12 @@ function RegisterContent() {
           </button>
         </form>
 
-        <div className="pt-4 border-t border-[#DECBB3]/60 text-center text-xs text-[#7A5E4B]">
+        <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-[#7A5E4B]">
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+          <span>Secured by Firebase Authentication</span>
+        </div>
+
+        <div className="pt-3 border-t border-[#DECBB3]/60 text-center text-xs text-[#7A5E4B]">
           <span>Already registered? </span>
           <Link href={`/login?redirect=${encodeURIComponent(redirectUrl)}`} className="text-[#9A5B25] font-bold hover:underline">
             Log In

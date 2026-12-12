@@ -4,7 +4,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { applicationsService } from "@/services/applications";
-import { setToken } from "@/lib/api-client";
+import { clearToken, setToken } from "@/lib/api-client";
 import { useAuth } from "@/context/AuthContext";
 import {
   ArrowLeft,
@@ -279,6 +279,12 @@ export default function AstrologerRegisterPage() {
       return;
     }
 
+    if (!password || password.trim().length < 6) {
+      setErrorMessage("Please create a password (at least 6 characters) for logging in after approval");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     if (!avatarUrl) {
       setErrorMessage("Profile photo is required. Please upload a clear practitioner portrait.");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -407,7 +413,7 @@ export default function AstrologerRegisterPage() {
         password: password.trim() || undefined,
       });
 
-      if (res.accessToken) {
+      if (res.accessToken && res.status === "APPROVED") {
         setToken(res.accessToken);
         if (typeof window !== "undefined" && res.refreshToken) {
           localStorage.setItem("astro_refresh_token", res.refreshToken);
@@ -417,6 +423,8 @@ export default function AstrologerRegisterPage() {
         } catch {
           // ignore
         }
+      } else {
+        clearToken();
       }
 
       setSubmittedData({
@@ -522,24 +530,18 @@ export default function AstrologerRegisterPage() {
           <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 text-left text-xs text-blue-900 leading-relaxed flex items-start gap-2.5">
             <ShieldCheck className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />
             <p>
-              <strong>Verification Policy:</strong> You can log in at any time with the credentials you provided during registration. While verification is under process, your dashboard will display verification status. Once approved by the administrator, the full practitioner portal will immediately unlock.
+              <strong>Verification Policy:</strong> Your application has been sent to the AstroTime Admin Portal for verification. Once an administrator approves your application, you can log in using your registered email (<strong>{submittedData.email}</strong>) and password.
             </p>
           </div>
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
-              href="/dashboard"
+              href="/login"
               className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-zinc-950 font-bold text-xs shadow-md shadow-amber-200 transition-all flex items-center justify-center gap-2"
             >
-              <span>Enter Astrologer Portal</span>
-              <span className="text-[10px] bg-amber-200/90 text-amber-950 px-2 py-0.5 rounded-full font-black">Under Process</span>
-            </Link>
-            <Link
-              href="/login"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FBF6EE] hover:bg-[#EFE3D3] border border-[#DECBB3] text-[#5A3E2B] font-bold text-xs transition-colors"
-            >
-              Astrologer Login
+              <span>Go to Astrologer Login</span>
+              <span className="text-[10px] bg-amber-200/90 text-amber-950 px-2 py-0.5 rounded-full font-black">Pending Admin Approval</span>
             </Link>
           </div>
 
