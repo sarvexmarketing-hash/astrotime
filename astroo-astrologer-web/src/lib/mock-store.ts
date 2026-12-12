@@ -229,9 +229,25 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   const state = loadState();
 
-  // ── AUTH (Backed by Shared Local Bridge — requires Admin verification + Email/Password) ──
+  const normalizeApiUrl = (raw?: string): string | null => {
+    const trimmed = (raw || '').trim();
+    if (!trimmed) return null;
+    const withProto = /^https?:\/\//i.test(trimmed)
+      ? trimmed
+      : trimmed.startsWith('localhost') || trimmed.startsWith('127.0.0.1')
+      ? `http://${trimmed}`
+      : `https://${trimmed}`;
+    return withProto.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+  };
+
+  const apiBase =
+    normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL) ||
+    normalizeApiUrl(process.env.NEXT_PUBLIC_CHAT_API_URL) ||
+    'http://localhost:5005';
+
+  // ── AUTH (Backed by Shared Bridge / Railway Backend — requires Admin verification + Email/Password) ──
   if (pathPart === '/auth/login' && method === 'POST') {
-    const res = await fetch('http://localhost:5005/auth/login', {
+    const res = await fetch(`${apiBase}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -257,7 +273,7 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   if (pathPart === '/auth/me' && method === 'GET') {
     const headersObj = (options.headers as Record<string, string>) || {};
     const authHeader = headersObj.Authorization || headersObj.authorization || '';
-    const res = await fetch('http://localhost:5005/auth/me', {
+    const res = await fetch(`${apiBase}/auth/me`, {
       method: 'GET',
       headers: authHeader ? { Authorization: authHeader } : {},
     });
@@ -278,7 +294,7 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   if (pathPart === '/auth/logout' && method === 'POST') {
     const headersObj = (options.headers as Record<string, string>) || {};
     const authHeader = headersObj.Authorization || headersObj.authorization || '';
-    await fetch('http://localhost:5005/auth/logout', {
+    await fetch(`${apiBase}/auth/logout`, {
       method: 'POST',
       headers: authHeader ? { Authorization: authHeader } : {},
     }).catch(() => null);
@@ -319,7 +335,7 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   // ── APPLICATIONS (Submitted to Admin Portal via Shared Bridge as SUBMITTED) ──
   if (pathPart === '/astrologer-applications' && method === 'POST') {
-    const res = await fetch('http://localhost:5005/astrologer-applications', {
+    const res = await fetch(`${apiBase}/astrologer-applications`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -337,7 +353,7 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   if (pathPart.startsWith('/astrologer-applications/status/') && method === 'GET') {
     const appId = pathPart.replace('/astrologer-applications/status/', '');
-    const res = await fetch(`http://localhost:5005/astrologer-applications/status/${encodeURIComponent(appId)}`, {
+    const res = await fetch(`${apiBase}/astrologer-applications/status/${encodeURIComponent(appId)}`, {
       method: 'GET',
     });
     const payload = await res.json().catch(() => ({}));
@@ -352,7 +368,10 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     typeof window !== 'undefined' &&
     (pathPart.startsWith('/consultations') || pathPart.startsWith('/chat/'))
   ) {
-    const bridgeBase = process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+    const bridgeBase =
+      normalizeApiUrl(process.env.NEXT_PUBLIC_CHAT_API_URL) ||
+      normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL) ||
+      'http://localhost:5005';
     try {
       const resp = await fetch(`${bridgeBase}${cleanUrl}`, {
         method,

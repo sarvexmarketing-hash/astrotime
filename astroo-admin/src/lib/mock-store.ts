@@ -216,26 +216,35 @@ function saveState(state: AdminDemoState): void {
   }
 }
 
-const BRIDGE_URL = 'http://localhost:5005';
+function resolveAdminBridgeUrl(): string {
+  const raw = (process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_CHAT_API_URL || '').trim();
+  if (!raw) return 'http://localhost:5005';
+  const withProto = /^https?:\/\//i.test(raw)
+    ? raw
+    : raw.startsWith('localhost') || raw.startsWith('127.0.0.1')
+    ? `http://${raw}`
+    : `https://${raw}`;
+  return withProto.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+}
+
+const BRIDGE_URL = resolveAdminBridgeUrl();
 
 async function forwardAdminBridge(cleanUrl: string, options: RequestInit = {}): Promise<any | null> {
+  let res: Response;
   try {
-    const res = await fetch(`${BRIDGE_URL}${cleanUrl}`, {
+    res = await fetch(`${BRIDGE_URL}${cleanUrl}`, {
       method: options.method || 'GET',
       headers: { 'Content-Type': 'application/json', ...(options.headers as Record<string, string> || {}) },
       body: options.body,
     });
-    const payload = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
-    }
-    return payload;
-  } catch (err: any) {
-    if (err instanceof TypeError) {
-      return null; // Bridge unreachable, fallback to local state
-    }
-    throw err;
+  } catch {
+    return null; // Bridge unreachable, fallback to local state
   }
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(payload?.detail || payload?.error?.message || payload?.message || `Request failed (${res.status})`);
+  }
+  return payload;
 }
 
 export async function handleMockRequest(endpoint: string, options: RequestInit = {}): Promise<any> {

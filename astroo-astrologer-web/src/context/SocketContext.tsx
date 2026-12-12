@@ -60,7 +60,22 @@ interface SocketContextType {
 
 const SocketContext = createContext<SocketContextType | undefined>(undefined);
 
-const WS_BASE = process.env.NEXT_PUBLIC_CHAT_WS_URL || 'ws://localhost:5005';
+function resolveWsBase(): string {
+  const explicit = (process.env.NEXT_PUBLIC_CHAT_WS_URL || '').trim();
+  if (explicit) return explicit.replace(/\/+$/, '');
+  const api = (process.env.NEXT_PUBLIC_API_URL || '').trim();
+  if (api) {
+    const withProto = /^https?:\/\//i.test(api)
+      ? api
+      : api.startsWith('localhost') || api.startsWith('127.0.0.1')
+      ? `http://${api}`
+      : `https://${api}`;
+    return withProto.replace(/\/+$/, '').replace(/\/api\/v1$/i, '').replace(/^http/i, 'ws');
+  }
+  return 'ws://localhost:5005';
+}
+
+const WS_BASE = resolveWsBase();
 
 export function SocketProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();

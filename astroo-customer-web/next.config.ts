@@ -12,7 +12,7 @@ const cspHeader = `
   font-src 'self' https://fonts.gstatic.com data:;
   img-src 'self' blob: data: https: https://www.google.com https://www.gstatic.com https://lh3.googleusercontent.com https://*.googleusercontent.com;
   frame-src 'self' https://www.google.com https://accounts.google.com https://recaptcha.google.com https://*.firebaseapp.com;
-  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseio.com https://www.google.com https:${devBridgeConnectSrc};
+  connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com https://accounts.google.com https://*.firebaseio.com https://www.google.com https: wss:${devBridgeConnectSrc};
   object-src 'none';
   base-uri 'self';
   form-action 'self';

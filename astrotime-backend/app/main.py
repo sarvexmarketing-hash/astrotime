@@ -11,6 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.api.portal import router as portal_router
+from app.api.portal_chat import router as portal_chat_router
 from app.api.v1.health import router as health_router
 from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
@@ -65,14 +67,6 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origin_list,
-        allow_credentials=True,
-        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-Razorpay-Signature", "X-Razorpay-Event-Id"],
-    )
-
     if settings.APP_ENV == "production":
         app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.trusted_host_list)
 
@@ -81,10 +75,15 @@ def create_app() -> FastAPI:
         request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
         request.state.request_id = request_id
 
+        max_body_bytes = (
+            16 * 1024 * 1024
+            if request.url.path.startswith("/astrologer-applications")
+            else settings.MAX_REQUEST_BODY_BYTES
+        )
         content_length = request.headers.get("content-length")
         if content_length:
             try:
-                if int(content_length) > settings.MAX_REQUEST_BODY_BYTES:
+                if int(content_length) > max_body_bytes:
                     return JSONResponse(
                         status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
                         content={"success": False, "data": None, "error": {"code": "PAYLOAD_TOO_LARGE", "message": "Request body exceeds maximum allowed size."}},
@@ -100,8 +99,28 @@ def create_app() -> FastAPI:
         response.headers["Cache-Control"] = "no-store"
         return response
 
+    # Register CORS outermost so even 400/413/429/500 responses include CORS headers.
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        allow_headers=[
+            "Authorization",
+            "Content-Type",
+            "X-Request-ID",
+            "X-Razorpay-Signature",
+            "X-Razorpay-Event-Id",
+            "X-Actor-Role",
+            "X-Actor-Id",
+            "X-Actor-Name",
+        ],
+    )
+
     register_exception_handlers(app)
     app.include_router(health_router)
+    app.include_router(portal_router)
+    app.include_router(portal_chat_router)
     app.include_router(api_v1_router, dependencies=[Depends(enforce_default_rate_limit)])
     return app
 

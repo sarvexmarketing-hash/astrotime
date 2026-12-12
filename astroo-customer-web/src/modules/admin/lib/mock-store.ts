@@ -216,27 +216,38 @@ function saveState(state: AdminDemoState): void {
   }
 }
 
+function normalizeAdminApiUrl(raw?: string): string | null {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return null;
+  const withProto = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : trimmed.startsWith('localhost') || trimmed.startsWith('127.0.0.1')
+    ? `http://${trimmed}`
+    : `https://${trimmed}`;
+  return withProto.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+}
+
 async function forwardCustomerAdminBridge(cleanUrl: string, options: RequestInit = {}): Promise<any | null> {
   if (typeof window === 'undefined') return null;
-  const base = process.env.NEXT_PUBLIC_API_URL
-    ? process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '')
-    : (['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'http://localhost:5005' : null);
+  const base =
+    normalizeAdminApiUrl(process.env.NEXT_PUBLIC_API_URL) ||
+    (['localhost', '127.0.0.1'].includes(window.location.hostname) ? 'http://localhost:5005' : null);
   if (!base) return null;
+  let res: Response;
   try {
-    const res = await fetch(`${base}${cleanUrl}`, {
+    res = await fetch(`${base}${cleanUrl}`, {
       method: options.method || 'GET',
       headers: { 'Content-Type': 'application/json', ...((options.headers as Record<string, string>) || {}) },
       body: options.body,
     });
-    const payload = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
-    }
-    return payload;
-  } catch (err: any) {
-    if (err instanceof TypeError) return null;
-    throw err;
+  } catch {
+    return null;
   }
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(payload?.detail || payload?.error?.message || payload?.message || `Request failed (${res.status})`);
+  }
+  return payload;
 }
 
 export async function handleMockRequest(endpoint: string, options: RequestInit = {}): Promise<any> {

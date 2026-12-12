@@ -11,7 +11,7 @@ from app.models.postgres.consultation import (
 from app.models.postgres.order import Invoice, Order, PlatformConfig
 from app.models.postgres.payment import Payment, PaymentTransaction, PaymentWebhookEvent, Refund
 from app.models.postgres.subscription import Subscription, SubscriptionPayment, SubscriptionPlan
-from app.models.postgres.user import AstrologerProfile, AuditLog, User, UserSession
+from app.models.postgres.user import AstrologerApplication, AstrologerProfile, AuditLog, User, UserSession
 from app.models.postgres.wallet import Wallet, WalletTransaction
 
 __all__ = [
@@ -19,6 +19,7 @@ __all__ = [
     "User",
     "UserSession",
     "AstrologerProfile",
+    "AstrologerApplication",
     "AuditLog",
     "Wallet",
     "WalletTransaction",

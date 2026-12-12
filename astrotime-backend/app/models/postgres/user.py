@@ -29,6 +29,7 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     email: Mapped[Optional[str]] = mapped_column(String(255), unique=True, nullable=True, index=True)
     phone: Mapped[Optional[str]] = mapped_column(String(32), unique=True, nullable=True, index=True)
     full_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    password_hash: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     role: Mapped[UserRole] = mapped_column(
         Enum(UserRole, native_enum=False, length=32),
         default=UserRole.CUSTOMER,
@@ -102,6 +103,39 @@ class AstrologerProfile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     avatar_r2_key: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
 
     user: Mapped["User"] = relationship("User", back_populates="astrologer_profile")
+
+
+class AstrologerApplication(UUIDPrimaryKeyMixin, TimestampMixin, Base):
+    __tablename__ = "astrologer_applications"
+
+    application_code: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    full_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    display_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    email: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    phone: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    skills: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
+    languages: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
+    years_of_experience: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    bio: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    location: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    aadhaar_masked: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    pan_masked: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    bank_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    account_holder_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    account_number_masked: Mapped[Optional[str]] = mapped_column(String(64), nullable=True)
+    ifsc_code: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    upi_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    avatar_data: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    document_names: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
+    certificate_names: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
+    status: Mapped[str] = mapped_column(String(32), default="SUBMITTED", nullable=False, index=True)
+    rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    review_notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    submitted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False, index=True)
+    reviewed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class AuditLog(UUIDPrimaryKeyMixin, Base):

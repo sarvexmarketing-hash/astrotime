@@ -466,10 +466,22 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   const state = loadState();
 
   // ── SHARED BRIDGE OR SAME-ORIGIN CUSTOMER AUTH HELPERS ──────────────────
+  const normalizeApiUrl = (raw?: string): string | null => {
+    const trimmed = (raw || '').trim();
+    if (!trimmed) return null;
+    const withProto = /^https?:\/\//i.test(trimmed)
+      ? trimmed
+      : trimmed.startsWith('localhost') || trimmed.startsWith('127.0.0.1')
+      ? `http://${trimmed}`
+      : `https://${trimmed}`;
+    return withProto.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
+  };
+
   const getCustomerApiBase = (): string | null => {
-    if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL.replace(/\/$/, '');
+    const envApi = normalizeApiUrl(process.env.NEXT_PUBLIC_API_URL);
+    if (envApi) return envApi;
     if (typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname)) {
-      return process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
+      return normalizeApiUrl(process.env.NEXT_PUBLIC_CHAT_API_URL) || 'http://localhost:5005';
     }
     return null;
   };
@@ -477,17 +489,17 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
   const callCustomerBridge = async (path: string, init: RequestInit): Promise<{ handled: boolean; data?: any }> => {
     const base = getCustomerApiBase();
     if (!base) return { handled: false };
+    let res: Response;
     try {
-      const res = await fetch(`${base}${path}`, init);
-      const payload = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(payload?.detail || payload?.message || `Request failed (${res.status})`);
-      }
-      return { handled: true, data: payload };
-    } catch (err: any) {
-      if (err instanceof TypeError) return { handled: false };
-      throw err;
+      res = await fetch(`${base}${path}`, init);
+    } catch {
+      return { handled: false };
     }
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(payload?.detail || payload?.error?.message || payload?.message || `Request failed (${res.status})`);
+    }
+    return { handled: true, data: payload };
   };
 
   const CUSTOMER_ACCOUNTS_KEY = 'astrotime_customer_accounts_v1';
@@ -858,8 +870,11 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     typeof window !== 'undefined' &&
     (pathPart.startsWith('/consultations') || pathPart.startsWith('/chat/'))
   ) {
-    const bridgeBase = process.env.NEXT_PUBLIC_CHAT_API_URL || 'http://localhost:5005';
-    try {
+    const bridgeBase =
+      normalizeApiUrl(process.env.NEXT_PUBLIC_CHAT_API_URL) ||
+      getCustomerApiBase();
+    if (bridgeBase) {
+      try {
       let forwardBody = options.body;
       if (pathPart === '/consultations' && method === 'POST') {
         const astroId = body.astrologerId || body.astrologer_id || SEED_ASTROLOGERS[0].id;
@@ -888,6 +903,7 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
       }
     } catch {
       // Fall back to local mock store below if local chat bridge is offline
+    }
     }
   }
 
