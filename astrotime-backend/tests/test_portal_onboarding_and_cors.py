@@ -58,6 +58,17 @@ async def test_cors_outermost_headers_for_astrotime_global(client):
     assert oversized.status_code == 413
     assert oversized.headers.get("access-control-allow-origin") == "https://astrotime.global"
 
+    vendor_preflight = await client.options(
+        "/auth/login",
+        headers={
+            "Origin": "https://www.astrotimeglobalvendor.com",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type,authorization",
+        },
+    )
+    assert vendor_preflight.status_code == 200
+    assert vendor_preflight.headers.get("access-control-allow-origin") == "https://www.astrotimeglobalvendor.com"
+
 
 @pytest.mark.asyncio
 async def test_astrologer_onboarding_admin_approval_and_login_flow(client):

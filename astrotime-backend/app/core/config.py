@@ -137,7 +137,7 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     PORT: int = 8000
     BASE_URL: str = "http://localhost:8000"
-    CORS_ORIGINS: str = "http://localhost:3001,http://localhost:3002,http://localhost:3003,https://astrotime.global,https://www.astrotime.global"
+    CORS_ORIGINS: str = "http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003,https://astrotime.global,https://www.astrotime.global,https://astrotimeglobalvendor.com,https://www.astrotimeglobalvendor.com"
     TRUSTED_HOSTS: str = "localhost,127.0.0.1,*.railway.app,testserver"
 
     # PostgreSQL (must be configured explicitly via DATABASE_URL / env file; never hardcoded localhost fallback)
@@ -366,7 +366,12 @@ class Settings(BaseSettings):
     def cors_origin_list(self) -> list[str]:
         origins = [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
         if "*" not in origins:
-            for default_origin in ("https://astrotime.global", "https://www.astrotime.global"):
+            for default_origin in (
+                "https://astrotime.global",
+                "https://www.astrotime.global",
+                "https://astrotimeglobalvendor.com",
+                "https://www.astrotimeglobalvendor.com",
+            ):
                 if default_origin not in origins:
                     origins.append(default_origin)
         return origins
