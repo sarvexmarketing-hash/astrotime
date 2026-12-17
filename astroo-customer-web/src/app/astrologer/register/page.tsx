@@ -1317,16 +1317,16 @@ export default function AstrologerRegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full h-14 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-500 hover:to-amber-700 text-zinc-950 font-black text-sm tracking-wide shadow-lg shadow-amber-300/50 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full h-14 rounded-2xl bg-red-600 hover:bg-red-700 active:bg-red-800 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF6EE] text-white font-black text-sm tracking-wide shadow-lg shadow-red-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-red-600"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
-                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <Loader2 className="w-5 h-5 animate-spin text-white" />
                   <span>Submitting Verification Application...</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-amber-950" />
+                  <ShieldCheck className="w-5 h-5 text-white" />
                   <span>Apply for Verification</span>
                 </div>
               )}

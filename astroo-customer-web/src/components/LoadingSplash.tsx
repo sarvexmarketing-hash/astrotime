@@ -15,7 +15,7 @@ export default function LoadingSplash() {
 
   useEffect(() => {
     if (isPortalRoute) return;
-    // Safety auto-dismiss in case autoplay or onEnded is delayed by browser
+    // Safety auto-dismiss for splash display
     const fadeTimer = setTimeout(() => setPhase('fading'), 6200);
     const hideTimer = setTimeout(() => setPhase('hidden'), 6800);
     return () => {
@@ -24,7 +24,7 @@ export default function LoadingSplash() {
     };
   }, [isPortalRoute]);
 
-  const handleVideoEnded = () => {
+  const handleImageError = () => {
     setPhase('fading');
     setTimeout(() => setPhase('hidden'), 500);
   };
@@ -40,22 +40,20 @@ export default function LoadingSplash() {
       style={{
         backgroundColor: '#EED6AE',
         backgroundImage: [
-          // Center warm luminous aura matching video core (#FFF5D8 -> #FEF1C8)
+          // Center warm luminous aura matching splash core (#FFF5D8 -> #FEF1C8)
           'radial-gradient(ellipse 70% 42% at 50% 49%, rgba(255,246,214,0.98) 0%, rgba(253,239,200,0.88) 44%, rgba(243,217,168,0.35) 75%, rgba(235,204,154,0) 100%)',
-          // Horizontal creamish-gold vignette matching video side corners (#E8CE9F .. #FAF0D7)
+          // Horizontal creamish-gold vignette matching splash side corners (#E8CE9F .. #FAF0D7)
           'linear-gradient(to right, #E8CE9E 0%, #F3DFBA 24%, #FCF0D4 50%, #F3DFBA 76%, #E8CE9E 100%)',
         ].join(', '),
       }}
     >
-      {/* Responsive Animated Krishna & AstroTime Video */}
-      <video
-        src="/videos/astrotime_loading.mp4"
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        onEnded={handleVideoEnded}
-        onError={handleVideoEnded}
+      {/* Responsive Static Krishna & AstroTime Splash Image */}
+      <img
+        src="/images/krishna_loading.jpg"
+        alt="AstroTime Sacred Vedic Guidance"
+        loading="eager"
+        decoding="async"
+        onError={handleImageError}
         className="splash-video-responsive"
       />
 

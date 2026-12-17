@@ -57,6 +57,25 @@ const PLANETARY_FILTERS = [
   { name: "Rahu / Ketu", key: "shadow" },
 ];
 
+const STORE_FALLBACK_IMAGE = "/images/shop/store-fallback.svg";
+
+function resolveStoreImage(item: { image_url?: string; category?: string; slug?: string; name?: string }): string {
+  const raw = (item.image_url || "").trim();
+  if (raw && !raw.includes("images.unsplash.com")) {
+    return raw;
+  }
+  const text = `${item.slug || ""} ${item.name || ""}`.toLowerCase();
+  if (text.includes("pukhraj") || text.includes("yellow sapphire")) return "/images/shop/yellow-sapphire-pukhraj.jpg";
+  if (text.includes("neelam") || text.includes("blue sapphire")) return "/images/shop/blue-sapphire-neelam.jpg";
+  if (text.includes("manikya") || text.includes("ruby")) return "/images/shop/burmese-ruby-manikya.jpg";
+  if (text.includes("panna") || text.includes("emerald")) return "/images/shop/zambian-emerald-panna.jpg";
+  if (text.includes("pyrite") || item.category === "Crystals") return "/images/shop/raw-pyrite-crystal.jpg";
+  if (text.includes("rudraksha") || item.category === "Rudraksha") return "/images/shop/rudraksha-mala.jpg";
+  if (text.includes("yantra") || item.category === "Yantras") return "/images/shop/maha-laxmi-yantra.jpg";
+  if (item.category === "Pooja") return "/images/pooja_remedy_card.jpg";
+  return raw || STORE_FALLBACK_IMAGE;
+}
+
 export default function ShopPage() {
   const router = useRouter();
   const [products, setProducts] = useState<AstroProduct[]>([]);
@@ -99,7 +118,7 @@ export default function ShopPage() {
         category: p.category || (p.name.toLowerCase().includes("pooja") ? "Pooja" : "Gemstones"),
         duration_minutes: Number(p.duration_minutes) || Math.round(Number(p.price) * 1.5),
         price: Number(p.price) || 0,
-        image_url: p.image_url || "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&auto=format&fit=crop&q=80",
+        image_url: resolveStoreImage(p),
         benefits: Array.isArray(p.benefits) ? p.benefits : [],
         samagri_included: p.samagri_included ?? true,
       }));
@@ -318,6 +337,12 @@ export default function ShopPage() {
                     <img
                       src={product.image_url}
                       alt={product.name}
+                      loading="lazy"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.onerror = null;
+                        target.src = STORE_FALLBACK_IMAGE;
+                      }}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-2.5 left-2.5 flex flex-col gap-1">
@@ -464,6 +489,11 @@ export default function ShopPage() {
                   <img
                     src={selectedProduct.image_url}
                     alt={selectedProduct.name}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      target.onerror = null;
+                      target.src = STORE_FALLBACK_IMAGE;
+                    }}
                     className="w-16 h-16 rounded-xl object-cover shrink-0 border border-[#DECBB3]"
                   />
                   <div>

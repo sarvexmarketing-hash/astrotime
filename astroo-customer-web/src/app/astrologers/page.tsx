@@ -400,9 +400,9 @@ function AstrologersListContent() {
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#FBF6EE] hover:bg-[#FEF08A] text-[#3B2618] text-xs font-extrabold border border-[#DECBB3] shadow-2xs transition-all cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] active:bg-[#EAB308] active:scale-95 text-[#3B2618] text-xs font-extrabold border border-[#EAB308] shadow-2xs transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A5B25] focus-visible:ring-offset-1"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#9A5B25]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#3B2618]" />
             <span>Back to Home</span>
           </Link>
 

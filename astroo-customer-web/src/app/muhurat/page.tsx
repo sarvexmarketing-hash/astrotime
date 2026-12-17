@@ -182,18 +182,8 @@ export default function MuhuratPage() {
           </div>
         )}
 
-        {/* Headline & Description */}
-        <div className="space-y-1">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#3B2618]">
-            Book Your Auspicious Muhurtham
-          </h2>
-          <p className="text-sm text-[#7A5E4B] leading-relaxed">
-            Select an auspicious event below to reserve a personalized Vedic Muhurtham consultation and booking.
-          </p>
-        </div>
-
         {/* Categories List */}
-        <div className="space-y-3 pt-2">
+        <div className="space-y-3">
           <h3 className="text-base font-bold text-[#3B2618]">Select Auspicious Event Category</h3>
           <div className="space-y-3">
             {filteredCategories.map((cat) => (

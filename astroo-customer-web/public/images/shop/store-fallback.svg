@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#EFE3D3"/>
+  <rect x="24" y="24" width="352" height="252" rx="20" fill="#FBF6EE" stroke="#DECBB3" stroke-width="2"/>
+  <circle cx="200" cy="130" r="46" fill="#FEF08A" stroke="#EAB308" stroke-width="2.5"/>
+  <path d="M200 94l16 24-16 24-16-24 16-24Z" fill="#F7C93E" stroke="#9A5B25" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M174 134l26 24 26-24" stroke="#9A5B25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="212" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#3B2618">AstroTime Certified Remedy</text>
+  <text x="200" y="236" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#7A5E4B">Lab Tested &amp; Vedic Energised</text>
+</svg>

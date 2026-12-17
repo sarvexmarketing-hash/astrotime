@@ -161,35 +161,33 @@ export default function MobileHomeView({
       href: "/shop?category=Gemstones",
       image:
         SEED_POOJA_AND_SHOP.find((i) => i.category === "Gemstones")?.image_url ||
-        "/images/pandit_astrotime_1.jpg",
+        "/images/shop/yellow-sapphire-pukhraj.jpg",
     },
     {
       label: "Rudraksha",
       href: "/shop?category=Rudraksha",
       image:
         SEED_POOJA_AND_SHOP.find((i) => i.category === "Rudraksha")?.image_url ||
-        "/images/pandit_astrotime_2.jpg",
+        "/images/shop/rudraksha-mala.jpg",
     },
     {
       label: "Crystals",
       href: "/shop?category=Crystals",
       image:
         SEED_POOJA_AND_SHOP.find((i) => i.category === "Crystals")?.image_url ||
-        "/images/pandit_astrotime_3.jpg",
+        "/images/shop/raw-pyrite-crystal.jpg",
     },
     {
       label: "Sacred Yantras",
       href: "/shop?category=Yantras",
       image:
         SEED_POOJA_AND_SHOP.find((i) => i.category === "Yantras")?.image_url ||
-        "/images/pandit_astrotime_1.jpg",
+        "/images/shop/maha-laxmi-yantra.jpg",
     },
     {
       label: "Pooja Remedies",
       href: "/pooja",
-      image:
-        SEED_POOJA_AND_SHOP.find((i) => i.category === "Pooja")?.image_url ||
-        "/images/pandit_astrotime_2.jpg",
+      image: "/images/pooja_remedy_card.jpg",
     },
   ];
 
@@ -415,6 +413,12 @@ export default function MobileHomeView({
                 <img
                   src={item.image}
                   alt={item.label}
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.onerror = null;
+                    target.src = "/images/shop/store-fallback.svg";
+                  }}
                   className="w-full h-full object-cover rounded-xl"
                 />
               </div>

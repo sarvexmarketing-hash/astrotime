@@ -702,8 +702,14 @@ export default function HomePage() {
             >
               <div className="aspect-square w-full rounded-xl overflow-hidden bg-amber-50 mb-2.5">
                 <img
-                  src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&auto=format&fit=crop&q=80"
+                  src="/images/shop/yellow-sapphire-pukhraj.jpg"
                   alt="Yellow Sapphire Pukhraj"
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.onerror = null;
+                    target.src = "/images/shop/store-fallback.svg";
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
               </div>
@@ -722,8 +728,14 @@ export default function HomePage() {
             >
               <div className="aspect-square w-full rounded-xl overflow-hidden bg-amber-50 mb-2.5">
                 <img
-                  src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&auto=format&fit=crop&q=80"
+                  src="/images/shop/blue-sapphire-neelam.jpg"
                   alt="Blue Sapphire Neelam"
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.onerror = null;
+                    target.src = "/images/shop/store-fallback.svg";
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
               </div>
@@ -742,8 +754,14 @@ export default function HomePage() {
             >
               <div className="aspect-square w-full rounded-xl overflow-hidden bg-amber-50 mb-2.5">
                 <img
-                  src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&auto=format&fit=crop&q=80"
+                  src="/images/shop/burmese-ruby-manikya.jpg"
                   alt="Natural Ruby Manikya"
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.onerror = null;
+                    target.src = "/images/shop/store-fallback.svg";
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
               </div>
@@ -762,8 +780,14 @@ export default function HomePage() {
             >
               <div className="aspect-square w-full rounded-xl overflow-hidden bg-amber-50 mb-2.5">
                 <img
-                  src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&auto=format&fit=crop&q=80"
+                  src="/images/shop/zambian-emerald-panna.jpg"
                   alt="Emerald Panna"
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.onerror = null;
+                    target.src = "/images/shop/store-fallback.svg";
+                  }}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
               </div>

@@ -7,6 +7,7 @@ import { consultationsService } from "@/services/consultations";
 import { useSocket } from "@/context/SocketContext";
 import { Astrologer, Consultation } from "@/lib/types";
 import {
+  ArrowLeft,
   Mic,
   MicOff,
   Video,
@@ -152,7 +153,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
     return () => clearInterval(timer);
   }, [callState]);
 
-  const handleEndCall = async () => {
+  const handleEndCall = async (redirectTo: string = "/astrologers") => {
     setCallState("Ended");
 
     // Capture and save call recording if recorded
@@ -190,7 +191,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
         console.error("Error ending call:", err);
       }
     }
-    router.push("/astrologers");
+    router.push(redirectTo);
   };
 
   const toggleMute = () => {
@@ -243,10 +244,24 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
         </div>
       )}
 
-      {/* Top Bar with security notice */}
-      <div className="relative z-10 w-full max-w-md flex items-center justify-between py-2 text-white/60 text-xs">
-        <span>Vedic Audio/Video Call</span>
-        <span>End-to-End Encrypted</span>
+      {/* Top Bar with Back to Home & security notice */}
+      <div
+        className={`relative z-10 w-full max-w-md flex items-center gap-3 py-2 text-white/60 text-xs ${
+          isVideo ? "pr-32 sm:pr-0 justify-start sm:justify-between" : "justify-between"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => handleEndCall("/")}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] active:bg-[#EAB308] active:scale-95 text-[#3B2618] text-xs font-extrabold border border-[#EAB308] shadow-2xs transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7C93E] focus-visible:ring-offset-1 focus-visible:ring-offset-[#09090B]"
+        >
+          <ArrowLeft className="w-3.5 h-3.5 text-[#3B2618]" />
+          <span>Back to Home</span>
+        </button>
+        <div className={`flex flex-col min-w-0 ${isVideo ? "text-left sm:text-right" : "text-right"}`}>
+          <span className="truncate">Vedic Audio/Video Call</span>
+          <span className="text-[11px] text-white/50 truncate">End-to-End Encrypted</span>
+        </div>
       </div>
 
       {/* Middle: Astrologer Avatar & Caller Info (CallScreen.kt lines 350-385) */}
@@ -328,7 +343,7 @@ function CallScreenContent({ astrologerId }: { astrologerId: string }) {
         {/* End Call Button (72x72 red circle with Close icon - CallScreen.kt line 417) */}
         <button
           type="button"
-          onClick={handleEndCall}
+          onClick={() => handleEndCall("/astrologers")}
           className="w-18 h-18 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-2xl transition-transform active:scale-95"
         >
           <X className="w-9 h-9 stroke-[2.5]" />

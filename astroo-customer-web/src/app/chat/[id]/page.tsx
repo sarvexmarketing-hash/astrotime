@@ -468,7 +468,7 @@ export default function ChatScreenPage({
     }
   };
 
-  const handleEndSession = async () => {
+  const handleEndSession = async (redirectTo: string = "/astrologers") => {
     if (consultation?.id) {
       try {
         await consultationsService.end(consultation.id, sessionDuration);
@@ -476,7 +476,7 @@ export default function ChatScreenPage({
         console.error("Error ending session:", err);
       }
     }
-    router.push("/astrologers");
+    router.push(redirectTo);
   };
 
   const minutes = Math.floor(sessionDuration / 60);
@@ -568,10 +568,12 @@ export default function ChatScreenPage({
       <header className="sticky top-0 z-30 bg-[#FBF6EE] border-b border-[#DECBB3] px-3 py-2.5 flex items-center justify-between shadow-2xs">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
-            onClick={handleEndSession}
-            className="p-1.5 -ml-1 rounded-full hover:bg-[#EFE3D3] text-[#3B2618] transition-colors"
+            type="button"
+            onClick={() => handleEndSession("/")}
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] active:bg-[#EAB308] active:scale-95 text-[#3B2618] text-xs font-extrabold border border-[#EAB308] shadow-2xs transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9A5B25] focus-visible:ring-offset-1"
           >
-            <ArrowLeft className="w-6 h-6" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#3B2618]" />
+            <span>Back to Home</span>
           </button>
 
           <div className="w-10 h-10 rounded-full bg-[#EAD9C3] border border-[#DECBB3] overflow-hidden flex items-center justify-center font-bold text-sm text-[#854D1E] flex-shrink-0">
@@ -624,7 +626,7 @@ export default function ChatScreenPage({
           </button>
 
           <button
-            onClick={handleEndSession}
+            onClick={() => handleEndSession("/astrologers")}
             className="px-3 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 font-bold text-xs transition-colors"
           >
             End

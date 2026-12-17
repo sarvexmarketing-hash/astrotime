@@ -96,8 +96,7 @@ const WEBSITE_REMEDY_FEATURES: RemedyFeatureCard[] = [
     key: "astro-gems",
     title: "Astro Gems & Store",
     subtitle: "Certified Ratna & Mala",
-    image:
-      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&auto=format&fit=crop&q=80",
+    image: "/images/shop/yellow-sapphire-pukhraj.jpg",
     href: "/shop",
   },
   {
