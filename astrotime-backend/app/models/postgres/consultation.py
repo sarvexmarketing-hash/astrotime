@@ -142,3 +142,35 @@ class PlatformCommission(UUIDPrimaryKeyMixin, Base):
     commission_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
     currency: Mapped[str] = mapped_column(String(8), default="INR", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+
+class PaidChatCharge(UUIDPrimaryKeyMixin, Base):
+    """Per-message or per-session paid chat billing ledger entry (defaults to ₹1/message)."""
+
+    __tablename__ = "paid_chat_charges"
+
+    consultation_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    astrologer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True
+    )
+    message_id: Mapped[Optional[str]] = mapped_column(String(128), nullable=True, index=True)
+    billing_unit: Mapped[str] = mapped_column(String(32), default="per_message", nullable=False)
+    gross_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    commission_rate: Mapped[Decimal] = mapped_column(Numeric(5, 4), default=Decimal("0.2000"), nullable=False)
+    platform_fee: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    vendor_net_amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
+    currency: Mapped[str] = mapped_column(String(8), default="INR", nullable=False)
+    payment_method: Mapped[str] = mapped_column(String(32), default="WALLET", nullable=False)
+    payment_status: Mapped[str] = mapped_column(String(32), default="PAID", nullable=False, index=True)
+    gateway_payment_id: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
+    idempotency_key: Mapped[str] = mapped_column(String(128), unique=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False, index=True)
+
+    __table_args__ = (
+        CheckConstraint("gross_amount >= 0", name="ck_paid_chat_gross_non_negative"),
+        CheckConstraint("platform_fee >= 0", name="ck_paid_chat_fee_non_negative"),
+        CheckConstraint("vendor_net_amount >= 0", name="ck_paid_chat_vendor_non_negative"),
+    )

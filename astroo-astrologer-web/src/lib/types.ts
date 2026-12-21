@@ -37,6 +37,10 @@ export interface AstrologerProfile {
   is_muhurat_eligible?: boolean;
   is_chat_enabled?: boolean;
   is_call_enabled?: boolean;
+  whatsapp_number?: string | null;
+  business_name?: string | null;
+  address?: string | null;
+  location?: string | null;
   is_verified: boolean;
   verification_status: 'pending' | 'approved' | 'rejected';
   is_online: boolean;

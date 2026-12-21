@@ -256,37 +256,290 @@ async def generate_kundli(user_id: str, req: BirthDetailsRequest) -> dict[str, A
     return {"kundli_id": kundli_id, "calculated_data": calculated, "interpretation": interpretation}
 
 
+_VARNA_BY_RASHI = [
+    3, 2, 1, 4, 3, 2, 1, 4, 3, 2, 1, 4  # 1:Shudra, 2:Vaishya, 3:Kshatriya, 4:Brahmin
+]
+
+_VASHYA_BY_RASHI = [
+    "Chatushpada", "Chatushpada", "Manav", "Jalachara",
+    "Vanachara", "Manav", "Manav", "Keeta",
+    "Manav", "Chatushpada", "Manav", "Jalachara",
+]
+
+# 27 Nakshatras -> Yoni (0..13: Horse, Elephant, Sheep, Serpent, Dog, Cat, Rat, Cow, Buffalo, Tiger, Hare, Monkey, Mongoose, Lion)
+_NAK_YONI = [
+    0, 1, 2, 3, 3, 4, 5, 2, 5,
+    6, 6, 7, 8, 9, 8, 9, 10, 10,
+    4, 11, 12, 11, 13, 0, 13, 7, 1,
+]
+_YONI_NAMES = [
+    "Ashwa (Horse)", "Gaja (Elephant)", "Mesha (Sheep)", "Sarpa (Serpent)",
+    "Shwan (Dog)", "Marjar (Cat)", "Mushak (Rat)", "Gau (Cow)",
+    "Mahish (Buffalo)", "Vyaghra (Tiger)", "Mriga (Deer)", "Vanara (Monkey)",
+    "Nakula (Mongoose)", "Simha (Lion)",
+]
+_YONI_SWORN_ENEMIES = {
+    frozenset({0, 8}), frozenset({1, 13}), frozenset({2, 11}), frozenset({3, 12}),
+    frozenset({4, 10}), frozenset({5, 6}), frozenset({7, 9}),
+}
+_YONI_FRIENDS = {
+    frozenset({0, 1}), frozenset({0, 2}), frozenset({1, 7}), frozenset({2, 7}),
+    frozenset({5, 11}), frozenset({6, 10}), frozenset({11, 12}),
+}
+
+# 27 Nakshatras -> Gana ("Deva", "Manushya", "Rakshasa")
+_NAK_GANA = [
+    "Deva", "Manushya", "Rakshasa", "Manushya", "Deva", "Manushya", "Deva", "Deva", "Rakshasa",
+    "Rakshasa", "Manushya", "Manushya", "Deva", "Rakshasa", "Deva", "Rakshasa", "Deva", "Rakshasa",
+    "Rakshasa", "Manushya", "Manushya", "Deva", "Rakshasa", "Rakshasa", "Manushya", "Manushya", "Deva",
+]
+
+# 27 Nakshatras -> Nadi ("Adi", "Madhya", "Antya")
+_NAK_NADI = [
+    "Adi", "Madhya", "Antya", "Antya", "Madhya", "Adi", "Adi", "Madhya", "Antya",
+    "Adi", "Madhya", "Antya", "Antya", "Madhya", "Adi", "Adi", "Madhya", "Antya",
+    "Adi", "Madhya", "Antya", "Antya", "Madhya", "Adi", "Adi", "Madhya", "Antya",
+]
+
+# Planetary natural relationship (Lord -> friends / neutrals / enemies)
+_PLANET_REL: dict[str, tuple[set[str], set[str]]] = {
+    "Sun": ({"Moon", "Mars", "Jupiter"}, {"Mercury"}),
+    "Moon": ({"Sun", "Mercury"}, {"Mars", "Jupiter", "Venus", "Saturn"}),
+    "Mars": ({"Sun", "Moon", "Jupiter"}, {"Venus", "Saturn"}),
+    "Mercury": ({"Sun", "Venus"}, {"Mars", "Jupiter", "Saturn"}),
+    "Jupiter": ({"Sun", "Moon", "Mars"}, {"Saturn"}),
+    "Venus": ({"Mercury", "Saturn"}, {"Mars", "Jupiter"}),
+    "Saturn": ({"Mercury", "Venus"}, {"Jupiter"}),
+}
+
+
+def _planet_relation(a: str, b: str) -> str:
+    if a == b:
+        return "same"
+    friends, neutrals = _PLANET_REL[a]
+    if b in friends:
+        return "friend"
+    if b in neutrals:
+        return "neutral"
+    return "enemy"
+
+
+def _vashya_group_for_moon(rashi_idx: int, degree_in_sign: float) -> str:
+    # Classical split for Sagittarius (8) and Capricorn (9) at 15 degrees
+    if rashi_idx == 8:
+        return "Manav" if degree_in_sign < 15.0 else "Chatushpada"
+    if rashi_idx == 9:
+        return "Chatushpada" if degree_in_sign < 15.0 else "Jalachara"
+    return _VASHYA_BY_RASHI[rashi_idx]
+
+
+def compute_ashtakoota_details(chart_a: dict[str, Any], chart_b: dict[str, Any]) -> dict[str, Any]:
+    """Compute classical 8-Koota (36 Guna) Ashtakoota + Manglik comparison from deterministic Moon placements.
+
+    person_a is treated as Boy (Groom) and person_b as Girl (Bride) per Ashtakoota convention.
+    """
+    moon_a = next(p for p in chart_a["planetary_positions"] if p["planet"] == "Moon")
+    moon_b = next(p for p in chart_b["planetary_positions"] if p["planet"] == "Moon")
+
+    r_boy = moon_a["rashi"]["number"] - 1  # 0..11
+    r_girl = moon_b["rashi"]["number"] - 1
+    deg_boy = float(moon_a["rashi"].get("degree_in_sign", 15.0))
+    deg_girl = float(moon_b["rashi"].get("degree_in_sign", 15.0))
+    n_boy = moon_a["nakshatra"]["number"] - 1  # 0..26
+    n_girl = moon_b["nakshatra"]["number"] - 1
+
+    # 1. Varna (max 1)
+    varna_names = {1: "Shudra", 2: "Vaishya", 3: "Kshatriya", 4: "Brahmin"}
+    v_boy = _VARNA_BY_RASHI[r_boy]
+    v_girl = _VARNA_BY_RASHI[r_girl]
+    varna_score = 1.0 if v_boy >= v_girl else 0.0
+
+    # 2. Vashya (max 2)
+    vg_boy = _vashya_group_for_moon(r_boy, deg_boy)
+    vg_girl = _vashya_group_for_moon(r_girl, deg_girl)
+    if vg_boy == vg_girl:
+        vashya_score = 2.0
+    elif {vg_boy, vg_girl} == {"Manav", "Chatushpada"}:
+        vashya_score = 1.0
+    elif {vg_boy, vg_girl} == {"Manav", "Jalachara"}:
+        vashya_score = 0.5
+    elif "Vanachara" in {vg_boy, vg_girl} or "Keeta" in {vg_boy, vg_girl}:
+        vashya_score = 0.5 if "Manav" in {vg_boy, vg_girl} else 0.0
+    else:
+        vashya_score = 1.0
+
+    # 3. Tara (max 3)
+    tara_boy_from_girl = ((n_boy - n_girl) % 27) % 9 + 1
+    tara_girl_from_boy = ((n_girl - n_boy) % 27) % 9 + 1
+    inauspicious_taras = {3, 5, 7}
+    tara_a_ok = tara_boy_from_girl not in inauspicious_taras
+    tara_b_ok = tara_girl_from_boy not in inauspicious_taras
+    tara_score = 3.0 if (tara_a_ok and tara_b_ok) else (1.5 if (tara_a_ok or tara_b_ok) else 0.0)
+
+    # 4. Yoni (max 4)
+    y_boy = _NAK_YONI[n_boy]
+    y_girl = _NAK_YONI[n_girl]
+    pair = frozenset({y_boy, y_girl})
+    if y_boy == y_girl:
+        yoni_score = 4.0
+    elif pair in _YONI_SWORN_ENEMIES:
+        yoni_score = 0.0
+    elif pair in _YONI_FRIENDS:
+        yoni_score = 3.0
+    else:
+        yoni_score = 2.0
+
+    # 5. Graha Maitri (max 5)
+    lord_boy = moon_a["rashi"]["lord"]
+    lord_girl = moon_b["rashi"]["lord"]
+    rel_ab = _planet_relation(lord_boy, lord_girl)
+    rel_ba = _planet_relation(lord_girl, lord_boy)
+    if lord_boy == lord_girl or (rel_ab == "friend" and rel_ba == "friend"):
+        maitri_score = 5.0
+    elif {rel_ab, rel_ba} == {"friend", "neutral"}:
+        maitri_score = 4.0
+    elif rel_ab == "neutral" and rel_ba == "neutral":
+        maitri_score = 3.0
+    elif {rel_ab, rel_ba} == {"friend", "enemy"}:
+        maitri_score = 1.0
+    elif {rel_ab, rel_ba} == {"neutral", "enemy"}:
+        maitri_score = 0.5
+    else:
+        maitri_score = 0.0
+
+    # 6. Gana (max 6)
+    g_boy = _NAK_GANA[n_boy]
+    g_girl = _NAK_GANA[n_girl]
+    if g_boy == g_girl:
+        gana_score = 6.0
+    elif {g_boy, g_girl} == {"Deva", "Manushya"}:
+        gana_score = 5.5 if g_boy == "Manushya" else 6.0
+    elif g_boy == "Rakshasa" and g_girl == "Deva":
+        gana_score = 1.0
+    else:
+        gana_score = 0.0
+
+    # 7. Bhakoot (max 7)
+    sign_dist = ((r_girl - r_boy) % 12) + 1  # 1..12
+    good_distances = {1, 3, 4, 7, 10, 11}
+    if sign_dist in good_distances:
+        bhakoot_score = 7.0
+    elif maitri_score >= 4.0:
+        # Classical Bhakoot cancellation when Moon lords are mutual friends
+        bhakoot_score = 7.0
+    else:
+        bhakoot_score = 0.0
+
+    # 8. Nadi (max 8)
+    nadi_boy = _NAK_NADI[n_boy]
+    nadi_girl = _NAK_NADI[n_girl]
+    nadi_score = 8.0 if nadi_boy != nadi_girl else 0.0
+
+    total = round(
+        varna_score + vashya_score + tara_score + yoni_score + maitri_score + gana_score + bhakoot_score + nadi_score,
+        1,
+    )
+
+    kootas = [
+        {"name": "Varna", "obtained": varna_score, "max": 1, "boy": varna_names[v_boy], "girl": varna_names[v_girl], "description": "Spiritual compatibility & ego balance."},
+        {"name": "Vashya", "obtained": vashya_score, "max": 2, "boy": vg_boy, "girl": vg_girl, "description": "Mutual attraction, harmony & influence."},
+        {"name": "Tara", "obtained": tara_score, "max": 3, "boy": moon_a["nakshatra"]["name"], "girl": moon_b["nakshatra"]["name"], "description": "Destiny, health & longevity alignment."},
+        {"name": "Yoni", "obtained": yoni_score, "max": 4, "boy": _YONI_NAMES[y_boy], "girl": _YONI_NAMES[y_girl], "description": "Temperament, intimacy & mutual comfort."},
+        {"name": "Graha Maitri", "obtained": maitri_score, "max": 5, "boy": lord_boy, "girl": lord_girl, "description": "Mental compatibility & friendship of Moon lords."},
+        {"name": "Gana", "obtained": gana_score, "max": 6, "boy": g_boy, "girl": g_girl, "description": "Nature, values & day-to-day lifestyle harmony."},
+        {"name": "Bhakoot", "obtained": bhakoot_score, "max": 7, "boy": moon_a["rashi"]["english"], "girl": moon_b["rashi"]["english"], "description": "Emotional depth, family growth & prosperity."},
+        {"name": "Nadi", "obtained": nadi_score, "max": 8, "boy": nadi_boy, "girl": nadi_girl, "description": "Vital energy, health & progeny vitality."},
+    ]
+
+    boy_manglik = bool(chart_a["doshas"]["manglik"])
+    girl_manglik = bool(chart_b["doshas"]["manglik"])
+    if boy_manglik and girl_manglik:
+        manglik_status = "Both Manglik — Dosha mutually neutralized."
+        manglik_compatible = True
+    elif not boy_manglik and not girl_manglik:
+        manglik_status = "Neither chart has Manglik Dosha — Fully compatible."
+        manglik_compatible = True
+    else:
+        affected = "Boy" if boy_manglik else "Girl"
+        manglik_status = f"Single-sided Manglik Dosha ({affected} has Mars in house {chart_a['doshas']['mars_house'] if boy_manglik else chart_b['doshas']['mars_house']}). Traditional remedies or Acharya consultation advised."
+        manglik_compatible = False
+
+    return {
+        "total_points": total,
+        "max_score": 36,
+        "kootas": kootas,
+        "koota_scores": {k["name"].lower().replace(" ", "_"): k for k in kootas},
+        "manglik_comparison": {
+            "person_a_manglik": boy_manglik,
+            "person_b_manglik": girl_manglik,
+            "person_a_mars_house": chart_a["doshas"]["mars_house"],
+            "person_b_mars_house": chart_b["doshas"]["mars_house"],
+            "compatible": manglik_compatible,
+            "summary": manglik_status,
+        },
+    }
+
+
 async def generate_compatibility(user_id: str, person_a: BirthDetailsRequest, person_b: BirthDetailsRequest, save_report: bool) -> dict[str, Any]:
-    """Compute Ashtakoota-inspired Moon sign/nakshatra compatibility from deterministic calculations."""
+    """Compute full 8-Koota Ashtakoota (36 Gunas) + Manglik compatibility from deterministic charts."""
     engine = get_astrology_engine()
     chart_a = await engine.compute_kundli(person_a)
     chart_b = await engine.compute_kundli(person_b)
 
     moon_a = next(p for p in chart_a["planetary_positions"] if p["planet"] == "Moon")
     moon_b = next(p for p in chart_b["planetary_positions"] if p["planet"] == "Moon")
+    ashtakoota = compute_ashtakoota_details(chart_a, chart_b)
+    total_points = ashtakoota["total_points"]
 
-    sign_diff = (moon_b["rashi"]["number"] - moon_a["rashi"]["number"]) % 12
-    nak_diff = abs(moon_b["nakshatra"]["number"] - moon_a["nakshatra"]["number"])
-    bhakoot_score = 7 if sign_diff in {0, 2, 3, 4, 6, 8, 9, 10} else 2
-    tara_score = 3 if (nak_diff % 9) not in {3, 5, 7} else 1
-    nadi_score = 8 if (moon_a["nakshatra"]["number"] % 3) != (moon_b["nakshatra"]["number"] % 3) else 0
-    total_points = min(36, 12 + bhakoot_score + tara_score + nadi_score)
+    if total_points >= 28:
+        band = "Excellent Match"
+        recommendation = "Highly auspicious Ashtakoota alignment indicating strong emotional, mental, and spiritual harmony."
+    elif total_points >= 21:
+        band = "Good Match"
+        recommendation = "Favorable compatibility across major Gunas with supportive long-term partnership potential."
+    elif total_points >= 18:
+        band = "Moderate Match"
+        recommendation = "Acceptable baseline score (18+ Gunas). Reviewing Bhakoot, Nadi, and Manglik placements with an astrologer is recommended."
+    else:
+        band = "Needs Astrologer Review"
+        recommendation = "Score is below the traditional 18-Guna threshold. Consult an experienced Vedic Acharya for deeper planetary synastry."
+
+    disclaimer = (
+        "Traditional Vedic astrology compatibility (Ashtakoota / Guna Milan) is provided as cultural and spiritual "
+        "guidance and is not a scientific guarantee of marital success."
+    )
 
     calculated_data = {
         "calculation_source": chart_a["calculation_source"],
+        "person_a_name": person_a.name,
+        "person_b_name": person_b.name,
+        "person_a_chart": {
+            "ascendant": chart_a["ascendant"],
+            "moon": moon_a,
+            "manglik": chart_a["doshas"]["manglik"],
+            "mars_house": chart_a["doshas"]["mars_house"],
+        },
+        "person_b_chart": {
+            "ascendant": chart_b["ascendant"],
+            "moon": moon_b,
+            "manglik": chart_b["doshas"]["manglik"],
+            "mars_house": chart_b["doshas"]["mars_house"],
+        },
         "person_a_moon": moon_a,
         "person_b_moon": moon_b,
         "guna_milan_score": total_points,
         "max_score": 36,
-        "manglik_comparison": {
-            "person_a_manglik": chart_a["doshas"]["manglik"],
-            "person_b_manglik": chart_b["doshas"]["manglik"],
-        },
+        "kootas": ashtakoota["kootas"],
+        "koota_scores": ashtakoota["koota_scores"],
+        "manglik_comparison": ashtakoota["manglik_comparison"],
     }
     interpretation = {
         "interpretation_source": "rule_based_template",
-        "compatibility_band": "Strong" if total_points >= 24 else ("Moderate" if total_points >= 18 else "Needs Review"),
-        "summary": f"Computed compatibility score is {total_points}/36 based on lunar sign and nakshatra alignment.",
+        "compatibility_band": band,
+        "summary": f"Ashtakoota Guna Milan score is {total_points}/36 ({band}).",
+        "recommendation": recommendation,
+        "manglik_guidance": ashtakoota["manglik_comparison"]["summary"],
+        "disclaimer": disclaimer,
     }
 
     report_id = None
@@ -294,18 +547,29 @@ async def generate_compatibility(user_id: str, person_a: BirthDetailsRequest, pe
         report = AstrologyReportDoc(
             user_id=user_id,
             report_type="compatibility",
-            title=f"Compatibility: {person_a.name} & {person_b.name}",
-            inputs={"person_a": person_a.name, "person_b": person_b.name},
+            title=f"Horoscope Match: {person_a.name} & {person_b.name}",
+            inputs={
+                "person_a": person_a.model_dump(exclude={"save_record"}),
+                "person_b": person_b.model_dump(exclude={"save_record"}),
+            },
             calculated_data=calculated_data,
             interpretation=interpretation,
             calculation_source=chart_a["calculation_source"],
             interpretation_source="rule_based_template",
         )
-        mongo = get_mongo_db()
-        await mongo["astrology_reports"].insert_one(report.model_dump())
+        try:
+            mongo = get_mongo_db()
+            await mongo["astrology_reports"].insert_one(report.model_dump())
+        except Exception:
+            pass
         report_id = report.report_id
 
-    return {"report_id": report_id, "calculated_data": calculated_data, "interpretation": interpretation}
+    return {
+        "report_id": report_id,
+        "calculated_data": calculated_data,
+        "interpretation": interpretation,
+        "disclaimer": disclaimer,
+    }
 
 
 SIGN_THEMES = {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '../context/AuthContext';
 import { SocketProvider } from '../context/SocketContext';
+import { LanguageProvider } from '../context/LanguageContext';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import GlobalIncomingCall from '../components/GlobalIncomingCall';
@@ -62,17 +63,19 @@ export default function RootLayout({
       </head>
       <body className="bg-[#F5ECE0] text-[#3B2618] min-h-screen flex flex-col antialiased selection:bg-[#F7C93E] selection:text-[#3B2618]">
         <LoadingSplash />
-        <AuthProvider>
-          <SocketProvider>
-            <Navbar />
-            <main className="flex-1 w-full pb-16 md:pb-0">
-              {children}
-            </main>
-            <Footer />
-            <MobileBottomNav />
-            <GlobalIncomingCall />
-          </SocketProvider>
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <SocketProvider>
+              <Navbar />
+              <main className="flex-1 w-full pb-16 md:pb-0">
+                {children}
+              </main>
+              <Footer />
+              <MobileBottomNav />
+              <GlobalIncomingCall />
+            </SocketProvider>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

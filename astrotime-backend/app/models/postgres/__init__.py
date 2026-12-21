@@ -5,6 +5,7 @@ from app.models.postgres.consultation import (
     AstrologerEarning,
     AstrologerWithdrawal,
     ConsultationBooking,
+    PaidChatCharge,
     PayoutAccount,
     PlatformCommission,
 )
@@ -35,6 +36,7 @@ __all__ = [
     "PlatformConfig",
     "ConsultationBooking",
     "AstrologerEarning",
+    "PaidChatCharge",
     "PayoutAccount",
     "AstrologerWithdrawal",
     "PlatformCommission",

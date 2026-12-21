@@ -6,7 +6,8 @@ import { useRouter } from 'next/navigation';
 import { astrologerService } from '../services/astrologer';
 import { usersService } from '../services/users';
 import { useAuth } from '../context/AuthContext';
-import { Menu, Bell, Power, Loader2 } from 'lucide-react';
+import { useLanguage, SUPPORTED_LANGUAGES, LangCode } from '../context/LanguageContext';
+import { Menu, Bell, Power, Loader2, Globe } from 'lucide-react';
 
 interface HeaderProps {
   onMenuToggle: () => void;
@@ -15,6 +16,7 @@ interface HeaderProps {
 export default function AstrologerHeader({ onMenuToggle }: HeaderProps) {
   const router = useRouter();
   const { user } = useAuth();
+  const { lang, setLang, t } = useLanguage();
   const [isOnline, setIsOnline] = useState(false);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -87,12 +89,27 @@ export default function AstrologerHeader({ onMenuToggle }: HeaderProps) {
           <Menu className="h-6 w-6" />
         </button>
         <div className="hidden sm:block">
-          <h2 className="text-sm font-black text-[#9A5B25] tracking-tight">Astrologer Command Center</h2>
-          <p className="text-[10px] text-[#A16207] font-medium">Live consultation dispatch & queue</p>
+          <h2 className="text-sm font-black text-[#9A5B25] tracking-tight">{t('header.title')}</h2>
+          <p className="text-[10px] text-[#A16207] font-medium">{t('header.subtitle')}</p>
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFE3D3] border border-[#DECBB3] text-xs font-bold text-[#3B2618]">
+          <Globe className="w-3.5 h-3.5 text-[#9A5B25]" />
+          <select
+            aria-label="Language"
+            value={lang}
+            onChange={(e) => setLang(e.target.value as LangCode)}
+            className="bg-transparent outline-none cursor-pointer text-xs font-bold text-[#3B2618]"
+          >
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.nativeLabel}
+              </option>
+            ))}
+          </select>
+        </label>
         {/* Real-time Online / Offline Status Button */}
         <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#FBF6EE] border border-[#DECBB3] shadow-xs">
           <div className="flex items-center gap-2">

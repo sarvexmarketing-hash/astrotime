@@ -62,6 +62,9 @@ export default function AstrologerRegisterPage() {
   // Form State
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [businessName, setBusinessName] = useState("");
+  const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -381,10 +384,19 @@ export default function AstrologerRegisterPage() {
       setIsLoading(true);
 
       const cleanPhone = phone.trim().startsWith("+") ? phone.trim() : `+91${phone.replace(/\D/g, "")}`;
+      const rawWa = whatsappNumber.trim();
+      const cleanWa = rawWa
+        ? rawWa.startsWith("+")
+          ? rawWa
+          : `+91${rawWa.replace(/\D/g, "")}`
+        : undefined;
 
       const res = await applicationsService.submitApplication({
         fullName: fullName.trim(),
         phone: cleanPhone,
+        whatsappNumber: cleanWa,
+        businessName: businessName.trim() || undefined,
+        address: address.trim() || undefined,
         email: email.trim().toLowerCase(),
         profilePhoto: avatarUrl,
         displayName: displayName.trim(),
@@ -537,7 +549,7 @@ export default function AstrologerRegisterPage() {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Link
-              href="/astrologer/login"
+              href="/login"
               className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-zinc-950 font-bold text-xs shadow-md shadow-amber-200 transition-all flex items-center justify-center gap-2"
             >
               <span>Go to Astrologer Login</span>
@@ -565,7 +577,7 @@ export default function AstrologerRegisterPage() {
         {/* Back Link */}
         <div>
           <Link
-            href="/astrologer/login"
+            href="/login"
             className="inline-flex items-center gap-2 text-xs font-bold text-[#6F5340] hover:text-[#3B2618] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -726,6 +738,40 @@ export default function AstrologerRegisterPage() {
                     required
                   />
                 </div>
+              </div>
+
+              {/* Independent WhatsApp Number */}
+              <div>
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
+                  WhatsApp Number (for direct seeker inquiries)
+                </label>
+                <div className="relative flex items-center">
+                  <span className="absolute left-3 text-xs font-bold text-[#0F766E]">WA</span>
+                  <input
+                    type="tel"
+                    value={whatsappNumber}
+                    onChange={(e) => setWhatsappNumber(e.target.value)}
+                    placeholder="+919876543210"
+                    className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                  />
+                </div>
+                <p className="text-[11px] text-[#9C806C] mt-1">
+                  Optional: shown as a direct WhatsApp button on your public vendor profile.
+                </p>
+              </div>
+
+              {/* Business / Shop Name */}
+              <div>
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
+                  Business / Jyotish Kendra Name
+                </label>
+                <input
+                  type="text"
+                  value={businessName}
+                  onChange={(e) => setBusinessName(e.target.value)}
+                  placeholder="e.g. Sri Gayatri Jyotish Kendra"
+                  className="w-full h-11 px-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                />
               </div>
 
               {/* Password for Astrologer Portal */}
@@ -916,6 +962,20 @@ export default function AstrologerRegisterPage() {
                     className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
                   />
                 </div>
+              </div>
+
+              {/* Shop / Consultation Address */}
+              <div>
+                <label className="block text-xs font-semibold text-[#3B2618] mb-1">
+                  Full Shop / Consultation Address
+                </label>
+                <input
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Street, Area, Landmark, PIN Code"
+                  className="w-full h-11 px-4 rounded-xl border border-[#DECBB3] text-xs text-[#3B2618] focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400"
+                />
               </div>
 
               {/* Specializations */}

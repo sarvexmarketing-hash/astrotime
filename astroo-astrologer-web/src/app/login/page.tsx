@@ -278,14 +278,14 @@ function AstrologerLoginScreenContent() {
           </form>
         )}
 
-        {/* Apply for Verification Link (LoginScreen.kt lines 246-271) */}
+        {/* Apply for Verification / Registration Button (RED Theme) */}
         <div className="w-full mt-6">
           <Link
             href="/register"
-            className="w-full block py-3.5 px-4 rounded-xl border border-[#9A5B25]/40 bg-[#EAD9C3]/30 hover:bg-[#EAD9C3]/60 transition-colors text-center text-xs"
+            className="w-full block py-3.5 px-4 rounded-xl border border-red-700 bg-red-600 hover:bg-red-700 active:bg-red-800 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 text-white shadow-md shadow-red-600/20 transition-all text-center text-xs"
           >
-            <span className="text-[#7A5E4B]">New Astrologer? </span>
-            <span className="font-bold text-[#9A5B25]">Apply for Verification</span>
+            <span className="text-red-100">New Astrologer? </span>
+            <span className="font-extrabold text-white">Apply for Verification</span>
           </Link>
         </div>
       </div>

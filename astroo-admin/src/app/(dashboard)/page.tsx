@@ -21,8 +21,11 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const [totalUsers, setTotalUsers] = useState(0)
   const [newUsersThisWeek, setNewUsersThisWeek] = useState(0)
+  const [totalVendors, setTotalVendors] = useState(0)
   const [activeAstrologers, setActiveAstrologers] = useState(0)
   const [pendingAstrologers, setPendingAstrologers] = useState(0)
+  const [rejectedVendors, setRejectedVendors] = useState(0)
+  const [suspendedVendors, setSuspendedVendors] = useState(0)
   const [activeConsultations, setActiveConsultations] = useState(0)
   const [totalRevenue, setTotalRevenue] = useState(0)
   const [platformEarnings, setPlatformEarnings] = useState(0)
@@ -37,8 +40,11 @@ export default function DashboardPage() {
         if (res.success && res.data) {
           setTotalUsers(Number(res.data.totalUsers) || 0)
           setNewUsersThisWeek(Number(res.data.newUsersThisWeek) || 0)
+          setTotalVendors(Number(res.data.totalVendors) || Number(res.data.activeAstrologers) || 0)
           setActiveAstrologers(Number(res.data.activeAstrologers) || 0)
           setPendingAstrologers(Number(res.data.pendingAstrologers) || 0)
+          setRejectedVendors(Number(res.data.rejectedVendors) || 0)
+          setSuspendedVendors(Number(res.data.suspendedVendors) || 0)
           setActiveConsultations(Number(res.data.activeConsultations) || 0)
           setTotalRevenue(Number(res.data.totalRevenue) || 0)
           setPlatformEarnings(Number(res.data.platformEarnings) || 0)
@@ -118,22 +124,20 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        {/* Active Astrologers */}
+        {/* Approved Vendors */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Astrologers</CardTitle>
-            <Star className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Vendor Verification Overview</CardTitle>
+            <Star className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
             {loading ? (
               <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
             ) : (
               <>
-                <div className="text-2xl font-bold">{activeAstrologers}</div>
+                <div className="text-2xl font-bold">{activeAstrologers} Approved</div>
                 <p className="text-xs text-muted-foreground">
-                  {pendingAstrologers > 0
-                    ? `${pendingAstrologers} pending verification`
-                    : "Verified practitioners"}
+                  {totalVendors} total &bull; {pendingAstrologers} pending &bull; {rejectedVendors} rejected &bull; {suspendedVendors} suspended
                 </p>
               </>
             )}

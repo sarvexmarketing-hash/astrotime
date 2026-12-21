@@ -4,9 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { SUPPORTED_LANGUAGES } from "@/lib/i18n";
 import { walletService } from "@/services/wallet";
 import { deriveNameFromEmail } from "@/lib/types";
 import WalletModal from "./WalletModal";
+import DownloadAppModal from "./DownloadAppModal";
 import {
   Menu,
   X,
@@ -16,15 +19,21 @@ import {
   ChevronRight,
   ShieldCheck,
   Wallet,
+  Smartphone,
+  Check,
+  Globe,
 } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const { user } = useAuth();
+  const { lang, setLang, t } = useLanguage();
   const [walletBalance, setWalletBalance] = useState<number>(0);
   const [walletOpen, setWalletOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [downloadOpen, setDownloadOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -71,30 +80,30 @@ export default function Navbar() {
       .split(/\s+/)[0] || "Seeker";
 
   const drawerMenuItems = [
-    { label: "Book a Pooja", icon: "🕉️", href: "/pooja" },
-    { label: "Astro Shop & Gems", icon: "💎", href: "/shop" },
-    { label: "Consultations", icon: "💬", href: "/astrologers?channel=chat" },
-    { label: "Horoscope", icon: "☀️", href: "/#horoscope" },
+    { label: t("nav.horoscope_matching"), icon: "💑", href: "/horoscope-matching" },
+    { label: t("nav.pooja"), icon: "🕉️", href: "/pooja" },
+    { label: t("nav.shop"), icon: "💎", href: "/shop" },
+    { label: t("nav.astrologers"), icon: "💬", href: "/astrologers?channel=chat" },
+    { label: t("nav.horoscope"), icon: "☀️", href: "/#horoscope" },
     { label: "Palm Reading", icon: "✋", href: "/palm-reading" },
-    { label: "Free Services", icon: "⭐", href: "/kundli" },
-    { label: "Calculators", icon: "🧮", href: "/kundli" },
-    { label: "Panchang", icon: "📅", href: "/muhurat" },
+    { label: t("nav.kundli"), icon: "⭐", href: "/kundli" },
+    { label: t("nav.muhurtham"), icon: "📅", href: "/muhurat" },
     { label: "My Sessions", icon: "📜", href: "/history" },
     { label: "Help & Support", icon: "🎧", href: "/support" },
-    { label: "Settings", icon: "⚙️", href: "/settings" },
+    { label: t("nav.settings"), icon: "⚙️", href: "/settings" },
     { label: "Become an Astrologer", icon: "✨", href: "/astrologer/register" },
     { label: "Astrologer Portal", icon: "🔮", href: "/astrologer/login" },
   ];
 
   const desktopNavLinks = [
-    { label: "Chat", href: "/astrologers?channel=chat" },
+    { label: t("nav.chat_short"), href: "/astrologers?channel=chat" },
     { label: "Call", href: "/astrologers?channel=call" },
-    { label: "Palm Reading", href: "/palm-reading" },
-    { label: "Shop", href: "/shop" },
-    { label: "Horoscope", href: "/#horoscope" },
-    { label: "Kundli", href: "/kundli" },
-    { label: "Muhurat", href: "/muhurat" },
-    { label: "Pooja", href: "/pooja" },
+    { label: t("nav.horoscope_matching"), href: "/horoscope-matching" },
+    { label: t("nav.shop"), href: "/shop" },
+    { label: t("nav.horoscope"), href: "/#horoscope" },
+    { label: t("nav.kundli"), href: "/kundli" },
+    { label: t("nav.muhurtham"), href: "/muhurat" },
+    { label: t("nav.pooja"), href: "/pooja" },
   ];
 
   return (
@@ -120,8 +129,19 @@ export default function Navbar() {
               </span>
             </div>
 
-            {/* Right: Add Cash +, Language A⇄अ, Help & Support */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            {/* Right: Download App, Add Cash +, Language Selector, Help & Support */}
+            <div className="flex items-center gap-1.5 shrink-0 relative">
+              <button
+                type="button"
+                onClick={() => setDownloadOpen(true)}
+                aria-label={t("nav.download_app")}
+                title={t("nav.download_app")}
+                className="h-9 px-2 rounded-xl bg-[#3B2618] hover:bg-[#5A3A22] text-[#F7C93E] border border-[#2A1B10] flex items-center gap-1 text-[11px] font-extrabold cursor-pointer transition-colors shadow-2xs whitespace-nowrap"
+              >
+                <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden xs:inline">App</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setWalletOpen(true)}
@@ -129,7 +149,7 @@ export default function Navbar() {
                 title={`Wallet Balance: ₹${walletBalance.toFixed(0)}`}
               >
                 <Wallet className="w-3.5 h-3.5 text-[#3B2618] shrink-0" />
-                <span>Add Cash</span>
+                <span>{t("nav.add_cash")}</span>
                 <span className="w-4 h-4 rounded-full bg-[#3B2618] text-[#F7C93E] flex items-center justify-center text-xs font-extrabold leading-none shrink-0">
                   +
                 </span>
@@ -137,8 +157,9 @@ export default function Navbar() {
 
               <button
                 type="button"
-                aria-label="Change Language"
-                title="Change Language (EN / HI)"
+                onClick={() => setLangMenuOpen((v) => !v)}
+                aria-label={t("nav.change_language")}
+                title={t("nav.change_language")}
                 className="w-9 h-9 rounded-xl bg-[#F7C93E] hover:bg-[#FACC15] border-2 border-[#EAB308] flex items-center justify-center text-[#3B2618] cursor-pointer transition-colors shadow-2xs shrink-0"
               >
                 {/* Stacked A / अ with curved swap arrows matching reference */}
@@ -321,16 +342,52 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right: Language + Wallet + Notifications + Profile */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Language Button: A/आ */}
+          {/* Right: Download App + Language + Wallet + Notifications + Profile */}
+          <div className="flex items-center gap-2 sm:gap-2.5 relative">
+            {/* Prominent Download App Button */}
             <button
               type="button"
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[12px] font-bold text-[#3B2618] hover:bg-[#EAD9C3] transition-colors cursor-pointer shadow-2xs"
-              title="Change Language"
+              onClick={() => setDownloadOpen(true)}
+              className="h-9 sm:h-10 px-3 rounded-full bg-[#3B2618] hover:bg-[#5A3A22] border border-[#2A1B10] flex items-center gap-1.5 text-xs font-extrabold text-[#F7C93E] transition-colors cursor-pointer shadow-2xs whitespace-nowrap"
+              title={t("nav.download_app")}
             >
-              A/आ
+              <Smartphone className="w-3.5 h-3.5 shrink-0" />
+              <span>{t("nav.download_app")}</span>
             </button>
+
+            {/* Operational Language Button & Dropdown: A/आ */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setLangMenuOpen((v) => !v)}
+                className="h-9 sm:h-10 px-2.5 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center gap-1 text-[12px] font-bold text-[#3B2618] hover:bg-[#EAD9C3] transition-colors cursor-pointer shadow-2xs"
+                title={t("nav.change_language")}
+                aria-label={t("nav.change_language")}
+              >
+                <Globe className="w-3.5 h-3.5 text-[#9A5B25]" />
+                <span>A/आ</span>
+              </button>
+              {langMenuOpen && (
+                <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] shadow-xl py-1.5 z-50">
+                  {SUPPORTED_LANGUAGES.map((item) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      onClick={() => {
+                        setLang(item.code);
+                        setLangMenuOpen(false);
+                      }}
+                      className={`w-full px-3.5 py-2 text-left text-xs font-bold flex items-center justify-between hover:bg-[#EFE3D3] cursor-pointer ${
+                        lang === item.code ? "text-[#9A5B25] bg-[#FEF3C7]/60" : "text-[#3B2618]"
+                      }`}
+                    >
+                      <span>{item.nativeLabel}</span>
+                      {lang === item.code && <Check className="w-3.5 h-3.5 text-[#9A5B25]" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* Wallet Pill Button: ₹balance */}
             <button
@@ -527,6 +584,46 @@ export default function Navbar() {
         </div>
       )}
 
+      {/* Mobile Language Picker Sheet */}
+      {langMenuOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-50 bg-black/40 flex items-end"
+          onClick={() => setLangMenuOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full rounded-t-3xl bg-[#FBF6EE] border-t-2 border-[#DECBB3] p-5 space-y-3"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-extrabold text-[#3B2618]">{t("nav.change_language")}</h3>
+              <button type="button" onClick={() => setLangMenuOpen(false)} className="p-1.5 rounded-full hover:bg-[#EFE3D3]">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5">
+              {SUPPORTED_LANGUAGES.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => {
+                    setLang(item.code);
+                    setLangMenuOpen(false);
+                  }}
+                  className={`px-4 py-3 rounded-2xl border text-sm font-bold flex items-center justify-between cursor-pointer ${
+                    lang === item.code
+                      ? "bg-[#F7C93E] border-[#EAB308] text-[#3B2618]"
+                      : "bg-[#EFE3D3] border-[#DECBB3] text-[#3B2618]"
+                  }`}
+                >
+                  <span>{item.nativeLabel}</span>
+                  {lang === item.code && <Check className="w-4 h-4" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Wallet Modal */}
       {walletOpen && (
         <WalletModal
@@ -535,6 +632,9 @@ export default function Navbar() {
           onSuccess={(newBal) => setWalletBalance(newBal)}
         />
       )}
+
+      {/* Download App Modal */}
+      <DownloadAppModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
     </>
   );
 }

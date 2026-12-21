@@ -18,7 +18,9 @@ import {
   Phone,
   MessageSquare,
   HelpCircle,
+  Globe,
 } from "lucide-react"
+import { useLanguage, SUPPORTED_LANGUAGES, LangCode } from "@/context/LanguageContext"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import {
@@ -82,6 +84,7 @@ function playNotificationChime() {
 
 export function TopNavigation({ onMenuClick }: { onMenuClick?: () => void }) {
   const router = useRouter()
+  const { lang, setLang, t } = useLanguage()
   const [notifications, setNotifications] = useState<AdminNotification[]>([])
   const [unreadCount, setUnreadCount] = useState(0)
   const [isNotifOpen, setIsNotifOpen] = useState(false)
@@ -237,13 +240,28 @@ export function TopNavigation({ onMenuClick }: { onMenuClick?: () => void }) {
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="Search users, astrologers, transactions..."
+            placeholder={t("admin.search_placeholder")}
             className="w-full bg-background pl-8 md:w-[300px] lg:w-[400px]"
           />
         </form>
       </div>
 
       <div className="flex items-center gap-3 sm:gap-4">
+        <label className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-border bg-muted/40 text-xs font-semibold">
+          <Globe className="h-3.5 w-3.5 text-muted-foreground" />
+          <select
+            aria-label="Admin Language"
+            value={lang}
+            onChange={(e) => setLang(e.target.value as LangCode)}
+            className="bg-transparent outline-none cursor-pointer text-xs font-semibold"
+          >
+            {SUPPORTED_LANGUAGES.map((l) => (
+              <option key={l.code} value={l.code}>
+                {l.nativeLabel}
+              </option>
+            ))}
+          </select>
+        </label>
         {/* Notifications Dropdown */}
         <DropdownMenu open={isNotifOpen} onOpenChange={setIsNotifOpen}>
           <DropdownMenuTrigger className="relative h-9 w-9 rounded-full border border-border inline-flex items-center justify-center cursor-pointer hover:bg-muted transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring">

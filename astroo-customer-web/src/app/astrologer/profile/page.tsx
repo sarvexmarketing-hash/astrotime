@@ -34,6 +34,10 @@ export default function ProfilePage() {
   const [bio, setBio] = useState("");
   const [experienceYears, setExperienceYears] = useState<number>(5);
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [businessName, setBusinessName] = useState("");
+  const [address, setAddress] = useState("");
+  const [location, setLocation] = useState("");
 
   useEffect(() => {
     loadProfile();
@@ -47,6 +51,10 @@ export default function ProfilePage() {
       setBio(data.bio || "");
       setExperienceYears(data.experience_years || 0);
       setAvatarUrl(data.avatar_url || user?.avatarUrl || user?.avatar_url || "");
+      setWhatsappNumber(data.whatsapp_number || "");
+      setBusinessName(data.business_name || "");
+      setAddress(data.address || "");
+      setLocation(data.location || "");
     } catch (err: any) {
       console.error("Failed to load profile:", err);
       setMessage({ type: "error", text: "Failed to load astrologer profile details." });
@@ -91,10 +99,15 @@ export default function ProfilePage() {
         bio,
       });
 
-      // Save professional details to astrologer profile
+      // Save professional & WhatsApp/business details to astrologer profile
       await astrologerService.updateProfile({
         bio,
         experience_years: Number(experienceYears),
+        whatsapp_number: whatsappNumber.trim() || "",
+        business_name: businessName.trim(),
+        address: address.trim(),
+        location: location.trim(),
+        avatar_url: avatarUrl,
       });
 
       // Refresh auth context so header, sidebar, and dashboard display the new photo
@@ -307,18 +320,72 @@ export default function ProfilePage() {
           </h2>
 
           <div className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
+                  Years of Astrological Practice
+                </label>
+                <input
+                  type="number"
+                  min="0"
+                  max="60"
+                  value={experienceYears}
+                  onChange={(e) => setExperienceYears(Number(e.target.value))}
+                  required
+                  className="w-full px-4 py-3 bg-[#F5ECE0] border border-amber-300 rounded-xl text-[#3B2618] font-semibold text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
+                  Independent WhatsApp Number (for Customer Button)
+                </label>
+                <input
+                  type="tel"
+                  value={whatsappNumber}
+                  onChange={(e) => setWhatsappNumber(e.target.value)}
+                  placeholder="+919876543210 (leave blank to hide)"
+                  className="w-full px-4 py-3 bg-[#F5ECE0] border border-emerald-300 rounded-xl text-[#3B2618] font-semibold text-sm focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
+                  Business / Shop Name
+                </label>
+                <input
+                  type="text"
+                  value={businessName}
+                  onChange={(e) => setBusinessName(e.target.value)}
+                  placeholder="e.g. Sri Gayatri Jyotish Kendra"
+                  className="w-full px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl text-[#3B2618] text-sm focus:outline-none focus:border-amber-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
+                  City / Location
+                </label>
+                <input
+                  type="text"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  placeholder="e.g. Hyderabad, Telangana"
+                  className="w-full px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl text-[#3B2618] text-sm focus:outline-none focus:border-amber-500"
+                />
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs font-semibold text-[#5A3E2B] mb-1.5">
-                Years of Astrological Practice
+                Full Business / Consultation Address
               </label>
               <input
-                type="number"
-                min="0"
-                max="60"
-                value={experienceYears}
-                onChange={(e) => setExperienceYears(Number(e.target.value))}
-                required
-                className="w-full max-w-xs px-4 py-3 bg-[#F5ECE0] border border-amber-300 rounded-xl text-[#3B2618] font-semibold text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
+                type="text"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Shop No, Street, Landmark, PIN Code"
+                className="w-full px-4 py-3 bg-[#F5ECE0] border border-[#DECBB3] rounded-xl text-[#3B2618] text-sm focus:outline-none focus:border-amber-500"
               />
             </div>
 

@@ -6,6 +6,10 @@ import { astrologersService } from "@/services/astrologers";
 import { consultationsService } from "@/services/consultations";
 import { useSocket } from "@/context/SocketContext";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { api } from "@/lib/api-client";
+import { walletService } from "@/services/wallet";
+import WalletModal from "@/components/WalletModal";
 import { Astrologer, Consultation } from "@/lib/types";
 import {
   ArrowLeft,
@@ -43,9 +47,18 @@ export default function ChatScreenPage({
 
   const { user } = useAuth();
   const { socket, isConnected } = useSocket();
+  const { t } = useLanguage();
 
   const [astrologer, setAstrologer] = useState<Astrologer | null>(null);
   const [consultation, setConsultation] = useState<Consultation | null>(null);
+  const [paidPricing, setPaidPricing] = useState<{ amount: number; billing_unit: string; enabled: boolean }>({
+    amount: 1,
+    billing_unit: "per_message",
+    enabled: true,
+  });
+  const [walletBalance, setWalletBalance] = useState<number>(0);
+  const [walletOpen, setWalletOpen] = useState(false);
+  const [paymentBanner, setPaymentBanner] = useState<string | null>(null);
   const [messages, setMessages] = useState<LocalChatMessage[]>([]);
   const [messageText, setMessageText] = useState("");
   const [pendingPhoto, setPendingPhoto] = useState<string | null>(null);
@@ -81,9 +94,19 @@ export default function ChatScreenPage({
       setIsLoading(true);
       setError(null);
 
-      // 1. Fetch Astrologer
-      const astro = await astrologersService.getById(astrologerId);
+      // 1. Fetch Astrologer, Paid Chat Pricing, & Wallet Balance
+      const [astro, cfgRes, wData] = await Promise.all([
+        astrologersService.getById(astrologerId),
+        api.get("/platform/public-config").catch(() => null),
+        walletService.getWallet().catch(() => null),
+      ]);
       setAstrologer(astro);
+      if (cfgRes?.data?.paid_chat_pricing) {
+        setPaidPricing(cfgRes.data.paid_chat_pricing);
+      }
+      if (wData?.balance !== undefined) {
+        setWalletBalance(Number(wData.balance));
+      }
 
       // Self-consultation client-side guard
       if (user && user.id === astrologerId) {
@@ -430,10 +453,10 @@ export default function ChatScreenPage({
     setMessages((prev) => [...prev, newMsg]);
     setMessageText("");
     setPendingPhoto(null);
+    setPaymentBanner(null);
 
-    // 1. Instant Socket.IO emission to room and astrologer if connected
-    if (socket && isConnected) {
-      socket.emit("send_message", {
+    try {
+      const sent = await consultationsService.sendMessage({
         consultationId: consultation.id,
         recipientId: astrologerId,
         content: effectiveText,
@@ -441,29 +464,30 @@ export default function ChatScreenPage({
         messageType: activePhoto ? "image" : "text",
         id: msgId,
       });
-      setTimeout(() => {
-        setMessages((prev) =>
-          prev.map((m) => (m.id === msgId ? { ...m, status: "SENT" } : m))
+      if (typeof sent?.remainingBalance === "number") {
+        setWalletBalance(sent.remainingBalance);
+        window.dispatchEvent(
+          new CustomEvent("astro_wallet_updated", { detail: { balance: sent.remainingBalance } })
         );
-      }, 300);
-    } else {
-      // 2. HTTP persistence fallback only if socket is offline
-      try {
-        await consultationsService.sendMessage({
-          consultationId: consultation.id,
-          recipientId: astrologerId,
-          content: effectiveText,
-          mediaUrl: activePhoto || undefined,
-          messageType: activePhoto ? "image" : "text",
-          id: msgId,
-        });
-        setMessages((prev) =>
-          prev.map((m) => (m.id === msgId ? { ...m, status: "SENT" } : m))
-        );
-      } catch {
-        setMessages((prev) =>
-          prev.map((m) => (m.id === msgId ? { ...m, status: "FAILED" } : m))
-        );
+      }
+      if (sent?.paymentStatus === "PAID") {
+        setPaymentBanner(`${t("chat.payment_paid")}: ₹${Number(sent.chargedAmount ?? paidPricing.amount).toFixed(0)}`);
+      }
+      setMessages((prev) =>
+        prev.map((m) => (m.id === msgId ? { ...m, status: "SENT" } : m))
+      );
+    } catch (err: any) {
+      const msg = String(err?.message || "");
+      setMessages((prev) =>
+        prev.map((m) => (m.id === msgId ? { ...m, status: "FAILED" } : m))
+      );
+      if (msg.toLowerCase().includes("insufficient") || msg.toLowerCase().includes("balance") || msg.includes("402")) {
+        setPaymentBanner(t("chat.insufficient"));
+        setWalletOpen(true);
+      } else if (msg.toLowerCase().includes("sign in") || msg.includes("401")) {
+        setPaymentBanner(t("chat.login_required"));
+      } else {
+        setPaymentBanner(msg || t("common.error"));
       }
     }
   };
@@ -634,32 +658,39 @@ export default function ChatScreenPage({
         </div>
       </header>
 
-      {/* ── Timer and Billing Bar (ChatScreen.kt line 470) ── */}
-      <div className="bg-[#EAD9C3] border-b border-[#DECBB3] px-4 py-2 flex items-center justify-between text-xs sm:text-sm font-bold text-[#5C3A21]">
-        <div className="flex items-center gap-1.5">
+      {/* ── Timer and Billing Bar (Paid Chat ₹1 Status) ── */}
+      <div className="bg-[#EAD9C3] border-b border-[#DECBB3] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#5C3A21]">
+        <div className="flex items-center gap-2">
+          <span className="px-2 py-0.5 rounded-full bg-[#F7C93E] text-[#3B2618] border border-[#EAB308] text-[11px] font-extrabold">
+            {t("chat.paid_badge")}: ₹{paidPricing.amount} / {paidPricing.billing_unit.replace("per_", "")}
+          </span>
           {hasAstrologerJoined ? (
-            <>
+            <span className="text-xs flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Time: {formattedTime}</span>
-            </>
+              {formattedTime}
+            </span>
           ) : (
-            <>
-              <span className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
-              <span>Waiting for {astrologerName} to join...</span>
-            </>
+            <span className="text-xs">Waiting for {astrologerName}...</span>
           )}
         </div>
-
-        <div>
-          {hasAstrologerJoined ? (
-            <span className="text-emerald-900 font-extrabold">Cost: ₹{currentCost}</span>
-          ) : (
-            <span className="text-amber-900 font-semibold">
-              ₹0.00 billed <span className="opacity-75 font-normal text-[11px]">(₹{ratePerMin}/min once joined)</span>
-            </span>
-          )}
+        <div className="flex items-center gap-2 text-xs">
+          <span>
+            {t("chat.wallet_bal")}: ₹{walletBalance.toFixed(2)}
+          </span>
+          <button
+            type="button"
+            onClick={() => setWalletOpen(true)}
+            className="px-2.5 py-1 rounded-full bg-[#3B2618] text-[#F7C93E] text-[11px] font-extrabold cursor-pointer"
+          >
+            + {t("chat.recharge_btn")}
+          </button>
         </div>
       </div>
+      {paymentBanner && (
+        <div className="bg-amber-100 border-b border-amber-300 px-4 py-1.5 text-xs font-bold text-[#4A2C18] text-center">
+          {paymentBanner}
+        </div>
+      )}
 
       {/* ── Waiting for Astrologer to Join Banner ── */}
       {!hasAstrologerJoined && (
@@ -846,6 +877,19 @@ export default function ChatScreenPage({
             <p className="text-white/80 text-xs mt-2 font-medium">Click anywhere to close</p>
           </div>
         </div>
+      )}
+
+      {walletOpen && (
+        <WalletModal
+          currentBalance={walletBalance}
+          onClose={() => setWalletOpen(false)}
+          onSuccess={(newBal) => {
+            setWalletBalance(newBal);
+            setWalletOpen(false);
+            setPaymentBanner(null);
+            window.dispatchEvent(new CustomEvent("astro_wallet_updated", { detail: { balance: newBal } }));
+          }}
+        />
       )}
     </div>
   );

@@ -7,6 +7,8 @@ import { Astrologer } from "@/lib/types";
 import { astrologersService } from "@/services/astrologers";
 import { astrologyService } from "@/services/astrology";
 import MobileHomeView from "@/components/MobileHomeView";
+import DownloadAppModal from "@/components/DownloadAppModal";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   CheckCircle,
   Star,
@@ -20,6 +22,8 @@ import {
   Calendar,
   ShoppingBag,
   ArrowRight,
+  Smartphone,
+  Heart,
 } from "lucide-react";
 
 // ============================================================================
@@ -111,9 +115,11 @@ const SAMPLE_TESTIMONIALS = [
 
 export default function HomePage() {
   const router = useRouter();
+  const { t } = useLanguage();
 
   // Hero carousel state
   const [centerIndex, setCenterIndex] = useState(1);
+  const [downloadOpen, setDownloadOpen] = useState(false);
 
   // Astrologers state
   const [astrologers, setAstrologers] = useState<Astrologer[]>([]);
@@ -218,34 +224,46 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#3B2618] text-[#FBF6EE] shadow-xs select-none">
                 <span className="w-2 h-2 rounded-full bg-[#F7C93E] animate-pulse" />
                 <span className="text-xs font-bold tracking-wide">
-                  AstroTime • Certified Vedic Masters Online
+                  {t("hero.badge")}
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#3B2618] leading-[1.12] tracking-tight">
-                Align Your Destiny with{" "}
-                <span className="text-[#9A5B25] underline decoration-[#F7C93E] decoration-4 underline-offset-4">
-                  Timeless Vedic Wisdom
-                </span>
+                {t("hero.title")}
               </h1>
 
               <p className="text-sm sm:text-base text-[#5A3E2B] max-w-xl leading-relaxed font-medium">
-                Instant 1-on-1 astrology consultations, accurate Janam Kundli charts, daily Panchang Muhurat, and authentic remedies — crafted for clarity in career, love, and life.
+                {t("hero.subtitle")}
               </p>
 
-              {/* Dual Yellow CTA Buttons */}
+              {/* Prominent CTAs: Chat at ₹1, Horoscope Matching, Download App, Free Kundli */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/astrologers?channel=chat"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-extrabold text-sm sm:text-base shadow-sm hover:shadow transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-extrabold text-sm sm:text-base shadow-sm hover:shadow transition-all"
                 >
-                  <span>Start Live Chat ➔</span>
+                  <span>{t("hero.cta_chat")} ➔</span>
                 </Link>
                 <Link
-                  href="/kundli"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FEF08A] hover:bg-[#FDE047] text-[#3B2618] border border-[#EAB308] font-bold text-sm sm:text-base shadow-xs transition-all"
+                  href="/horoscope-matching"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-[#FEF08A] hover:bg-[#FDE047] text-[#3B2618] border border-[#EAB308] font-extrabold text-sm sm:text-base shadow-xs transition-all"
                 >
-                  <span>Free Janam Kundli</span>
+                  <Heart className="w-4 h-4 text-[#9A5B25] fill-[#9A5B25]" />
+                  <span>{t("hero.cta_match")}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setDownloadOpen(true)}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#3B2618] hover:bg-[#5A3A22] text-[#F7C93E] border border-[#2A1B10] font-extrabold text-sm sm:text-base shadow-xs transition-all cursor-pointer"
+                >
+                  <Smartphone className="w-4 h-4 shrink-0" />
+                  <span>{t("hero.cta_download")}</span>
+                </button>
+                <Link
+                  href="/kundli"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-[#FBF6EE] hover:bg-[#EFE3D3] text-[#3B2618] border border-[#DECBB3] font-bold text-sm shadow-xs transition-all"
+                >
+                  <span>{t("nav.kundli")}</span>
                 </Link>
               </div>
 
@@ -1165,6 +1183,8 @@ export default function HomePage() {
           </div>
         </div>
       )}
+
+      <DownloadAppModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
     </div>
   );
 }

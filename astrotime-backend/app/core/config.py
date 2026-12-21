@@ -159,6 +159,13 @@ class Settings(BaseSettings):
     JWT_ACCESS_EXPIRE_MINUTES: int = 60
     PLATFORM_COMMISSION_RATE: float = 0.20
     MIN_WITHDRAWAL_AMOUNT: float = 500.0
+    PAID_CHAT_DEFAULT_RATE: float = 1.0
+    PAID_CHAT_BILLING_UNIT: Literal["per_message", "per_minute", "per_session"] = "per_message"
+    STORE_WHATSAPP_NUMBER: str = ""
+    ANDROID_APP_URL: str = ""
+    IOS_APP_URL: str = ""
+    BOOTSTRAP_ADMIN_EMAIL: str = ""
+    BOOTSTRAP_ADMIN_PASSWORD: str = ""
 
     # Firebase
     FIREBASE_PROJECT_ID: str = ""

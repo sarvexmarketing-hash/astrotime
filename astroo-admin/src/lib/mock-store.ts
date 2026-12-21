@@ -265,6 +265,8 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
 
   // ── ADMIN STATS ─────────────────────────────────────────────────────────
   if (pathPart === '/admin/stats' && method === 'GET') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const today = new Date().getDay();
     const trend = [];
@@ -279,12 +281,42 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
         totalUsers: state.users.length + 1240,
         newUsersThisWeek: 48,
         activeAstrologers: state.astrologers.filter((a) => a.is_verified).length,
+        approvedVendors: state.astrologers.filter((a) => a.is_verified).length,
         pendingAstrologers: state.applications.filter((a) => a.status === 'SUBMITTED' || a.status === 'UNDER_REVIEW').length,
         activeConsultations: 6,
         totalRevenue: 138125,
         platformEarnings: 27625,
         revenueTrend: trend,
         recentConsultations: state.consultations,
+      },
+    };
+  }
+
+  // ── PLATFORM CONFIG & LANGUAGE ──────────────────────────────────────────
+  if (pathPart === '/admin/platform-config' || pathPart === '/platform/public-config' || pathPart === '/users/me/language') {
+    const bridged = await forwardAdminBridge(cleanUrl, options);
+    if (bridged) return bridged;
+    return {
+      success: true,
+      data: {
+        store_whatsapp: {
+          whatsapp_number: '',
+          default_message: 'Hello, I am interested in your astrology services on Astrotime Global.',
+          enabled: false,
+        },
+        app_downloads: {
+          android_url: '',
+          ios_url: '',
+          android_coming_soon: true,
+          ios_coming_soon: true,
+        },
+        paid_chat_pricing: {
+          amount: 1,
+          currency: 'INR',
+          billing_unit: 'per_message',
+          commission_rate: 0.2,
+          enabled: true,
+        },
       },
     };
   }
@@ -310,8 +342,8 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: state.users.find((u) => u.id === id) };
   }
 
-  // ── ADMIN ASTROLOGERS (Synced with Shared Local Bridge) ─────────────────
-  if (pathPart === '/admin/astrologers' && method === 'GET') {
+  // ── ADMIN ASTROLOGERS & VENDORS (Synced with Backend Bridge) ────────────
+  if ((pathPart === '/admin/astrologers' || pathPart === '/admin/vendors') && method === 'GET') {
     const bridged = await forwardAdminBridge(cleanUrl, options);
     if (bridged) return bridged;
     return { success: true, data: state.astrologers };

@@ -55,7 +55,7 @@ export const consultationsService = {
   },
 
   async getMessages(consultationId: string, limit = 100): Promise<ChatMessage[]> {
-    const res = await api.get(`/chat/messages/${consultationId}?limit=${limit}`);
+    const res = await api.get(`/chat/${consultationId}/messages?limit=${limit}`);
     return res.data || [];
   },
 
@@ -66,8 +66,8 @@ export const consultationsService = {
     mediaUrl?: string;
     messageType?: string;
     id?: string;
-  }): Promise<ChatMessage> {
-    const res = await api.post('/chat/send', data);
+  }): Promise<ChatMessage & { paymentStatus?: string; chargedAmount?: number; remainingBalance?: number | null }> {
+    const res = await api.post(`/chat/${data.consultationId}/send`, data);
     return res.data || res.message;
   },
 };

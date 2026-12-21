@@ -3,9 +3,12 @@ import { api } from '@/lib/api-client';
 export interface AstrologerApplicationPayload {
   fullName: string;
   phone: string;
+  whatsappNumber?: string;
   email: string;
   profilePhoto: string;
   displayName: string;
+  businessName?: string;
+  address?: string;
   skills: string[];
   otherSkill?: string;
   languages: string[];

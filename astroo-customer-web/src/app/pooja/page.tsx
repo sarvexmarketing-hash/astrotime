@@ -7,6 +7,7 @@ import { poojaService } from "@/services/pooja";
 import { astrologyService } from "@/services/astrology";
 import { PoojaService as PoojaItem } from "@/lib/types";
 import { SEED_POOJA_AND_SHOP } from "@/lib/mock-store";
+import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import {
   Search,
   X,
@@ -927,6 +928,8 @@ export default function PoojaPage() {
           </div>
         )}
       </div>
+
+      <FloatingWhatsAppButton mode="store" />
     </div>
   );
 }

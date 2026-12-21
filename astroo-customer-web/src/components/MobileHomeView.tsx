@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import { Astrologer, Consultation } from "@/lib/types";
 import { SEED_ASTROLOGERS, SEED_POOJA_AND_SHOP } from "@/lib/mock-store";
 import { consultationsService } from "@/services/consultations";
-import { Search, MessageCircle, Phone, X, Sparkles, Loader2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import DownloadAppModal from "@/components/DownloadAppModal";
+import { Search, MessageCircle, Phone, X, Sparkles, Loader2, Heart, Smartphone } from "lucide-react";
 
 interface ZodiacSignItem {
   name: string;
@@ -102,9 +104,11 @@ export default function MobileHomeView({
   horoscopeLoading,
 }: MobileHomeViewProps) {
   const router = useRouter();
+  const { t } = useLanguage();
   const [searchText, setSearchText] = useState("");
   const [sessions, setSessions] = useState<Consultation[]>([]);
   const [showHoroscopeSheet, setShowHoroscopeSheet] = useState(false);
+  const [downloadOpen, setDownloadOpen] = useState(false);
 
   useEffect(() => {
     consultationsService
@@ -265,11 +269,46 @@ export default function MobileHomeView({
               <MuhurthamSvg />
             </div>
             <span className="text-xs font-semibold text-[#5A3E2B] text-center leading-tight">
-              Muhurtham
+              {t("nav.muhurtham")}
             </span>
           </Link>
         </div>
+
+        {/* Prominent Mobile Feature Strip: Horoscope Matching & Download App */}
+        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
+          <Link
+            href="/horoscope-matching"
+            className="p-3 rounded-2xl bg-gradient-to-br from-[#FBF6EE] to-[#FEF08A]/70 border border-[#EAB308] shadow-2xs flex items-center gap-2.5"
+          >
+            <div className="w-9 h-9 rounded-full bg-[#F7C93E] flex items-center justify-center shrink-0">
+              <Heart className="w-4 h-4 text-[#9A5B25] fill-[#9A5B25]" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[11px] font-extrabold text-[#3B2618] leading-tight truncate">
+                {t("hero.cta_match")}
+              </div>
+              <div className="text-[10px] text-[#7A5E4B] font-semibold">36 Gunas Match</div>
+            </div>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setDownloadOpen(true)}
+            className="p-3 rounded-2xl bg-[#3B2618] text-[#FBF6EE] border border-[#2A1B10] shadow-2xs flex items-center gap-2.5 text-left cursor-pointer"
+          >
+            <div className="w-9 h-9 rounded-full bg-[#F7C93E] text-[#3B2618] flex items-center justify-center shrink-0">
+              <Smartphone className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[11px] font-extrabold text-[#F7C93E] leading-tight truncate">
+                {t("hero.cta_download")}
+              </div>
+              <div className="text-[10px] text-[#F3DFBA] font-semibold">Android &amp; iOS</div>
+            </div>
+          </button>
+        </div>
       </section>
+      <DownloadAppModal open={downloadOpen} onClose={() => setDownloadOpen(false)} />
 
       {/* 3. My Sessions (Directly beneath quick icons — NO ads in between) */}
       <section className="px-4 pt-3 pb-2 space-y-2.5">

@@ -43,6 +43,7 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         index=True,
     )
     is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    preferred_language: Mapped[str] = mapped_column(String(16), default="en", nullable=False)
     suspended_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
 
@@ -101,6 +102,13 @@ class AstrologerProfile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     total_reviews: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     total_consultations: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     avatar_r2_key: Mapped[Optional[str]] = mapped_column(String(512), nullable=True)
+    whatsapp_number: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    business_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    address: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    location: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    approved_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    suspended_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    rejection_reason: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
     user: Mapped["User"] = relationship("User", back_populates="astrologer_profile")
 
@@ -116,6 +124,9 @@ class AstrologerApplication(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     display_name: Mapped[str] = mapped_column(String(255), nullable=False)
     email: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     phone: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    whatsapp_number: Mapped[Optional[str]] = mapped_column(String(32), nullable=True)
+    business_name: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    address: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     skills: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
     languages: Mapped[list] = mapped_column(JSONType, default=list, nullable=False)
     years_of_experience: Mapped[int] = mapped_column(Integer, default=0, nullable=False)

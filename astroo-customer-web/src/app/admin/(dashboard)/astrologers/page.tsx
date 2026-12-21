@@ -100,8 +100,15 @@ export interface AstrologerWithDetails {
   is_call_enabled: boolean
   verification_status: 'pending' | 'verified' | 'rejected' | 'suspended'
   created_at: string
+  registration_date?: string | null
+  approval_date?: string | null
   phone?: string | null
+  whatsapp_number?: string | null
   email?: string | null
+  business_name?: string | null
+  address?: string | null
+  location?: string | null
+  application_id?: string | null
   profile_image_url?: string | null
   documents: DocumentItem[]
 }
@@ -443,9 +450,14 @@ export default function AstrologersPage() {
 
           return {
             id: p.id,
+            application_id: p.application_id || null,
             display_name: p.display_name || 'Astrologer',
             phone: p.phone || '',
+            whatsapp_number: p.whatsapp_number || '',
             email: p.email || '',
+            business_name: p.business_name || '',
+            address: p.address || '',
+            location: p.location || '',
             experience_years: p.experience_years || 0,
             languages: langs,
             specializations: specs,
@@ -470,6 +482,8 @@ export default function AstrologersPage() {
             verification_status: normStatus,
             profile_image_url: p.avatar_url || '',
             created_at: p.created_at || new Date().toISOString(),
+            registration_date: p.registration_date || p.created_at || null,
+            approval_date: p.approval_date || null,
             education: 'Acharya in Vedic Astrology',
             aadhaarNumber: p.aadhaar_number || null,
             panNumber: p.pan_number || null,
@@ -676,10 +690,18 @@ export default function AstrologersPage() {
   const suspendedCount = astrologers.filter(a => a.verification_status === 'suspended').length
 
   const filteredAstrologers = astrologers.filter(a => {
+    const q = search.trim().toLowerCase()
     const matchesSearch =
-      a.display_name.toLowerCase().includes(search.toLowerCase()) ||
-      a.id.toLowerCase().includes(search.toLowerCase()) ||
-      (a.phone && a.phone.includes(search))
+      !q ||
+      a.display_name.toLowerCase().includes(q) ||
+      a.id.toLowerCase().includes(q) ||
+      (a.application_id && a.application_id.toLowerCase().includes(q)) ||
+      (a.email && a.email.toLowerCase().includes(q)) ||
+      (a.phone && a.phone.toLowerCase().includes(q)) ||
+      (a.whatsapp_number && a.whatsapp_number.toLowerCase().includes(q)) ||
+      (a.business_name && a.business_name.toLowerCase().includes(q)) ||
+      (a.address && a.address.toLowerCase().includes(q)) ||
+      (a.location && a.location.toLowerCase().includes(q))
 
     if (!matchesSearch) return false
 
@@ -772,7 +794,7 @@ export default function AstrologersPage() {
             )}
           </TabsTrigger>
           <TabsTrigger value="verified">
-            Verified ({verifiedCount})
+            Approved ({verifiedCount})
           </TabsTrigger>
           <TabsTrigger value="rejected">
             Rejected ({rejectedCount})
@@ -784,10 +806,10 @@ export default function AstrologersPage() {
       </Tabs>
 
       <div className="flex items-center gap-2">
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative flex-1 max-w-md">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search by name, specialization, or ID..."
+            placeholder="Search by vendor name, email, phone, WhatsApp, or vendor ID..."
             className="pl-8"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -796,17 +818,17 @@ export default function AstrologersPage() {
       </div>
 
       <div className="rounded-md border bg-card overflow-x-auto shadow-sm">
-        <Table className="min-w-[1080px]">
+        <Table className="min-w-[1260px]">
           <TableHeader>
             <TableRow>
-              <TableHead>Astrologer / Pandit</TableHead>
-              <TableHead>Experience & Specializations</TableHead>
-              <TableHead className="text-right">Rates & Muhuratham</TableHead>
-              <TableHead className="text-right">Completed</TableHead>
-              <TableHead className="text-right">Earnings</TableHead>
-              <TableHead className="text-center">KYC Documents</TableHead>
+              <TableHead>Vendor / Astrologer</TableHead>
+              <TableHead>Email &amp; Phone / WhatsApp</TableHead>
+              <TableHead>Business / Shop &amp; Location</TableHead>
+              <TableHead className="text-right">Rates &amp; Muhuratham</TableHead>
+              <TableHead className="text-center">Documents</TableHead>
+              <TableHead>Dates (Reg / Approved)</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead className="w-[210px] text-right">Actions</TableHead>
+              <TableHead className="w-[220px] text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -848,19 +870,32 @@ export default function AstrologersPage() {
                       </button>
                       <div className="flex flex-col">
                         <span className="font-semibold text-foreground">{astrologer.display_name}</span>
-                        <span className="text-xs text-muted-foreground">{astrologer.phone || "Verified Contact"}</span>
-                        <span className="text-[10px] text-muted-foreground font-mono">{astrologer.id.slice(0, 8)}...</span>
+                        <span className="text-[11px] text-muted-foreground">{astrologer.experience_years} yrs exp</span>
+                        <span className="text-[10px] text-muted-foreground font-mono">ID: {astrologer.application_id || astrologer.id.slice(0, 8)}</span>
                       </div>
                     </div>
                   </TableCell>
 
                   <TableCell>
-                    <div className="space-y-1">
-                      <div className="text-xs font-medium">
-                        {astrologer.experience_years} yrs exp • {astrologer.languages.slice(0, 2).join(", ") || "Hindi, English"}
+                    <div className="space-y-0.5 text-xs">
+                      <div className="font-medium text-foreground">{astrologer.email || "—"}</div>
+                      <div className="text-muted-foreground">Mobile: {astrologer.phone || "—"}</div>
+                      <div className="text-emerald-700 font-medium">
+                        WhatsApp: {astrologer.whatsapp_number || "Not set"}
                       </div>
-                      <div className="flex gap-1 flex-wrap max-w-xs">
-                        {(astrologer.specializations || []).slice(0, 3).map(spec => (
+                    </div>
+                  </TableCell>
+
+                  <TableCell>
+                    <div className="space-y-1 max-w-xs">
+                      <div className="text-xs font-semibold text-foreground">
+                        {astrologer.business_name || "Independent Practitioner"}
+                      </div>
+                      <div className="text-[11px] text-muted-foreground line-clamp-2">
+                        {astrologer.address || astrologer.location || "Location not specified"}
+                      </div>
+                      <div className="flex gap-1 flex-wrap">
+                        {(astrologer.specializations || []).slice(0, 2).map(spec => (
                           <Badge key={spec} variant="secondary" className="text-[10px] bg-amber-50 text-amber-800 border-[#DECBB3]">
                             {spec}
                           </Badge>
@@ -901,27 +936,25 @@ export default function AstrologersPage() {
                     </div>
                   </TableCell>
 
-                  <TableCell className="text-right font-medium">
-                    <div>{astrologer.total_consultations} Consults</div>
-                    <div className="text-[11px] text-muted-foreground flex items-center justify-end gap-1">
-                      <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                      <span>{astrologer.rating}</span>
-                    </div>
-                  </TableCell>
-
-                  <TableCell className="text-right font-medium">
-                    <div className="font-bold text-emerald-600 text-sm">
-                      ₹{Number(astrologer.total_earnings || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                    </div>
-                    <div className="text-[11px] text-muted-foreground">
-                      ₹{Number(astrologer.available_balance || 0).toLocaleString('en-IN')} available
-                    </div>
-                  </TableCell>
-
                   <TableCell className="text-center">
                     <div className="flex items-center justify-center gap-1">
                       <FileText className="h-4 w-4 text-amber-600" />
                       <span className="text-xs font-semibold">{astrologer.documents.length} Docs</span>
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="text-xs">
+                    <div>
+                      <span className="text-muted-foreground">Reg: </span>
+                      <span className="font-medium">
+                        {astrologer.registration_date ? new Date(astrologer.registration_date).toLocaleDateString() : "—"}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">App: </span>
+                      <span className="font-medium text-emerald-700">
+                        {astrologer.approval_date ? new Date(astrologer.approval_date).toLocaleDateString() : "Pending"}
+                      </span>
                     </div>
                   </TableCell>
 
@@ -956,32 +989,21 @@ export default function AstrologersPage() {
                           size="sm"
                           className="bg-[#F7C93E] hover:bg-[#FACC15] text-[#3B2618] border border-[#EAB308] font-bold h-8 text-xs gap-1 shadow-xs px-3 cursor-pointer"
                           onClick={() => handleOpenReviewModal(astrologer)}
-                          title="Review documents and verify astrologer"
+                          title="Inspect vendor details, documents, and approve or reject"
                         >
-                          <ShieldCheck className="h-3.5 w-3.5 text-black" />
-                          Verify & Approve
+                          <Eye className="h-3.5 w-3.5 text-black" />
+                          View Details
                         </Button>
                       ) : (
                         <>
                           <Button
                             size="sm"
                             variant="outline"
-                            className="h-8 text-xs font-semibold text-emerald-700 hover:text-emerald-800 bg-emerald-50/80 hover:bg-emerald-100 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-700 gap-1 shadow-xs transition-all cursor-pointer"
-                            onClick={() => handleOpenPayoutModal(astrologer)}
-                            title="Mark payment payout as done for this astrologer"
-                          >
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                            Payout Done
-                          </Button>
-
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-8 text-xs cursor-pointer font-medium"
+                            className="h-8 text-xs cursor-pointer font-semibold border-amber-300 bg-amber-50/70 text-amber-900 hover:bg-amber-100"
                             onClick={() => handleOpenReviewModal(astrologer)}
                           >
                             <Eye className="h-3.5 w-3.5 mr-1" />
-                            Review
+                            View Details
                           </Button>
                         </>
                       )}
@@ -1112,7 +1134,13 @@ export default function AstrologersPage() {
                     </Avatar>
                     <div>
                       <h3 className="font-bold text-lg">{selectedAstrologer.display_name}</h3>
-                      <p className="text-xs text-muted-foreground">Phone: {selectedAstrologer.phone || "N/A"}</p>
+                      <p className="text-xs text-muted-foreground">Email: {selectedAstrologer.email || "N/A"}</p>
+                      <p className="text-xs text-muted-foreground">Mobile: {selectedAstrologer.phone || "N/A"} &bull; WhatsApp: {selectedAstrologer.whatsapp_number || "Not configured"}</p>
+                      <p className="text-xs text-muted-foreground">Shop / Business: {selectedAstrologer.business_name || "Independent"} &bull; {selectedAstrologer.address || selectedAstrologer.location || "N/A"}</p>
+                      <p className="text-xs text-muted-foreground">
+                        Registered: {selectedAstrologer.registration_date ? new Date(selectedAstrologer.registration_date).toLocaleString() : "N/A"}
+                        {selectedAstrologer.approval_date ? ` • Approved: ${new Date(selectedAstrologer.approval_date).toLocaleString()}` : ""}
+                      </p>
                       <p className="text-xs text-muted-foreground">Experience: {selectedAstrologer.experience_years} Years • {selectedAstrologer.education}</p>
                     </div>
                   </div>

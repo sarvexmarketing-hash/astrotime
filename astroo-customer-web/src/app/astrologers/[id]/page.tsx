@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { astrologersService } from "@/services/astrologers";
 import { walletService } from "@/services/wallet";
 import { Astrologer } from "@/lib/types";
+import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import {
   ArrowLeft,
   Share2,
@@ -221,7 +222,30 @@ export default function AstrologerProfilePage({
           <p className="text-xs sm:text-sm text-[#5A3E2B] leading-relaxed whitespace-pre-line">
             {bio}
           </p>
+          {(astrologer?.business_name || astrologer?.address || astrologer?.location) && (
+            <div className="pt-2 border-t border-[#DECBB3]/60 text-xs text-[#7A5E4B] space-y-0.5">
+              {astrologer.business_name && (
+                <div>
+                  <strong className="text-[#3B2618]">Practice / Shop: </strong>
+                  {astrologer.business_name}
+                </div>
+              )}
+              {(astrologer.address || astrologer.location) && (
+                <div>
+                  <strong className="text-[#3B2618]">Location: </strong>
+                  {astrologer.address || astrologer.location}
+                </div>
+              )}
+            </div>
+          )}
         </div>
+
+        {/* Dynamic Vendor-Specific WhatsApp Button (hidden if unconfigured/invalid) */}
+        <FloatingWhatsAppButton
+          mode="vendor"
+          whatsappNumber={astrologer?.whatsapp_number}
+          vendorName={astrologerName}
+        />
 
         {/* Bottom Fixed Action Bar (AstrologerProfileScreen.kt line 261) */}
         <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#FBF6EE] border-t border-[#DECBB3] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] p-3">

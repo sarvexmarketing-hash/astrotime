@@ -4,6 +4,7 @@ import React from 'react';
 import './globals.css';
 import { AuthProvider } from '../context/AuthContext';
 import { SocketProvider } from '../context/SocketContext';
+import { LanguageProvider } from '../context/LanguageContext';
 import PortalGuard from '../components/PortalGuard';
 
 export default function RootLayout({
@@ -21,13 +22,15 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/images/app_logo.png" />
       </head>
       <body className="bg-[#F5ECE0] text-[#3B2618] min-h-screen selection:bg-[#F7C93E] selection:text-[#3B2618]">
-        <AuthProvider>
-          <SocketProvider>
-            <PortalGuard>
-              {children}
-            </PortalGuard>
-          </SocketProvider>
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <SocketProvider>
+              <PortalGuard>
+                {children}
+              </PortalGuard>
+            </SocketProvider>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

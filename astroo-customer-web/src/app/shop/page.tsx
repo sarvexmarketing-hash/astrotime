@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { poojaService } from "@/services/pooja";
+import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import {
   Search,
   Gem,
@@ -632,6 +633,8 @@ export default function ShopPage() {
           </div>
         </div>
       )}
+
+      <FloatingWhatsAppButton mode="store" />
     </div>
   );
 }

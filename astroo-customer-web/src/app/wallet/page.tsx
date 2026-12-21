@@ -4,8 +4,9 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../context/SocketContext";
-import { walletService } from "../../services/wallet";
+import { walletService, PaidChatPaymentRecord } from "../../services/wallet";
 import { Wallet, Transaction } from "../../lib/types";
+import { useLanguage } from "../../context/LanguageContext";
 import {
   ArrowLeft,
   Info,
@@ -20,8 +21,10 @@ export default function WalletPage() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const { walletBalance: socketBalance } = useSocket();
 
-  const [wallet, setWallet] = useState<Wallet | null>(null);
+  const { t } = useLanguage();
+  const [wallet, setWallet] = useState<(Wallet & { razorpay_configured?: boolean; paid_chat_pricing?: any }) | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [chatPayments, setChatPayments] = useState<PaidChatPaymentRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const rechargeOptions = [99, 199, 499, 999, 1999, 4999];
@@ -39,12 +42,17 @@ export default function WalletPage() {
   const loadWalletData = async () => {
     try {
       setIsLoading(true);
-      const [walletData, txList] = await Promise.all([
+      const [walletData, txList, chatPays] = await Promise.all([
         walletService.getWallet(),
         walletService.getTransactions(50, 0),
+        walletService.getChatPayments().catch(() => []),
       ]);
       setWallet(walletData);
       setTransactions(txList);
+      setChatPayments(chatPays);
+      if (walletData?.balance !== undefined) {
+        window.dispatchEvent(new CustomEvent("astro_wallet_updated", { detail: { balance: Number(walletData.balance) } }));
+      }
     } catch (err) {
       console.error("Error fetching wallet:", err);
     } finally {
@@ -70,6 +78,39 @@ export default function WalletPage() {
     setIsProcessingPayment(true);
 
     try {
+      if (wallet?.razorpay_configured) {
+        const order = await walletService.createRazorpayOrder(selectedAmount);
+        const rzpCtor = (window as any)?.Razorpay;
+        if (typeof rzpCtor === "function" && order?.key_id && order?.gateway_order_id) {
+          await new Promise<void>((resolve, reject) => {
+            const instance = new rzpCtor({
+              key: order.key_id,
+              amount: order.amount_paise,
+              currency: order.currency || "INR",
+              name: "Astrotime Global",
+              description: "Wallet Credits Recharge",
+              order_id: order.gateway_order_id,
+              handler: async (resp: any) => {
+                try {
+                  await walletService.verifyRazorpayPayment({
+                    razorpay_order_id: resp.razorpay_order_id,
+                    razorpay_payment_id: resp.razorpay_payment_id,
+                    razorpay_signature: resp.razorpay_signature,
+                  });
+                  resolve();
+                } catch (e) {
+                  reject(e);
+                }
+              },
+              modal: { ondismiss: () => reject(new Error("Payment cancelled")) },
+            });
+            instance.open();
+          });
+          setSuccessMessage(`Added ₹${selectedAmount} via Razorpay!`);
+          await loadWalletData();
+          return;
+        }
+      }
       await walletService.rechargeWallet(selectedAmount);
       setSuccessMessage(`Added ₹${selectedAmount} to your wallet!`);
       await loadWalletData();
@@ -122,13 +163,20 @@ export default function WalletPage() {
 
         {/* Balance Card */}
         <div className="rounded-[20px] bg-[#FEF08A] border border-[#DECBB3] p-6 text-center shadow-xs">
-          <span className="text-sm font-medium text-[#4A2C18]/80">Current Balance</span>
+          <span className="text-sm font-medium text-[#4A2C18]/80">{t("chat.wallet_bal")}</span>
           <div className="text-4xl sm:text-5xl font-bold text-[#4A2C18] tracking-tight my-2">
             {isLoading ? "..." : `₹${balance.toFixed(2)}`}
           </div>
           <div className="inline-flex items-center justify-center gap-1.5 text-xs text-[#4A2C18]/80 font-medium">
             <Shield className="w-4 h-4 text-[#16A34A]" />
-            <span>Standalone Local Wallet (No External Payment Gateway)</span>
+            <span>
+              {wallet?.razorpay_configured
+                ? "Secured by Razorpay Checkout & Atomic Ledger"
+                : "Secured by Astrotime Atomic Wallet Ledger"}
+              {wallet?.paid_chat_pricing?.amount !== undefined
+                ? ` • Chat: ₹${wallet.paid_chat_pricing.amount}/${(wallet.paid_chat_pricing.billing_unit || "per_message").replace("per_", "")}`
+                : ""}
+            </span>
           </div>
         </div>
 
@@ -175,6 +223,41 @@ export default function WalletPage() {
         </div>
 
         <div className="border-b border-[#DECBB3]/60 pt-2" />
+
+        {/* Paid Chat Charges */}
+        <div className="space-y-3 pt-2">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-[#3B2618]">{t("wallet.chat_payments")}</h2>
+            <span className="text-xs text-[#7A5E4B]">{chatPayments.length} charges</span>
+          </div>
+          {chatPayments.length === 0 ? (
+            <div className="py-6 text-center text-[#7A5E4B] text-xs bg-[#FBF6EE] rounded-2xl border border-[#DECBB3]">
+              No paid chat charges yet.
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {chatPayments.slice(0, 15).map((cp) => (
+                <div
+                  key={cp.id}
+                  className="p-3.5 bg-[#FBF6EE] rounded-2xl border border-[#DECBB3] flex items-center justify-between shadow-2xs"
+                >
+                  <div>
+                    <h4 className="text-xs font-bold text-[#3B2618]">
+                      Paid Chat ({cp.billingUnit.replace("_", " ")})
+                    </h4>
+                    <p className="text-[11px] text-[#7A5E4B] mt-0.5">
+                      Session {cp.consultationId.slice(0, 12)} • {new Date(cp.createdAt).toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-sm font-extrabold text-[#3B2618]">-₹{cp.amount.toFixed(2)}</span>
+                    <span className="block text-[10px] font-bold text-emerald-700">{cp.status}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
 
         {/* Recent Transactions */}
         <div className="space-y-3 pt-2">

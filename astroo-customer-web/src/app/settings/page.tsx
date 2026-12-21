@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { useLanguage } from "@/context/LanguageContext";
+import { SUPPORTED_LANGUAGES } from "@/lib/i18n";
 import {
   ChevronLeft,
   ChevronRight,
@@ -49,11 +51,11 @@ function ToggleSwitch({
 export default function SettingsPage() {
   const router = useRouter();
   const { logout } = useAuth();
+  const { lang, setLang, t } = useLanguage();
 
   const [astroStoreChat, setAstroStoreChat] = useState(true);
   const [liveEvents, setLiveEvents] = useState(true);
   const [darkMode, setDarkMode] = useState(false);
-  const [language, setLanguage] = useState<"English" | "हिन्दी">("English");
   const [termsOpen, setTermsOpen] = useState(false);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
 
@@ -92,7 +94,7 @@ export default function SettingsPage() {
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <h1 className="text-lg font-extrabold text-[#3B2618]">Settings</h1>
+          <h1 className="text-lg font-extrabold text-[#3B2618]">{t("settings.title")}</h1>
         </div>
         {/* 1. Chat & Live Events Toggles */}
         <section className="rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] divide-y divide-[#DECBB3]/60 shadow-2xs overflow-hidden">
@@ -129,10 +131,10 @@ export default function SettingsPage() {
           </div>
         </section>
 
-        {/* 2. PREFERENCES (Dark Mode & App Language — NO Manage Your Privacy!) */}
+        {/* 2. PREFERENCES */}
         <section className="space-y-2">
           <h2 className="text-xs font-bold text-[#7A5E4B] tracking-widest uppercase px-1">
-            PREFERENCES
+            {t("settings.preferences")}
           </h2>
           <div className="rounded-2xl bg-[#FBF6EE] border border-[#DECBB3] divide-y divide-[#DECBB3]/60 shadow-2xs overflow-hidden">
             <div className="px-4 py-3.5 flex items-center justify-between gap-3">
@@ -141,7 +143,7 @@ export default function SettingsPage() {
                   <Moon className="w-4 h-4" />
                 </span>
                 <span className="text-sm font-semibold text-[#3B2618]">
-                  Dark Mode
+                  {t("settings.dark_mode")}
                 </span>
               </span>
               <ToggleSwitch
@@ -151,28 +153,37 @@ export default function SettingsPage() {
               />
             </div>
 
-            <button
-              type="button"
-              onClick={() =>
-                setLanguage((prev) =>
-                  prev === "English" ? "हिन्दी" : "English"
-                )
-              }
-              className="w-full px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#EFE3D3]/50 cursor-pointer transition-colors"
-            >
-              <span className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[#5A3E2B]">
-                  <Globe className="w-4 h-4" />
+            <div className="px-4 py-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#EFE3D3] border border-[#DECBB3] flex items-center justify-center text-[#5A3E2B]">
+                    <Globe className="w-4 h-4" />
+                  </span>
+                  <span className="text-sm font-semibold text-[#3B2618]">
+                    {t("settings.language")}
+                  </span>
                 </span>
-                <span className="text-sm font-semibold text-[#3B2618]">
-                  App Language
+                <span className="text-xs font-bold text-[#9A5B25]">
+                  {SUPPORTED_LANGUAGES.find((l) => l.code === lang)?.nativeLabel || "English"}
                 </span>
-              </span>
-              <span className="flex items-center gap-1.5 text-xs font-bold text-[#7A5E4B]">
-                <span>{language}</span>
-                <ChevronRight className="w-4 h-4" />
-              </span>
-            </button>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                {SUPPORTED_LANGUAGES.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setLang(item.code)}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                      lang === item.code
+                        ? "bg-[#F7C93E] border-[#EAB308] text-[#3B2618]"
+                        : "bg-[#EFE3D3]/70 border-[#DECBB3] text-[#5A3E2B] hover:bg-[#EFE3D3]"
+                    }`}
+                  >
+                    {item.nativeLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
