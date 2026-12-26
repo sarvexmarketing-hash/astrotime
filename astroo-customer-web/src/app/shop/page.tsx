@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { poojaService } from "@/services/pooja";
+import { openRazorpayCheckout } from "@/lib/razorpay-checkout";
 import FloatingWhatsAppButton from "@/components/FloatingWhatsAppButton";
 import {
   Search,
@@ -177,23 +178,48 @@ export default function ShopPage() {
 
     try {
       setIsOrdering(true);
-      // Create booking / order via existing pooja service endpoint
+      const outcome = await openRazorpayCheckout({
+        orderInput: {
+          purpose: "ORDER",
+          product_id: selectedProduct.id,
+          quantity: 1,
+          currency: "INR",
+          customer_name: shippingName,
+          customer_phone: shippingPhone,
+        },
+        description: selectedProduct.name,
+        prefill: {
+          name: shippingName,
+          contact: shippingPhone,
+        },
+        notes: {
+          product_id: selectedProduct.id,
+          city: shippingCity,
+        },
+      });
+
+      if (outcome.status === "dismissed") {
+        setIsOrdering(false);
+        return;
+      }
+
+      // Payment verified server-side — record shipping & sankalp details
       await poojaService.bookService({
         pooja_service_id: selectedProduct.id,
         scheduled_date: new Date().toISOString().split("T")[0],
         devotee_names: [shippingName],
         gotra: sankalpGotra || "Vedic Kashyapa",
-        sankalp: `Astro Gemstone Order: ${selectedProduct.name} - Consecrated for ${rashiNakshatra || "Prosperity & Protection"} - Shipping to ${shippingAddress}, ${shippingCity} - ${shippingPincode}`,
+        sankalp: `Astro Gemstone Order (${outcome.verification.payment_id}): ${selectedProduct.name} - Consecrated for ${rashiNakshatra || "Prosperity & Protection"} - Shipping to ${shippingAddress}, ${shippingCity} - ${shippingPincode}`,
       });
 
-      setOrderSuccess(`Order Placed! Your authentic "${selectedProduct.name}" will be Vedic Energised and dispatched to ${shippingCity || "your address"}.`);
+      setOrderSuccess(`Payment Confirmed & Order Placed! Your authentic "${selectedProduct.name}" will be Vedic Energised and dispatched to ${shippingCity || "your address"}.`);
       setTimeout(() => {
         setOrderSuccess(null);
         setSelectedProduct(null);
         setShippingAddress("");
       }, 3500);
     } catch (err: any) {
-      alert(err.message || "Failed to place order. Please try again.");
+      alert(err?.message || "Payment or order placement failed. Please try again.");
     } finally {
       setIsOrdering(false);
     }

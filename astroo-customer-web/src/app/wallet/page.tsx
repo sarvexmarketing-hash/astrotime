@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "../../context/AuthContext";
 import { useSocket } from "../../context/SocketContext";
 import { walletService, PaidChatPaymentRecord } from "../../services/wallet";
+import { openRazorpayCheckout } from "../../lib/razorpay-checkout";
 import { Wallet, Transaction } from "../../lib/types";
 import { useLanguage } from "../../context/LanguageContext";
 import {
@@ -18,7 +19,7 @@ import {
 
 export default function WalletPage() {
   const router = useRouter();
-  const { isAuthenticated, isLoading: authLoading } = useAuth();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { walletBalance: socketBalance } = useSocket();
 
   const { t } = useLanguage();
@@ -78,44 +79,33 @@ export default function WalletPage() {
     setIsProcessingPayment(true);
 
     try {
-      if (wallet?.razorpay_configured) {
-        const order = await walletService.createRazorpayOrder(selectedAmount);
-        const rzpCtor = (window as any)?.Razorpay;
-        if (typeof rzpCtor === "function" && order?.key_id && order?.gateway_order_id) {
-          await new Promise<void>((resolve, reject) => {
-            const instance = new rzpCtor({
-              key: order.key_id,
-              amount: order.amount_paise,
-              currency: order.currency || "INR",
-              name: "Astrotime Global",
-              description: "Wallet Credits Recharge",
-              order_id: order.gateway_order_id,
-              handler: async (resp: any) => {
-                try {
-                  await walletService.verifyRazorpayPayment({
-                    razorpay_order_id: resp.razorpay_order_id,
-                    razorpay_payment_id: resp.razorpay_payment_id,
-                    razorpay_signature: resp.razorpay_signature,
-                  });
-                  resolve();
-                } catch (e) {
-                  reject(e);
-                }
-              },
-              modal: { ondismiss: () => reject(new Error("Payment cancelled")) },
-            });
-            instance.open();
-          });
-          setSuccessMessage(`Added ₹${selectedAmount} via Razorpay!`);
-          await loadWalletData();
-          return;
-        }
+      const outcome = await openRazorpayCheckout({
+        orderInput: {
+          purpose: "WALLET_RECHARGE",
+          pack_amount: selectedAmount,
+          currency: "INR",
+          customer_name: user?.fullName || (user as any)?.full_name || "Astrotime Seeker",
+          customer_email: user?.email || undefined,
+          customer_phone: user?.phone || undefined,
+        },
+        description: `Wallet Credits Recharge (₹${selectedAmount})`,
+        prefill: {
+          name: user?.fullName || (user as any)?.full_name || "",
+          email: user?.email || "",
+          contact: user?.phone || "",
+        },
+        notes: { purpose: "WALLET_RECHARGE" },
+      });
+
+      if (outcome.status === "dismissed") {
+        setErrorMessage("Payment cancelled before completion.");
+        return;
       }
-      await walletService.rechargeWallet(selectedAmount);
-      setSuccessMessage(`Added ₹${selectedAmount} to your wallet!`);
+
+      setSuccessMessage(`Added ₹${selectedAmount} via Razorpay!`);
       await loadWalletData();
     } catch (err: any) {
-      setErrorMessage(err.message || "Failed to add credits.");
+      setErrorMessage(err?.message || "Payment failed. Please try again.");
     } finally {
       setIsProcessingPayment(false);
     }

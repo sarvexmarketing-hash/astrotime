@@ -13,6 +13,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.portal import router as portal_router
 from app.api.portal_chat import router as portal_chat_router
+from app.api.razorpay_checkout import router as razorpay_checkout_router
 from app.api.v1.health import router as health_router
 from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
@@ -121,6 +122,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(portal_router)
     app.include_router(portal_chat_router)
+    app.include_router(razorpay_checkout_router)
     app.include_router(api_v1_router, dependencies=[Depends(enforce_default_rate_limit)])
     return app
 

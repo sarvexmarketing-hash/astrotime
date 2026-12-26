@@ -788,12 +788,65 @@ export async function handleMockRequest(endpoint: string, options: RequestInit =
     return { success: true, data: found || SEED_ASTROLOGERS[0] };
   }
 
+  // ── RAZORPAY CHECKOUT & WALLET (Backed by Real Backend API) ────────────
+  if (
+    pathPart === '/api/create-order' ||
+    pathPart === '/api/verify-payment' ||
+    pathPart.startsWith('/api/order-status/') ||
+    pathPart.startsWith('/wallet/razorpay/') ||
+    pathPart === '/chat/payments'
+  ) {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    const base = getCustomerApiBase();
+    if (!base) {
+      throw new Error('Backend API URL is not configured for payment processing.');
+    }
+    const res = await fetch(`${base}${cleanUrl}`, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(authHeader ? { Authorization: authHeader } : {}),
+      },
+      body: method === 'GET' || method === 'HEAD' ? undefined : options.body,
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(
+        payload?.error?.message ||
+          payload?.error ||
+          payload?.detail ||
+          payload?.message ||
+          `Payment request failed (${res.status})`
+      );
+    }
+    return payload;
+  }
+
   // ── WALLET ──────────────────────────────────────────────────────────────
   if (pathPart === '/wallet' && method === 'GET') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    if (authHeader && !authHeader.includes('demo_')) {
+      const bridged = await callCustomerBridge(cleanUrl, {
+        method: 'GET',
+        headers: { Authorization: authHeader },
+      }).catch(() => ({ handled: false as const }));
+      if (bridged.handled && bridged.data) return bridged.data;
+    }
     return { success: true, data: state.wallet };
   }
 
   if (pathPart === '/wallet/transactions' && method === 'GET') {
+    const headersObj = (options.headers as Record<string, string>) || {};
+    const authHeader = headersObj.Authorization || headersObj.authorization || '';
+    if (authHeader && !authHeader.includes('demo_')) {
+      const bridged = await callCustomerBridge(cleanUrl, {
+        method: 'GET',
+        headers: { Authorization: authHeader },
+      }).catch(() => ({ handled: false as const }));
+      if (bridged.handled && bridged.data) return bridged.data;
+    }
     return { success: true, data: state.transactions };
   }
 
