@@ -563,17 +563,17 @@ export default function MobileHomeView({
         <div className="max-w-md mx-auto flex items-center gap-2.5">
           <Link
             href="/astrologers?channel=chat"
-            className="flex-1 pointer-events-auto h-11 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] shadow-md flex items-center justify-center gap-1.5 text-[12px] font-extrabold text-[#3B2618] active:scale-[0.98] transition-transform"
+            className="flex-1 pointer-events-auto h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 border border-emerald-700 shadow-md flex items-center justify-center gap-1.5 text-[12px] font-extrabold text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all"
           >
-            <MessageCircle className="w-4 h-4 fill-[#3B2618] text-[#3B2618]" />
+            <MessageCircle className="w-4 h-4 fill-white text-white" />
             <span>Chat with Astrologer</span>
           </Link>
 
           <Link
             href="/astrologers?channel=call"
-            className="flex-1 pointer-events-auto h-11 rounded-full bg-[#F7C93E] hover:bg-[#FACC15] border border-[#EAB308] shadow-md flex items-center justify-center gap-1.5 text-[12px] font-extrabold text-[#3B2618] active:scale-[0.98] transition-transform"
+            className="flex-1 pointer-events-auto h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 border border-emerald-700 shadow-md flex items-center justify-center gap-1.5 text-[12px] font-extrabold text-white active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-all"
           >
-            <Phone className="w-4 h-4 fill-[#3B2618] text-[#3B2618]" />
+            <Phone className="w-4 h-4 fill-white text-white" />
             <span>Call with Astrologer</span>
           </Link>
         </div>
